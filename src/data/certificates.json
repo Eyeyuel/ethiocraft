@@ -1,0 +1,10 @@
+{
+  "CERT-ETTE-0001": {
+    "productId": "ETTE-2026-0001",
+    "issuer": "ETTE Quality & Origin Desk (Demo)",
+    "issuedAt": "2026-12-01",
+    "status": "VERIFIED",
+    "batchCode": "BATCH-TX-09",
+    "payloadSha256": "4d9846d981658481d5d517a454708671017e2a0d64bdceae0c658424c8451a25"
+  }
+}

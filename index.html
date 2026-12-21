@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF7F2" />
+    <meta
+      name="description"
+      content="EthioCraft Verify & Market — Static e-commerce showcase and QR product verification demo (ETTE / KAMA Track)."
+    />
+    <title>EthioCraft Verify &amp; Market — Demo</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('ethiocraft-theme') || 'system';
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#141210' : '#FAF7F2');
+
+          var lang = localStorage.getItem('ethiocraft-lang');
+          if (lang === 'am' || lang === 'en') {
+            root.setAttribute('lang', lang);
+          }
+        } catch (e) {
+          /* ignore storage errors */
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-bg text-ink font-sans antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

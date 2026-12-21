@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ETTE-2026-0001",
+    "slug": "handwoven-shemma-shawl-gondar",
+    "title": "Handwoven Shemma Shawl",
+    "titleAm": "በእጅ የተሸመነ የጎንደር ሸማ",
+    "category": "Textiles",
+    "categoryAm": "ጨርቃጨርቅ",
+    "priceUsd": 85,
+    "currency": "USD",
+    "originRegion": "Amhara (Gondar)",
+    "originRegionAm": "አማራ (ጎንደር)",
+    "artisanGroup": "Lake Tana Weavers Cooperative",
+    "artisanGroupAm": "የጣና ሐይቅ ሸማኔዎች ህብረት ስራ ማህበር",
+    "materials": ["Hand-spun cotton", "Natural indigo dye"],
+    "materialsAm": ["በእጅ የተፈተለ ጥጥ", "ተፈጥሯዊ የኢንዲጎ ቀለም"],
+    "images": ["/images/shemma-1.jpg"],
+    "certificateId": "CERT-ETTE-0001",
+    "inStock": true,
+    "featured": true
+  }
+]
