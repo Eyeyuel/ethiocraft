@@ -1,53 +1,19 @@
-import { motion } from 'motion/react';
-import { Route, Routes, useParams, useSearchParams } from 'react-router-dom';
+import { Compass } from 'lucide-react';
+import { Link, Route, Routes } from 'react-router-dom';
 
 import { DemoBanner, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { DemoInquiryModal } from '@/components/cart/DemoInquiryModal';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { CartPage } from '@/pages/CartPage';
 import { CatalogPage } from '@/pages/CatalogPage';
 import { LandingPage } from '@/pages/LandingPage';
 import { PassportPage } from '@/pages/PassportPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
+import { QrCardsPage } from '@/pages/QrCardsPage';
 import { VerifyPage } from '@/pages/VerifyPage';
-
-export interface PlaceholderRouteProps {
-  readonly title: string;
-  readonly description: string;
-}
-
-function PlaceholderRoute({ title, description }: PlaceholderRouteProps) {
-  const { code, slug } = useParams();
-  const [searchParams] = useSearchParams();
-  const sig = searchParams.get('sig');
-
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="rounded-[var(--radius-lg)] border border-border bg-surface p-8"
-      >
-        <p className="font-mono text-xs tracking-wider text-primary uppercase">
-          Route Placeholder
-        </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold text-ink">
-          {title}
-        </h1>
-        <p className="mt-2 max-w-2xl text-ink-muted">{description}</p>
-        {(code || slug) && (
-          <div className="mt-4 rounded-[var(--radius-sm)] border border-border bg-surface-muted p-4 font-mono text-sm">
-            {slug && <div>slug: {slug}</div>}
-            {code && <div>code: {code}</div>}
-            {sig && <div>sig: {sig}</div>}
-          </div>
-        )}
-      </motion.section>
-    </div>
-  );
-}
 
 export default function App() {
   const { t } = useLanguage();
@@ -65,15 +31,28 @@ export default function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/verify" element={<VerifyPage />} />
           <Route path="/verify/:code" element={<PassportPage />} />
-          <Route
-            path="/qr-cards"
-            element={
-              <PlaceholderRoute title={t.nav.qrCards} description={t.routes.qrCards} />
-            }
-          />
+          <Route path="/qr-cards" element={<QrCardsPage />} />
           <Route
             path="*"
-            element={<PlaceholderRoute title="404" description={t.routes.notFound} />}
+            element={
+              <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+                <EmptyState
+                  icon={<Compass className="h-6 w-6" aria-hidden="true" />}
+                  title={t.routes.notFound}
+                  description={t.catalog.emptyBody}
+                  actions={
+                    <>
+                      <Button asChild>
+                        <Link to="/">{t.nav.home}</Link>
+                      </Button>
+                      <Button asChild variant="secondary">
+                        <Link to="/catalog">{t.nav.catalog}</Link>
+                      </Button>
+                    </>
+                  }
+                />
+              </div>
+            }
           />
         </Routes>
       </main>
