@@ -8,7 +8,9 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { CartPage } from '@/pages/CartPage';
 import { CatalogPage } from '@/pages/CatalogPage';
 import { LandingPage } from '@/pages/LandingPage';
+import { PassportPage } from '@/pages/PassportPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
+import { VerifyPage } from '@/pages/VerifyPage';
 
 export interface PlaceholderRouteProps {
   readonly title: string;
@@ -61,18 +63,8 @@ export default function App() {
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />
           <Route path="/cart" element={<CartPage />} />
-          <Route
-            path="/verify"
-            element={
-              <PlaceholderRoute title={t.nav.verify} description={t.routes.verify} />
-            }
-          />
-          <Route
-            path="/verify/:code"
-            element={
-              <PlaceholderRoute title={t.routes.passport} description={t.routes.passport} />
-            }
-          />
+          <Route path="/verify" element={<VerifyPage />} />
+          <Route path="/verify/:code" element={<PassportPage />} />
           <Route
             path="/qr-cards"
             element={
