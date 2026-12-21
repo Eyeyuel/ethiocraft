@@ -3,7 +3,9 @@ import { Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 
 import { DemoBanner, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { CatalogPage } from '@/pages/CatalogPage';
 import { LandingPage } from '@/pages/LandingPage';
+import { ProductDetailPage } from '@/pages/ProductDetailPage';
 
 export interface PlaceholderRouteProps {
   readonly title: string;
@@ -53,21 +55,8 @@ export default function App() {
       <main id="top" className="flex-1">
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route
-            path="/catalog"
-            element={
-              <PlaceholderRoute title={t.nav.catalog} description={t.routes.catalog} />
-            }
-          />
-          <Route
-            path="/products/:slug"
-            element={
-              <PlaceholderRoute
-                title="Product Detail"
-                description={t.routes.productDetail}
-              />
-            }
-          />
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
           <Route
             path="/cart"
             element={<PlaceholderRoute title={t.nav.cart} description={t.routes.cart} />}

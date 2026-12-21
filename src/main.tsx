@@ -16,6 +16,7 @@ import { Toaster } from 'sonner';
 import App from './App.tsx';
 import './index.css';
 import { CartProvider } from './hooks/useCart.tsx';
+import { ScanHistoryProvider } from './hooks/useScanHistory.tsx';
 import { LanguageProvider } from './i18n/LanguageContext.tsx';
 import { ThemeProvider, useTheme } from './theme/ThemeContext.tsx';
 
@@ -31,14 +32,16 @@ createRoot(document.getElementById('root')!).render(
     <ThemeProvider>
       <LanguageProvider>
         <CartProvider>
-          <MotionConfig reducedMotion="user">
-            <Tooltip.Provider delayDuration={250}>
-              <BrowserRouter>
-                <App />
-                <ThemedToaster />
-              </BrowserRouter>
-            </Tooltip.Provider>
-          </MotionConfig>
+          <ScanHistoryProvider>
+            <MotionConfig reducedMotion="user">
+              <Tooltip.Provider delayDuration={250}>
+                <BrowserRouter>
+                  <App />
+                  <ThemedToaster />
+                </BrowserRouter>
+              </Tooltip.Provider>
+            </MotionConfig>
+          </ScanHistoryProvider>
         </CartProvider>
       </LanguageProvider>
     </ThemeProvider>

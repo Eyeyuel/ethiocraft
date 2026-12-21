@@ -25,6 +25,48 @@ export function isValidCodeFormat(raw: string): boolean {
 }
 
 /**
+ * Parses a raw scanned QR payload (full HTTPS URL, relative `/verify/...` path,
+ * or plain certificate/SKU code) into `{ code, sig }`.
+ */
+export function parseQrPayload(raw: string): { code: string; sig?: string } {
+  const trimmed = raw.trim();
+  if (!trimmed) return { code: '' };
+
+  try {
+    const candidate = /^https?:\/\//i.test(trimmed)
+      ? new URL(trimmed)
+      : trimmed.startsWith('/')
+        ? new URL(trimmed, 'https://placeholder.local')
+        : null;
+
+    if (candidate) {
+      const match = candidate.pathname.match(/\/verify\/([^/?#]+)/i);
+      if (match) {
+        const sig = candidate.searchParams.get('sig');
+        return {
+          code: decodeURIComponent(match[1]),
+          sig: sig ? sig.trim().toLowerCase() : undefined,
+        };
+      }
+    }
+  } catch {
+    // Fall through to plain-code parsing
+  }
+
+  return { code: trimmed };
+}
+
+export function buildVerifyPath(certificateId: string, sig?: string): string {
+  const encoded = encodeURIComponent(normalizeCode(certificateId));
+  return sig ? `/verify/${encoded}?sig=${encodeURIComponent(sig)}` : `/verify/${encoded}`;
+}
+
+export function formatShortDigest(sha256: string): string {
+  if (!sha256 || sha256.startsWith('REPLACE_')) return 'pending';
+  return `${sha256.slice(0, 4)}...${sha256.slice(-4)}`;
+}
+
+/**
  * Canonical payload serialized deterministically for SHA-256 verification.
  * Must stay identical to `scripts/generate-manifest-hashes.mjs`.
  */

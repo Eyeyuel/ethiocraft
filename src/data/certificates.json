@@ -30,5 +30,21 @@
     "status": "VERIFIED",
     "batchCode": "BATCH-BS-21",
     "payloadSha256": "65e31fd163bd7dd4f723132ec41dbf462c67281ff8bfd445027e7fb9d7df0994"
+  },
+  "CERT-ETTE-0005": {
+    "productId": "ETTE-2026-0005",
+    "issuer": "ETTE Quality & Origin Desk (Demo)",
+    "issuedAt": "2026-12-14",
+    "status": "VERIFIED",
+    "batchCode": "BATCH-LT-07",
+    "payloadSha256": "7b3e203e0162cb39f6f23a9169a82ba5976b60451624bd1094b63fbac7d2ef6c"
+  },
+  "CERT-ETTE-0006": {
+    "productId": "ETTE-2026-0006",
+    "issuer": "ETTE Quality & Origin Desk (Demo)",
+    "issuedAt": "2026-12-16",
+    "status": "VERIFIED",
+    "batchCode": "BATCH-WD-12",
+    "payloadSha256": "e5a34b71a1faed0faa75902f7d9be1b491c69d378e350e9da337ad6a4c7c0b39"
   }
 }

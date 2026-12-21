@@ -14,10 +14,23 @@
     "artisanGroupAm": "የጣና ሐይቅ ሸማኔዎች ህብረት ስራ ማህበር",
     "materials": ["Hand-spun cotton", "Natural indigo dye"],
     "materialsAm": ["በእጅ የተፈተለ ጥጥ", "ተፈጥሯዊ የኢንዲጎ ቀለም"],
-    "images": ["/images/craft_shemma_shawl.jpg"],
+    "images": [
+      "/images/craft_shemma_shawl.jpg",
+      "/images/hero_artisan_loom.jpg"
+    ],
     "certificateId": "CERT-ETTE-0001",
     "inStock": true,
-    "featured": true
+    "featured": true,
+    "description": "Lightweight ceremonial cotton shawl finished with a hand-loomed indigo and ochre tibeb border, woven over four days on a traditional wooden treadle loom.",
+    "descriptionAm": "በባህላዊ የእንጨት መሸመኛ ላይ በአራት ቀናት ውስጥ የተሸመነ፣ በሰማያዊ እና ወርቃማ ጥበብ ያጌጠ ቀላል የጥጥ ሸማ።",
+    "artisanStory": "Founded by 24 master weavers outside Gondar, the Lake Tana Weavers Cooperative spins highland cotton by hand before dyeing each tibeb border thread in small botanical vats. Every shawl carries its weaver's signature pattern density and batch record so buyers can verify regional provenance on delivery.",
+    "artisanStoryAm": "ከጎንደር ከተማ አጠገብ በ24 ባለሙያ ሸማኔዎች የተመሰረተው የጣና ሐይቅ ሸማኔዎች ማህበር የሀገር ውስጥ ጥጥን በእጅ በመፍተል እና በተፈጥሮ ቀለሞች በማቅለም ጥራት ያላቸውን ሸማዎች ያዘጋጃል።",
+    "specs": {
+      "Dimensions": "220 × 85 cm",
+      "Weight": "340 g",
+      "Technique": "Hand-spun treadle loom weave",
+      "Care": "Cold hand wash, dry flat in shade"
+    }
   },
   {
     "id": "ETTE-2026-0002",
@@ -37,7 +50,17 @@
     "images": ["/images/craft_jebena_pottery.jpg"],
     "certificateId": "CERT-ETTE-0002",
     "inStock": true,
-    "featured": true
+    "featured": true,
+    "description": "Traditional Ethiopian coffee brewing vessel shaped by coil technique from mineral-rich river clay, pebble-burnished and pit-fired for its deep charcoal sheen.",
+    "descriptionAm": "ከወንዝ አካባቢ በተገኘ ጥራት ያለው ሸክላ በእጅ ተቀርጾ፣ ተወልውሎ እና በባህላዊ ምድጃ ተጠብሶ የተዘጋጀ የቡና ጀበና።",
+    "artisanStory": "Women potters along the Gibe Valley harvest clay seasonally, resting and wedging it with fine sand before shaping each bulbous body without a wheel. After firing over eucalyptus embers, the pots are sealed with natural smoke for smooth heat retention during coffee ceremonies.",
+    "artisanStoryAm": "የጊቤ ሸለቆ ሴት ሸክላ ሰሪዎች ከትውልድ ወደ ትውልድ የተላለፈውን ጥበብ በመጠቀም ለቡና ስነ-ስርዓት ሙቀትን ጠብቆ የሚቆይ ጠንካራ ጀበና ያመርታሉ።",
+    "specs": {
+      "Dimensions": "26 cm tall × 16 cm base",
+      "Weight": "890 g",
+      "Technique": "Hand-coiled, pebble-burnished, pit-fired",
+      "Care": "Rinse warm water only; no harsh soap"
+    }
   },
   {
     "id": "ETTE-2026-0003",
@@ -57,7 +80,17 @@
     "images": ["/images/craft_lalibela_cross.jpg"],
     "certificateId": "CERT-ETTE-0003",
     "inStock": true,
-    "featured": true
+    "featured": true,
+    "description": "Intricate openwork Lalibela cross pendant crafted from fine drawn silver wire and tiny hand-soldered granules, suspended on a matching articulated chain.",
+    "descriptionAm": "በጥቃቅን የብር ሽቦ እና በእጅ ብየዳ የተሰራ፣ ባህላዊ የላሊበላ ቅርጽ ያለው የብር መስቀል ከሰንሰለቱ ጋር።",
+    "artisanStory": "Working from family benches near the rock-hewn churches, Lasta Heritage Silversmiths preserve century-old lost-wax and filigree techniques. Each cross is weighed, photographed, and logged in the demo registry so collectors can inspect the exact scrollwork on receipt.",
+    "artisanStoryAm": "ከላሊበላ ውቅር አብያተ ክርስቲያናት አቅራቢያ የሚገኙት የላስታ ቅርስ አንጥረኞች ረጅም ታሪክ ያለውን የብር ስራ ጥበብ ጠብቀው እየሰሩ ይገኛሉ።",
+    "specs": {
+      "Dimensions": "6.5 × 4.2 cm pendant",
+      "Weight": "28 g",
+      "Technique": "Hand-drawn filigree & granulation",
+      "Care": "Buff gently with dry polishing cloth"
+    }
   },
   {
     "id": "ETTE-2026-0004",
@@ -77,6 +110,76 @@
     "images": ["/images/craft_harar_basket.jpg"],
     "certificateId": "CERT-ETTE-0004",
     "inStock": true,
-    "featured": true
+    "featured": true,
+    "description": "Tightly coiled lidded serving basket decorated with bold Harari diamond geometry in terracotta, saffron ochre, and deep forest green natural dyes.",
+    "descriptionAm": "በቀይ አፈር፣ ቢጫ እና አረንጓዴ ተፈጥሯዊ ቀለሞች በሀረሪ ጂኦሜትሪ ጥበብ የተጠለፈ ባለክዳን መሶብ።",
+    "artisanStory": "Inside the historic walled city of Jugol, artisans spend weeks binding sun-cured highland grass with dyed raffia strips to create heirloom baskets with crisp geometric symmetry. Each batch documents origin guild and dye palette for transparent sourcing.",
+    "artisanStoryAm": "በታሪካዊቷ የጀጎል ከተማ ውስጥ የሚገኙ ሴት የእጅ ባለሙያዎች ለሳምንታት በጥንቃቄ በመጥለፍ የሚበረክት እና ውብ መሶብ ያዘጋጃሉ።",
+    "specs": {
+      "Dimensions": "32 cm diameter × 26 cm tall",
+      "Weight": "760 g",
+      "Technique": "Tight coil basketry",
+      "Care": "Dust with soft brush; keep away from moisture"
+    }
+  },
+  {
+    "id": "ETTE-2026-0005",
+    "slug": "oromo-hand-tooled-leather-tote",
+    "title": "Oromo Hand-Tooled Leather Tote",
+    "titleAm": "በእጅ የተሰራ የኦሮሞ ቆዳ ቦርሳ",
+    "category": "Leather",
+    "categoryAm": "የቆዳ ስራ",
+    "priceUsd": 110,
+    "currency": "USD",
+    "originRegion": "Oromia (Adama)",
+    "originRegionAm": "ኦሮሚያ (አዳማ)",
+    "artisanGroup": "Rift Valley Leatherworks Studio",
+    "artisanGroupAm": "የስምጥ ሸለቆ የቆዳ ስራ ስቱዲዮ",
+    "materials": ["Vegetable-tanned full-grain leather", "Waxed linen thread"],
+    "materialsAm": ["በተፈጥሮ የለፋ ቆዳ", "በሰም የተቀባ የሊነን ክር"],
+    "images": ["/images/craft_leather_tote.jpg"],
+    "certificateId": "CERT-ETTE-0005",
+    "inStock": true,
+    "featured": false,
+    "description": "Structured everyday leather tote featuring hand-tooled border motifs, rolled saddle-stitched handles, and brass hardware made to develop a rich warm patina.",
+    "descriptionAm": "በእጅ የተቀረጸ ጠርዝ እና በሰም በተቀባ ክር የተሰፋ፣ ረጅም እድሜ የሚኖረው ጠንካራ የቆዳ ቦርሳ።",
+    "artisanStory": "Rift Valley Leatherworks partners directly with small vegetable-tanning workshops in Adama, turning locally sourced hides into durable goods using beeswax edge finishing and hand-driven saddle stitching rather than synthetic glue.",
+    "artisanStoryAm": "የስምጥ ሸለቆ የቆዳ ስራ ስቱዲዮ በአዳማ ከሚገኙ አነስተኛ የቆዳ መልፊያዎች ጋር በመተባበር ጥራት ያላቸውን የቆዳ ቦርሳዎች ያመርታል።",
+    "specs": {
+      "Dimensions": "38 × 30 × 12 cm",
+      "Weight": "920 g",
+      "Technique": "Vegetable-tanning & saddle stitch",
+      "Care": "Condition twice yearly with neutral beeswax balm"
+    }
+  },
+  {
+    "id": "ETTE-2026-0006",
+    "slug": "sidama-hand-carved-wooden-stool",
+    "title": "Sidama Hand-Carved Wooden Stool",
+    "titleAm": "በእጅ የተቀረጸ የሲዳማ እንጨት በርጩማ",
+    "category": "Woodwork",
+    "categoryAm": "የእንጨት ስራ",
+    "priceUsd": 78,
+    "currency": "USD",
+    "originRegion": "Sidama (Hawassa)",
+    "originRegionAm": "ሲዳማ (ሀዋሳ)",
+    "artisanGroup": "Awasa Highland Woodcarvers",
+    "artisanGroupAm": "የሀዋሳ ደጋማ እንጨት ቀራጮች",
+    "materials": ["Reclaimed highland wanza wood", "Raw beeswax oil"],
+    "materialsAm": ["የተመረጠ የዋንዛ እንጨት", "ተፈጥሯዊ የንብ ሰም ዘይት"],
+    "images": ["/images/craft_wooden_stool.jpg"],
+    "certificateId": "CERT-ETTE-0006",
+    "inStock": false,
+    "featured": false,
+    "description": "One-piece sculpted coffee-ceremony stool carved from sustainably salvaged wanza timber with a subtly dished seat and tripod-braced legs.",
+    "descriptionAm": "ከተመረጠ የዋንዛ እንጨት በአንድ ቁራጭ ተቀርጾ እና በንብ ሰም ተወልውሎ የተዘጋጀ ባህላዊ የቡና በርጩማ።",
+    "artisanStory": "Each stool is adze-carved from a single seasoned block of fallen wanza hardwood by woodcarvers in the highlands above Hawassa. Because every batch is produced in small seasonal runs, pieces are logged individually and occasionally restock out of rotation.",
+    "artisanStoryAm": "ከሀዋሳ በላይ ባሉ ደጋማ ቦታዎች የሚገኙ የእንጨት ቀራጮች እያንዳንዱን በርጩማ ከአንድ የደረቀ የዋንዛ ግንድ በእጅ ይቀርጹታል።",
+    "specs": {
+      "Dimensions": "34 cm diameter × 24 cm tall",
+      "Weight": "2.4 kg",
+      "Technique": "Single-block adze carving",
+      "Care": "Wipe dry; refresh occasionally with beeswax oil"
+    }
   }
 ]
