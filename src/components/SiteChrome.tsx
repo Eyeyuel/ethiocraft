@@ -42,7 +42,7 @@ export interface SiteHeaderProps {
 export function SiteHeader({ className }: SiteHeaderProps) {
   const { lang, toggleLang, t } = useLanguage();
   const { resolvedTheme, toggleTheme } = useTheme();
-  const { totalCount } = useCart();
+  const { totalCount, openDrawer } = useCart();
   const { pathname } = useLocation();
 
   const navItems = [
@@ -117,17 +117,18 @@ export function SiteHeader({ className }: SiteHeaderProps) {
             )}
           </Button>
 
-          <Link
-            to="/cart"
+          <button
+            type="button"
+            onClick={openDrawer}
             aria-label={`${t.nav.openBagAria} (${totalCount})`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-border bg-surface px-2.5 text-xs font-semibold text-ink transition-colors duration-[120ms] ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-9 sm:px-3"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-border bg-surface px-2.5 text-xs font-semibold text-ink transition-colors duration-[120ms] ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-9 sm:px-3"
           >
             <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />
             <span className="hidden sm:inline">{t.nav.cart}</span>
             <Badge variant="numeric" ariaHidden>
               {totalCount}
             </Badge>
-          </Link>
+          </button>
         </div>
       </div>
     </header>

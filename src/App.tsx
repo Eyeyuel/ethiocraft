@@ -2,7 +2,10 @@ import { motion } from 'motion/react';
 import { Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 
 import { DemoBanner, SiteFooter, SiteHeader } from '@/components/SiteChrome';
+import { CartDrawer } from '@/components/cart/CartDrawer';
+import { DemoInquiryModal } from '@/components/cart/DemoInquiryModal';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { CartPage } from '@/pages/CartPage';
 import { CatalogPage } from '@/pages/CatalogPage';
 import { LandingPage } from '@/pages/LandingPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
@@ -57,10 +60,7 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />
-          <Route
-            path="/cart"
-            element={<PlaceholderRoute title={t.nav.cart} description={t.routes.cart} />}
-          />
+          <Route path="/cart" element={<CartPage />} />
           <Route
             path="/verify"
             element={
@@ -87,6 +87,8 @@ export default function App() {
       </main>
 
       <SiteFooter />
+      <CartDrawer />
+      <DemoInquiryModal />
     </div>
   );
 }
