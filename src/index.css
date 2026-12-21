@@ -4,7 +4,7 @@
 /* Class-based dark mode for Tailwind CSS v4 */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Semantic light & dark theme tokens — Warm Ethiopian Artisan Palette */
+/* Semantic light & dark theme tokens — synced with DESIGN.md (Stitch) */
 :root {
   color-scheme: light;
 
@@ -15,6 +15,8 @@
 
   --ink: #1f1b18;
   --ink-muted: #665d54;
+  --on-surface: #1f1b18;
+  --on-surface-muted: #1f1b18;
 
   --primary: #b4532a;
   --primary-hover: #9c441f;
@@ -22,12 +24,18 @@
 
   --verified: #1f5e3b;
   --verified-soft: #e6f2eb;
+  --on-verified: #ffffff;
+  --on-verified-soft: #1f5e3b;
 
   --accent: #c8922a;
   --accent-soft: #f9f0dc;
+  --on-accent: #1f1b18;
+  --on-accent-soft: #664810;
 
   --danger: #a62b2b;
   --danger-soft: #f9e8e8;
+  --on-danger: #ffffff;
+  --on-danger-soft: #a62b2b;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -44,6 +52,8 @@
 
   --ink: #f5efe6;
   --ink-muted: #b6aba0;
+  --on-surface: #f5efe6;
+  --on-surface-muted: #f5efe6;
 
   --primary: #df7648;
   --primary-hover: #e8895e;
@@ -51,12 +61,18 @@
 
   --verified: #46a873;
   --verified-soft: #162e22;
+  --on-verified: #141210;
+  --on-verified-soft: #46a873;
 
   --accent: #e2ae4b;
   --accent-soft: #302614;
+  --on-accent: #141210;
+  --on-accent-soft: #e2ae4b;
 
   --danger: #e05c5c;
   --danger-soft: #331a1a;
+  --on-danger: #141210;
+  --on-danger-soft: #e05d5d;
 }
 
 @theme inline {
@@ -67,6 +83,8 @@
 
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
 
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
@@ -74,12 +92,18 @@
 
   --color-verified: var(--verified);
   --color-verified-soft: var(--verified-soft);
+  --color-on-verified: var(--on-verified);
+  --color-on-verified-soft: var(--on-verified-soft);
 
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-on-accent-soft: var(--on-accent-soft);
 
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+  --color-on-danger-soft: var(--on-danger-soft);
 
   --font-display: "Fraunces Variable", "Fraunces", "Noto Sans Ethiopic", Georgia, serif;
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
@@ -107,7 +131,7 @@
       color 0.2s ease;
   }
 
-  /* Better line-height for Ethiopic script */
+  /* Generous line-height for Ethiopic script readability */
   :lang(am) {
     line-height: 1.65;
   }

@@ -1,0 +1,80 @@
+import { CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { useLanguage } from '@/i18n/LanguageContext';
+import type { Product } from '@/types/manifest';
+
+export interface ProductCardProps {
+  readonly product: Product;
+  readonly onAddToBag: (product: Product) => void;
+}
+
+export function ProductCard({ product, onAddToBag }: ProductCardProps) {
+  const { lang, t } = useLanguage();
+
+  const title = lang === 'am' && product.titleAm ? product.titleAm : product.title;
+  const origin =
+    lang === 'am' && product.originRegionAm
+      ? product.originRegionAm
+      : product.originRegion;
+  const category =
+    lang === 'am' && product.categoryAm ? product.categoryAm : product.category;
+
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface transition-colors duration-[120ms] ease-out hover:border-primary/40">
+      <Link
+        to={`/products/${product.slug}`}
+        className="block aspect-[4/3] overflow-hidden bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <img
+          src={product.images[0]}
+          alt={title}
+          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          loading="lazy"
+        />
+      </Link>
+
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <Link
+            to={`/verify/${product.certificateId}`}
+            className="truncate font-mono text-xs font-medium text-ink-muted hover:text-primary"
+          >
+            {product.certificateId}
+          </Link>
+          <Badge variant="verifiedCompact" className="shrink-0">
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t.featured.verifiedBadge}</span>
+          </Badge>
+        </div>
+
+        <header className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <Link to={`/products/${product.slug}`}>
+              <h3 className="font-display text-xl font-semibold leading-[26px] text-ink transition-colors hover:text-primary">
+                {title}
+              </h3>
+            </Link>
+            <p className="mt-0.5 text-sm leading-[22px] text-ink-muted">
+              {origin} • {category}
+            </p>
+          </div>
+          <span className="shrink-0 text-sm font-semibold leading-5 text-ink tabular-nums">
+            ${product.priceUsd}
+          </span>
+        </header>
+
+        <footer className="mt-auto pt-2">
+          <Button
+            size="full"
+            disabled={!product.inStock}
+            onClick={() => onAddToBag(product)}
+          >
+            {product.inStock ? t.featured.addToBag : t.featured.outOfStock}
+          </Button>
+        </footer>
+      </div>
+    </article>
+  );
+}

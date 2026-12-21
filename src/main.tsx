@@ -15,26 +15,31 @@ import { Toaster } from 'sonner';
 
 import App from './App.tsx';
 import './index.css';
+import { CartProvider } from './hooks/useCart.tsx';
 import { LanguageProvider } from './i18n/LanguageContext.tsx';
 import { ThemeProvider, useTheme } from './theme/ThemeContext.tsx';
 
 function ThemedToaster() {
   const { resolvedTheme } = useTheme();
-  return <Toaster theme={resolvedTheme} position="bottom-right" richColors closeButton />;
+  return (
+    <Toaster theme={resolvedTheme} position="bottom-right" richColors closeButton />
+  );
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <LanguageProvider>
-        <MotionConfig reducedMotion="user">
-          <Tooltip.Provider delayDuration={250}>
-            <BrowserRouter>
-              <App />
-              <ThemedToaster />
-            </BrowserRouter>
-          </Tooltip.Provider>
-        </MotionConfig>
+        <CartProvider>
+          <MotionConfig reducedMotion="user">
+            <Tooltip.Provider delayDuration={250}>
+              <BrowserRouter>
+                <App />
+                <ThemedToaster />
+              </BrowserRouter>
+            </Tooltip.Provider>
+          </MotionConfig>
+        </CartProvider>
       </LanguageProvider>
     </ThemeProvider>
   </StrictMode>,

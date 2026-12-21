@@ -1,0 +1,38 @@
+{
+  "projectId": "1493998102380880209",
+  "title": "Comprehensive UI/UX Redesign",
+  "designSystem": {
+    "name": "assets/canvas_node_node_12462082400627507688",
+    "displayName": "EthioCraft Verify & Market - Design System"
+  },
+  "lastSyncTime": "2026-12-21T12:45:00.000Z",
+  "screens": {
+    "landingDesktop": {
+      "id": "node_14160582478247061556",
+      "label": "Landing Page (Desktop)",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "height": 1832,
+      "sourceScreen": "projects/1493998102380880209/screens/node_14160582478247061556",
+      "htmlFile": "projects/1493998102380880209/files/node_14160582478247061556",
+      "localHtml": ".stitch/designs/landing-desktop.html"
+    },
+    "landingMobile": {
+      "id": "node_17560885705131505415",
+      "label": "Landing Page (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 2038,
+      "sourceScreen": "projects/1493998102380880209/screens/node_17560885705131505415",
+      "htmlFile": "projects/1493998102380880209/files/node_17560885705131505415",
+      "localHtml": ".stitch/designs/landing-mobile.html"
+    }
+  },
+  "assets": [
+    "/images/hero_artisan_loom.jpg",
+    "/images/craft_shemma_shawl.jpg",
+    "/images/craft_jebena_pottery.jpg",
+    "/images/craft_lalibela_cross.jpg",
+    "/images/craft_harar_basket.jpg"
+  ]
+}
