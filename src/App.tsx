@@ -1,4 +1,4 @@
-import { Compass, LayoutDashboard } from 'lucide-react';
+import { Compass } from 'lucide-react';
 import { Suspense, lazy } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 
@@ -41,6 +41,11 @@ const SellerStorefrontPage = lazy(() =>
     default: m.SellerStorefrontPage,
   })),
 );
+const SellerDashboardPage = lazy(() =>
+  import('@/pages/SellerDashboardPage').then((m) => ({
+    default: m.SellerDashboardPage,
+  })),
+);
 
 function RouteFallback() {
   return (
@@ -76,23 +81,7 @@ export default function App() {
               path="/seller"
               element={
                 <ProtectedSellerRoute>
-                  <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-                    <EmptyState
-                      icon={<LayoutDashboard className="h-6 w-6 text-primary" aria-hidden="true" />}
-                      title={t.auth.phaseEPreviewTitle}
-                      description={t.auth.phaseEPreviewBody}
-                      actions={
-                        <>
-                          <Button asChild>
-                            <Link to="/catalog">{t.nav.catalog}</Link>
-                          </Button>
-                          <Button asChild variant="secondary">
-                            <Link to="/verify">{t.auth.phaseEPreviewVerifyCta}</Link>
-                          </Button>
-                        </>
-                      }
-                    />
-                  </div>
+                  <SellerDashboardPage />
                 </ProtectedSellerRoute>
               }
             />

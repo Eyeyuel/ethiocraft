@@ -3,35 +3,42 @@ import { toast } from 'sonner';
 import { FeaturedCraftsSection } from '@/components/FeaturedCraftsSection';
 import { HeroSection } from '@/components/HeroSection';
 import { HowItWorksSection } from '@/components/HowItWorksSection';
-import certificatesData from '@/data/certificates.json';
 import { HERO_MEDIA } from '@/data/landing';
-import productsData from '@/data/products.json';
 import { useCart } from '@/hooks/useCart';
+import { useSellerStore } from '@/hooks/useSellerStore';
 import { useLanguage } from '@/i18n/LanguageContext';
-import type { CertificateRegistry, Product } from '@/types/manifest';
+import { getAllProducts, getCertificateById } from '@/lib/catalog';
+import type { Product } from '@/types/manifest';
 
 export interface LandingPageProps {
   readonly className?: string;
 }
 
-const allProducts = productsData as Product[];
-const certificates = certificatesData as CertificateRegistry;
-
 export function LandingPage({ className }: LandingPageProps) {
   const { addItem } = useCart();
+  const { version } = useSellerStore();
   const { lang, t } = useLanguage();
+
+  const allProducts = useMemo(() => {
+    void version;
+    return getAllProducts();
+  }, [version]);
 
   const featuredProducts = useMemo(
     () => allProducts.filter((item) => item.featured),
-    [],
+    [allProducts],
   );
 
-  const heroCertificate = certificates[HERO_MEDIA.featuredCertificateId];
+  const heroCertificate = useMemo(() => {
+    void version;
+    return getCertificateById(HERO_MEDIA.featuredCertificateId);
+  }, [version]);
+
   const heroProduct = useMemo(
     () =>
       allProducts.find((item) => item.id === heroCertificate?.productId) ??
       allProducts[0],
-    [heroCertificate],
+    [allProducts, heroCertificate],
   );
 
   const handleAddToBag = useCallback(

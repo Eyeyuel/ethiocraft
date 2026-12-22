@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useSellerStore } from '@/hooks/useSellerStore';
 import { getAllProducts } from '@/lib/catalog';
 import type { Product } from '@/types/manifest';
 
@@ -13,6 +14,7 @@ function isValidSort(raw: string | null): raw is CatalogSort {
 
 export function useCatalogFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { version } = useSellerStore();
 
   const query = searchParams.get('q') ?? '';
   const category = searchParams.get('category') ?? ALL_CATEGORY;
@@ -91,6 +93,7 @@ export function useCatalogFilter() {
   }, [setSearchParams]);
 
   const filteredProducts = useMemo<Product[]>(() => {
+    void version;
     const all = getAllProducts();
     const q = query.trim().toLowerCase();
 
@@ -130,7 +133,7 @@ export function useCatalogFilter() {
       if (featDiff !== 0) return featDiff;
       return Number(b.inStock) - Number(a.inStock);
     });
-  }, [category, inStockOnly, query, sort]);
+  }, [category, inStockOnly, query, sort, version]);
 
   const hasActiveFilters =
     query.trim().length > 0 || category !== ALL_CATEGORY || inStockOnly;

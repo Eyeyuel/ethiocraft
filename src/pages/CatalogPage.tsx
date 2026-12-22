@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useCart } from '@/hooks/useCart';
 import { useCatalogFilter } from '@/hooks/useCatalogFilter';
+import { useSellerStore } from '@/hooks/useSellerStore';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getAllProducts, localizeProduct } from '@/lib/catalog';
 import type { Product } from '@/types/manifest';
@@ -22,6 +23,7 @@ export interface CatalogPageProps {
 export function CatalogPage({ className }: CatalogPageProps) {
   const { lang, t } = useLanguage();
   const { addItem } = useCart();
+  const { version } = useSellerStore();
   const {
     allCategoryValue,
     query,
@@ -37,6 +39,7 @@ export function CatalogPage({ className }: CatalogPageProps) {
   } = useCatalogFilter();
 
   const categories = useMemo<CatalogCategoryOption[]>(() => {
+    void version;
     const map = new Map<string, string>();
     for (const product of getAllProducts()) {
       if (!map.has(product.category)) {
@@ -47,7 +50,7 @@ export function CatalogPage({ className }: CatalogPageProps) {
       { value: allCategoryValue, label: t.catalog.allCategory },
       ...Array.from(map.entries()).map(([value, label]) => ({ value, label })),
     ];
-  }, [allCategoryValue, lang, t.catalog.allCategory]);
+  }, [allCategoryValue, lang, t.catalog.allCategory, version]);
 
   const handleAddToBag = useCallback(
     (product: Product) => {

@@ -10,6 +10,7 @@ import { ProductPurchasePanel } from '@/components/product/ProductPurchasePanel'
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useCart } from '@/hooks/useCart';
+import { useSellerStore } from '@/hooks/useSellerStore';
 import { useLanguage } from '@/i18n/LanguageContext';
 import {
   getCertificateById,
@@ -27,6 +28,8 @@ export function ProductDetailPage({ className }: ProductDetailPageProps) {
   const { slug } = useParams();
   const { lang, t } = useLanguage();
   const { addItem } = useCart();
+  const { version } = useSellerStore();
+  void version;
 
   const product = slug ? getProductBySlug(slug) : undefined;
 

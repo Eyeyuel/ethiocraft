@@ -8,6 +8,7 @@ import { PassportStatusBanner } from '@/components/passport/PassportStatusBanner
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useScanHistory } from '@/hooks/useScanHistory';
+import { useSellerStore } from '@/hooks/useSellerStore';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getSellerSlugForProduct, localizeProduct } from '@/lib/catalog';
 import { verifyCode } from '@/lib/verify';
@@ -23,11 +24,13 @@ export function PassportPage({ className }: PassportPageProps) {
   const sig = searchParams.get('sig');
   const { lang, t } = useLanguage();
   const { getRecord, recordScan, claimCertificate, resetCertificate } = useScanHistory();
+  const { version } = useSellerStore();
 
   const [result, setResult] = useState<VerificationResult | null>(null);
   const lastRecordedKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
+    void version;
     let active = true;
     const visitKey = `${code}|${sig ?? ''}`;
 
@@ -44,7 +47,7 @@ export function PassportPage({ className }: PassportPageProps) {
     return () => {
       active = false;
     };
-  }, [code, sig, recordScan]);
+  }, [code, sig, recordScan, version]);
 
   const routeHint = sig ? `/verify/${code}?sig=${sig}` : `/verify/${code}`;
 
