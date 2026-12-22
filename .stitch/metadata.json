@@ -5,7 +5,7 @@
     "name": "assets/canvas_node_node_12462082400627507688",
     "displayName": "EthioCraft Verify & Market - Design System"
   },
-  "lastSyncTime": "2026-12-21T12:45:00.000Z",
+  "lastSyncTime": "2026-12-22T12:33:29.869Z",
   "screens": {
     "landingDesktop": {
       "id": "node_14160582478247061556",
@@ -34,5 +34,52 @@
     "/images/craft_jebena_pottery.jpg",
     "/images/craft_lalibela_cross.jpg",
     "/images/craft_harar_basket.jpg"
+  ],
+  "phaseAScreens": [
+    {
+      "path": "screens/login-desktop/LoginDesktop.html",
+      "localHtml": ".stitch/designs/LoginDesktop.html",
+      "bytes": 15979
+    },
+    {
+      "path": "screens/signup-desktop/SignupDesktop.html",
+      "localHtml": ".stitch/designs/SignupDesktop.html",
+      "bytes": 19296
+    },
+    {
+      "path": "screens/seller-dashboard-desktop/SellerDashboardDesktop.html",
+      "localHtml": ".stitch/designs/SellerDashboardDesktop.html",
+      "bytes": 29155
+    },
+    {
+      "path": "screens/seller-modals-desktop/SellerModalsDesktop.html",
+      "localHtml": ".stitch/designs/SellerModalsDesktop.html",
+      "bytes": 23093
+    },
+    {
+      "path": "screens/seller-orders-profile-desktop/SellerOrdersProfileDesktop.html",
+      "localHtml": ".stitch/designs/SellerOrdersProfileDesktop.html",
+      "bytes": 24778
+    },
+    {
+      "path": "screens/seller-storefront-desktop/SellerStorefrontDesktop.html",
+      "localHtml": ".stitch/designs/SellerStorefrontDesktop.html",
+      "bytes": 19557
+    },
+    {
+      "path": "screens/login-mobile/LoginMobile.html",
+      "localHtml": ".stitch/designs/LoginMobile.html",
+      "bytes": 9463
+    },
+    {
+      "path": "screens/seller-dashboard-mobile/SellerDashboardMobile.html",
+      "localHtml": ".stitch/designs/SellerDashboardMobile.html",
+      "bytes": 11883
+    },
+    {
+      "path": "screens/seller-storefront-mobile/SellerStorefrontMobile.html",
+      "localHtml": ".stitch/designs/SellerStorefrontMobile.html",
+      "bytes": 10867
+    }
   ]
 }

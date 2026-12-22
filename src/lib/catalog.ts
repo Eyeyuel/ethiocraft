@@ -1,38 +1,84 @@
 import certificatesData from '@/data/certificates.json';
 import productsData from '@/data/products.json';
+import { STATIC_PRODUCT_SELLER_MAP } from '@/data/sellers';
 import type { Language } from '@/i18n/LanguageContext';
+import {
+  getCustomCertificates,
+  getCustomProducts,
+  getStoredSellers,
+  type StoredProduct,
+} from '@/lib/demoStore';
+import type { SellerProfile } from '@/types/demo';
 import type { Certificate, CertificateRegistry, Product } from '@/types/manifest';
 
-const products = productsData as Product[];
-const certificates = certificatesData as CertificateRegistry;
+const staticProducts = productsData as Product[];
+const staticCertificates = certificatesData as CertificateRegistry;
 
-export function getAllProducts(): readonly Product[] {
-  return products;
+/**
+ * Returns all products: static seed catalog overlaid with seller-created
+ * or edited products persisted in browser localStorage.
+ */
+export function getAllProducts(): readonly StoredProduct[] {
+  const custom = getCustomProducts();
+  if (custom.length === 0) return staticProducts;
+
+  const byId = new Map<string, StoredProduct>();
+  for (const item of staticProducts) {
+    byId.set(item.id, {
+      ...item,
+      sellerSlug: STATIC_PRODUCT_SELLER_MAP[item.id],
+    });
+  }
+  for (const item of custom) {
+    byId.set(item.id, item);
+  }
+  return Array.from(byId.values());
 }
 
-export function getFeaturedProducts(): readonly Product[] {
-  return products.filter((item) => item.featured);
+export function getFeaturedProducts(): readonly StoredProduct[] {
+  return getAllProducts().filter((item) => item.featured);
 }
 
-export function getProductById(productId: string): Product | undefined {
-  return products.find((item) => item.id === productId);
+export function getProductById(productId: string): StoredProduct | undefined {
+  return getAllProducts().find((item) => item.id === productId);
 }
 
-export function getProductBySlug(slug: string): Product | undefined {
-  return products.find((item) => item.slug === slug);
+export function getProductBySlug(slug: string): StoredProduct | undefined {
+  return getAllProducts().find((item) => item.slug === slug);
 }
 
 export function getCertificateById(certificateId: string): Certificate | undefined {
-  return certificates[certificateId];
+  const custom = getCustomCertificates();
+  return custom[certificateId] ?? staticCertificates[certificateId];
+}
+
+export function getAllSellers(): readonly SellerProfile[] {
+  return getStoredSellers();
+}
+
+export function getSellerBySlug(slug: string): SellerProfile | undefined {
+  return getStoredSellers().find((seller) => seller.slug === slug);
+}
+
+export function getSellerSlugForProduct(product: StoredProduct): string | undefined {
+  return product.sellerSlug ?? STATIC_PRODUCT_SELLER_MAP[product.id];
+}
+
+export function getProductsBySeller(sellerSlug: string): readonly StoredProduct[] {
+  return getAllProducts().filter(
+    (item) => getSellerSlugForProduct(item) === sellerSlug,
+  );
 }
 
 export function getCategories(): readonly string[] {
-  const unique = new Set(products.map((item) => item.category));
+  const unique = new Set(getAllProducts().map((item) => item.category));
   return Array.from(unique);
 }
 
-export function getRelatedProducts(product: Product, limit = 3): readonly Product[] {
-  return products.filter((item) => item.id !== product.id).slice(0, limit);
+export function getRelatedProducts(product: Product, limit = 3): readonly StoredProduct[] {
+  return getAllProducts()
+    .filter((item) => item.id !== product.id)
+    .slice(0, limit);
 }
 
 export interface LocalizedProductCopy {

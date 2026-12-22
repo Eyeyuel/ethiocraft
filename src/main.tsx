@@ -15,8 +15,11 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import { ThemedToaster } from './components/ThemedToaster.tsx';
 import './index.css';
+import { AuthProvider } from './hooks/useAuth.tsx';
 import { CartProvider } from './hooks/useCart.tsx';
+import { OrdersProvider } from './hooks/useOrders.tsx';
 import { ScanHistoryProvider } from './hooks/useScanHistory.tsx';
+import { SellerStoreProvider } from './hooks/useSellerStore.tsx';
 import { LanguageProvider } from './i18n/LanguageContext.tsx';
 import { ThemeProvider } from './theme/ThemeContext.tsx';
 
@@ -24,18 +27,24 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <LanguageProvider>
-        <CartProvider>
-          <ScanHistoryProvider>
-            <MotionConfig reducedMotion="user">
-              <Tooltip.Provider delayDuration={250}>
-                <BrowserRouter>
-                  <App />
-                  <ThemedToaster />
-                </BrowserRouter>
-              </Tooltip.Provider>
-            </MotionConfig>
-          </ScanHistoryProvider>
-        </CartProvider>
+        <AuthProvider>
+          <SellerStoreProvider>
+            <OrdersProvider>
+              <CartProvider>
+                <ScanHistoryProvider>
+                  <MotionConfig reducedMotion="user">
+                    <Tooltip.Provider delayDuration={250}>
+                      <BrowserRouter>
+                        <App />
+                        <ThemedToaster />
+                      </BrowserRouter>
+                    </Tooltip.Provider>
+                  </MotionConfig>
+                </ScanHistoryProvider>
+              </CartProvider>
+            </OrdersProvider>
+          </SellerStoreProvider>
+        </AuthProvider>
       </LanguageProvider>
     </ThemeProvider>
   </StrictMode>,

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Modals — Add Product &amp; QR Shipping Tag — EthioCraft Verify &amp; Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Demo / Prototype Registry Top Strip -->
+    <div role="region" aria-label="Demo registry notice" class="w-full px-md py-sm bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
+      <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">science</span>
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        Demo / Prototype Registry — Static SHA-256 verification &amp; simulated cart inquiry (no live charge)
+      </p>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="max-w-6xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-ink dark:text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Verify &amp; Market</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="#catalog" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Catalog</a>
+          <a href="#verify" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Verify</a>
+          <a href="#qr-cards" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">QR Cards</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" aria-label="Switch language" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border text-light-ink dark:text-dark-ink font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">language</span>
+            <span data-design-text-token="label-sm">EN / አማ</span>
+          </button>
+          <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-ink dark:text-dark-ink">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" aria-label="Account menu: Lake Tana Weavers" class="inline-flex items-center gap-xs px-md py-xs h-9 rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border text-light-ink dark:text-dark-ink font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-verified dark:text-dark-verified" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm">Lake Tana Weavers</span>
+            <span class="material-symbols-outlined text-[16px] text-light-ink-muted dark:text-dark-ink-muted" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Softly Dimmed Dashboard Backdrop with Side-by-Side Production Modals -->
+    <main id="top" class="flex-1 bg-light-surface-muted/70 dark:bg-dark-surface-muted/70 py-2xl px-lg">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Card: Add / Edit Product Modal -->
+        <section aria-label="Add or Edit Product Modal" class="lg:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between pb-sm border-b border-light-border dark:border-dark-border">
+            <h1 class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Add / Edit Product</h1>
+            <button type="button" aria-label="Close modal" class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-ink-muted dark:text-dark-ink-muted hover:bg-light-surface-muted">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <form class="flex flex-col gap-md" onsubmit="return false;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Title (EN) *</span>
+                <input type="text" value="Handwoven Shemma Shawl" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Title (አማ Optional)</span>
+                <input type="text" value="በእጅ የተሸመነ ሸማ" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Category</span>
+                <select class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                  <option selected>Textiles</option>
+                  <option>Pottery</option>
+                  <option>Metalwork</option>
+                  <option>Basketry</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Origin Region</span>
+                <select class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                  <option selected>Amhara (Gondar)</option>
+                  <option>Oromia (Jimma)</option>
+                  <option>Harari</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Price (USD)</span>
+                <input type="number" value="85" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-md tabular-nums">
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Materials:</span>
+                <span class="px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm" data-design-text-token="label-sm">Hand-spun cotton</span>
+                <span class="px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm" data-design-text-token="label-sm">Natural indigo</span>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">toggle_on</span>
+                <span data-design-text-token="label-sm">In Stock</span>
+              </span>
+            </div>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Description &amp; Artisan Story</span>
+              <textarea rows="2" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">Loomed on traditional wooden pit looms in Gondar with fermented local indigo tibeb trim.</textarea>
+            </label>
+
+            <!-- Specifications Fields -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Dimensions</span>
+                <input type="text" value="210 × 95 cm" class="w-full px-sm py-xs rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Weight</span>
+                <input type="text" value="420 g" class="w-full px-sm py-xs rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Technique</span>
+                <input type="text" value="Pit-loom" class="w-full px-sm py-xs rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Care</span>
+                <input type="text" value="Cold hand wash" class="w-full px-sm py-xs rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+            </div>
+
+            <!-- Image Picker: Upload Dropzone + Preset Thumbnails -->
+            <div class="flex flex-col gap-sm">
+              <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Product Photo</span>
+              <div class="border-2 border-dashed border-light-border dark:border-dark-border rounded-md p-md bg-light-bg dark:bg-dark-bg flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary" aria-hidden="true">cloud_upload</span>
+                <span class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Upload photo — resized for browser storage</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" class="w-14 h-14 rounded-sm overflow-hidden border-2 border-light-primary dark:border-dark-primary"><img src="../../images/craft_shemma_shawl.jpg" alt="Shemma Shawl preset" class="w-full h-full object-cover"></button>
+                <button type="button" class="w-14 h-14 rounded-sm overflow-hidden border border-light-border dark:border-dark-border opacity-75"><img src="../../images/craft_jebena_pottery.jpg" alt="Jebena preset" class="w-full h-full object-cover"></button>
+                <button type="button" class="w-14 h-14 rounded-sm overflow-hidden border border-light-border dark:border-dark-border opacity-75"><img src="../../images/craft_lalibela_cross.jpg" alt="Cross preset" class="w-full h-full object-cover"></button>
+                <button type="button" class="w-14 h-14 rounded-sm overflow-hidden border border-light-border dark:border-dark-border opacity-75"><img src="../../images/craft_harar_basket.jpg" alt="Mesob preset" class="w-full h-full object-cover"></button>
+              </div>
+            </div>
+
+            <!-- Auto-Issue Info Banner -->
+            <div class="p-sm rounded-md bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Mock ETTE Verified certificate &amp; signed QR tag auto-issue on save</span>
+            </div>
+
+            <div class="flex items-center justify-end gap-sm pt-xs">
+              <button type="button" class="px-md py-sm rounded-md bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-lg" data-design-text-token="label-lg">Cancel</button>
+              <button type="submit" class="px-lg py-sm rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">Save Product &amp; Issue Tag</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Card: Printable Order QR Shipping Tag Modal -->
+        <section aria-label="Printable Order QR Shipping Tag Modal" class="lg:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between pb-sm border-b border-light-border dark:border-dark-border">
+            <h2 class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Order QR Shipping Tag</h2>
+            <button type="button" aria-label="Close tag modal" class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-ink-muted dark:text-dark-ink-muted hover:bg-light-surface-muted">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Cut-Ready Dashed Shipping Tag Card -->
+          <div class="border-2 border-dashed border-light-border dark:border-dark-border rounded-lg p-lg bg-light-bg dark:bg-dark-bg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">EthioCraft</span>
+              <span class="px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm" data-design-text-token="label-sm">Shipping Tag</span>
+            </div>
+
+            <div class="flex items-center gap-sm">
+              <img src="../../images/craft_shemma_shawl.jpg" alt="Handwoven Shemma Shawl" class="w-12 h-12 rounded-sm object-cover border border-light-border dark:border-dark-border shrink-0">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Lake Tana Weavers Cooperative</span>
+                <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">Order: DEMO-ORD-2026-0412</span>
+              </div>
+            </div>
+
+            <!-- High-Contrast Square QR Block -->
+            <div class="aspect-square max-w-[180px] mx-auto w-full rounded-md bg-light-surface border border-light-border p-sm flex items-center justify-center text-light-ink">
+              <span class="material-symbols-outlined text-[128px]" aria-hidden="true">qr_code_2</span>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-xs pt-xs border-t border-light-border dark:border-dark-border">
+              <div>
+                <dt class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Certificate ID</dt>
+                <dd class="font-mono text-mono-sm text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0001</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">SKU</dt>
+                <dd class="font-mono text-mono-sm text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="mono-sm">ETTE-2026-0001</dd>
+              </div>
+            </dl>
+
+            <p class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted text-center" data-design-text-token="label-sm">
+              Attach to finished item before shipping • No PII stored
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" class="inline-flex items-center justify-center gap-xs py-sm rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+              <span>Print Tag</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-xs py-sm rounded-md bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Download PNG</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Pilot Roadmap Footer -->
+    <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface py-xl">
+      <div class="max-w-6xl mx-auto px-lg flex flex-col md:flex-row items-start justify-between gap-lg">
+        <div class="flex flex-col gap-xs max-w-xl">
+          <div class="flex items-center gap-sm">
+            <span class="font-display text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">EthioCraft Verify &amp; Market</span>
+            <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">v1.0 MVP</span>
+          </div>
+          <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+            <strong class="font-label text-light-ink dark:text-dark-ink">Pilot Roadmap:</strong> Production upgrades add ETTE API &amp; ERP inventory sync, server-side HSM signing, per-unit scan tracking, tamper-evident NFC/QR seals, and escrow checkout.
+          </p>
+        </div>
+        <div class="flex flex-col sm:items-end gap-xs">
+          <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Target Partner: ETTE (KAMA Track)</span>
+          <div class="flex items-center gap-sm">
+            <span class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Zero-Backend Static Registry • Demo Only</span>
+            <button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Reset Demo Data</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      if (btn && icon) {
+        icon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('ethiocraft-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

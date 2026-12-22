@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login (Mobile) — EthioCraft Verify &amp; Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Compact Demo Notice -->
+    <div role="region" aria-label="Demo registry notice" class="w-full px-md py-xs bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-xs text-center">
+      <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">science</span>
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">Demo / Prototype Registry (No live charge)</p>
+    </div>
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="px-md h-14 flex items-center justify-between gap-sm">
+        <a href="#top" class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+          </span>
+          <span class="font-display text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">EthioCraft</span>
+        </a>
+        <div class="flex items-center gap-xs">
+          <button type="button" aria-label="Switch language" class="inline-flex items-center justify-center px-sm h-8 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm" data-design-text-token="label-sm">EN</button>
+          <button type="button" id="theme-toggle-mobile" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span id="theme-icon-mobile" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" aria-label="Open shopping bag with 2 items" class="inline-flex items-center gap-xs px-sm h-8 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span class="inline-flex items-center justify-center min-w-5 h-4 px-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 px-md py-lg flex flex-col justify-center">
+      <section class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-md">
+        <span class="inline-flex self-start items-center gap-xs px-sm py-xs rounded-full bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storage</span>
+          <span data-design-text-token="label-sm">Demo Account — Local Browser Storage Only</span>
+        </span>
+
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-display text-headline-lg-mobile text-light-ink dark:text-dark-ink" data-design-text-token="headline-lg-mobile">Sign in to EthioCraft</h1>
+          <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+            Access your cooperative workspace or continue as a buyer.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-md" onsubmit="return false;">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Email</span>
+            <input type="email" value="laketana@ethiocraft.demo" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+          </label>
+
+          <div class="flex flex-col gap-xs">
+            <label for="mobile-login-password" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Password</label>
+            <div class="relative flex items-center">
+              <input id="mobile-login-password" type="password" value="demo-pass-2026" class="w-full pl-md pr-11 py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              <button type="button" aria-label="Toggle password visibility" class="absolute right-2 w-8 h-8 rounded-sm inline-flex items-center justify-center text-light-ink-muted dark:text-dark-ink-muted">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-sm rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+            Sign In
+          </button>
+        </form>
+
+        <div class="flex flex-col gap-sm pt-sm border-t border-light-border dark:border-dark-border">
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Quick fill:</span>
+            <button type="button" class="px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm" data-design-text-token="label-sm">Demo Seller</button>
+            <button type="button" class="px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm" data-design-text-token="label-sm">Demo Buyer</button>
+          </div>
+          <a href="#signup" class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">
+            Don't have a demo account? Sign up
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Pilot Roadmap Footer -->
+    <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface px-md py-lg flex flex-col gap-xs">
+      <span class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">EthioCraft • ETTE (KAMA Track)</span>
+      <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+        Demo Only • <button type="button" class="text-light-primary dark:text-dark-primary underline">Reset Demo Data</button>
+      </p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle-mobile');
+      var icon = document.getElementById('theme-icon-mobile');
+      if (btn && icon) {
+        icon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('ethiocraft-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

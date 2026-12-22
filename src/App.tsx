@@ -1,8 +1,9 @@
-import { Compass } from 'lucide-react';
+import { Compass, LayoutDashboard } from 'lucide-react';
 import { Suspense, lazy } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 
 import { DemoBanner, SiteFooter, SiteHeader } from '@/components/SiteChrome';
+import { ProtectedSellerRoute } from '@/components/auth/ProtectedSellerRoute';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { DemoInquiryModal } from '@/components/cart/DemoInquiryModal';
 import { Button } from '@/components/ui/Button';
@@ -28,6 +29,12 @@ const PassportPage = lazy(() =>
 );
 const QrCardsPage = lazy(() =>
   import('@/pages/QrCardsPage').then((m) => ({ default: m.QrCardsPage })),
+);
+const LoginPage = lazy(() =>
+  import('@/pages/LoginPage').then((m) => ({ default: m.LoginPage })),
+);
+const SignupPage = lazy(() =>
+  import('@/pages/SignupPage').then((m) => ({ default: m.SignupPage })),
 );
 
 function RouteFallback() {
@@ -57,6 +64,32 @@ export default function App() {
             <Route path="/verify" element={<VerifyPage />} />
             <Route path="/verify/:code" element={<PassportPage />} />
             <Route path="/qr-cards" element={<QrCardsPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignupPage />} />
+            <Route
+              path="/seller"
+              element={
+                <ProtectedSellerRoute>
+                  <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+                    <EmptyState
+                      icon={<LayoutDashboard className="h-6 w-6 text-primary" aria-hidden="true" />}
+                      title={t.auth.phaseEPreviewTitle}
+                      description={t.auth.phaseEPreviewBody}
+                      actions={
+                        <>
+                          <Button asChild>
+                            <Link to="/catalog">{t.nav.catalog}</Link>
+                          </Button>
+                          <Button asChild variant="secondary">
+                            <Link to="/verify">{t.auth.phaseEPreviewVerifyCta}</Link>
+                          </Button>
+                        </>
+                      }
+                    />
+                  </div>
+                </ProtectedSellerRoute>
+              }
+            />
             <Route
               path="*"
               element={

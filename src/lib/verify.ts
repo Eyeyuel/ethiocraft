@@ -1,5 +1,6 @@
 import certificatesData from '@/data/certificates.json';
 import productsData from '@/data/products.json';
+import { getCustomCertificates, getCustomProducts } from '@/lib/demoStore';
 import type {
   Certificate,
   CertificateRegistry,
@@ -13,8 +14,22 @@ export const CODE_PATTERN = /^[A-Z0-9-]{4,32}$/;
 /** Number of leading hex characters used in `?sig=<shortHash>` QR URLs */
 export const SHORT_HASH_LENGTH = 12;
 
-const products = productsData as Product[];
-const certificates = certificatesData as CertificateRegistry;
+const staticProducts = productsData as Product[];
+const staticCertificates = certificatesData as CertificateRegistry;
+
+function getMergedProducts(): Product[] {
+  const byId = new Map<string, Product>();
+  for (const item of staticProducts) byId.set(item.id, item);
+  for (const item of getCustomProducts()) byId.set(item.id, item);
+  return Array.from(byId.values());
+}
+
+function getMergedCertificates(): CertificateRegistry {
+  return {
+    ...staticCertificates,
+    ...getCustomCertificates(),
+  };
+}
 
 export function normalizeCode(raw: string): string {
   return raw.trim().toUpperCase();
@@ -108,13 +123,16 @@ export function getShortHash(sha256: string): string {
 
 /**
  * Accepts either a certificate ID (e.g. CERT-ETTE-0001) or a product SKU
- * (e.g. ETTE-2026-0001) and resolves the matching manifest entries.
+ * (e.g. ETTE-2026-0001) and resolves across static + localStorage demo manifests.
  */
 function lookupRecord(normalizedCode: string): {
   certificateId?: string;
   certificate?: Certificate;
   product?: Product;
 } {
+  const certificates = getMergedCertificates();
+  const products = getMergedProducts();
+
   const directCert = certificates[normalizedCode];
   if (directCert) {
     const product = products.find((p) => p.id === directCert.productId);

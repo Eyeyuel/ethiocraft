@@ -1,12 +1,61 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { FlaskConical, Globe, Menu, Moon, QrCode, ShoppingBag, Sun } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import {
+  ChevronDown,
+  FlaskConical,
+  Globe,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  Menu,
+  Moon,
+  QrCode,
+  RotateCcw,
+  ShoppingBag,
+  Store,
+  Sun,
+  UserPlus,
+} from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { useAuth } from '@/hooks/useAuth';
 import { useCart } from '@/hooks/useCart';
+import { useOrders } from '@/hooks/useOrders';
+import { useSellerStore } from '@/hooks/useSellerStore';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { resetAllDemoData } from '@/lib/demoStore';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/theme/ThemeContext';
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'EC';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[1][0] ?? ''}`.toUpperCase();
+}
+
+function getShortName(name: string): string {
+  const first = name.trim().split(/\s+/)[0];
+  return first || name;
+}
+
+function useResetDemoAction() {
+  const { refreshFromStorage: refreshAuth } = useAuth();
+  const { refreshFromStorage: refreshSellers } = useSellerStore();
+  const { refreshFromStorage: refreshOrders } = useOrders();
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+
+  return () => {
+    resetAllDemoData();
+    refreshAuth();
+    refreshSellers();
+    refreshOrders();
+    toast.success(t.auth.resetDoneToast);
+    navigate('/');
+  };
+}
 
 export interface DemoBannerProps {
   readonly className?: string;
@@ -44,10 +93,17 @@ export function SiteHeader({ className }: SiteHeaderProps) {
   const { lang, toggleLang, t } = useLanguage();
   const { resolvedTheme, toggleTheme } = useTheme();
   const { totalCount, openDrawer } = useCart();
+  const { currentUser, isSeller, logout } = useAuth();
+  const handleResetDemo = useResetDemoAction();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
-    { to: '/catalog', label: t.nav.catalog, active: pathname.startsWith('/catalog') || pathname.startsWith('/products') },
+    {
+      to: '/catalog',
+      label: t.nav.catalog,
+      active: pathname.startsWith('/catalog') || pathname.startsWith('/products'),
+    },
     { to: '/verify', label: t.nav.verify, active: pathname.startsWith('/verify') },
     { to: '/qr-cards', label: t.nav.qrCards, active: pathname.startsWith('/qr-cards') },
   ];
@@ -57,6 +113,12 @@ export function SiteHeader({ className }: SiteHeaderProps) {
     ...navItems,
     { to: '/cart', label: t.nav.cart, active: pathname.startsWith('/cart') },
   ];
+
+  const handleSignOut = () => {
+    logout();
+    toast.success(t.auth.signedOutToast);
+    navigate('/');
+  };
 
   return (
     <header
@@ -137,6 +199,115 @@ export function SiteHeader({ className }: SiteHeaderProps) {
             </Badge>
           </button>
 
+          {/* Desktop / Tablet Auth Action or Account Menu */}
+          {currentUser ? (
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger asChild>
+                <button
+                  type="button"
+                  aria-label={t.nav.accountMenuAria}
+                  className="hidden h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface px-2 text-xs font-semibold text-ink transition-colors duration-[120ms] hover:border-primary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:inline-flex"
+                >
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-ink">
+                    {getInitials(currentUser.fullName)}
+                  </span>
+                  <span className="max-w-24 truncate">
+                    {getShortName(currentUser.fullName)}
+                  </span>
+                  <ChevronDown
+                    className="h-3.5 w-3.5 shrink-0 text-ink-muted"
+                    aria-hidden="true"
+                  />
+                </button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                  align="end"
+                  sideOffset={8}
+                  className="z-50 min-w-60 rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+                >
+                  <div className="flex flex-col gap-1 px-3 py-2">
+                    <span className="truncate text-sm font-semibold text-ink">
+                      {currentUser.fullName}
+                    </span>
+                    <span className="truncate font-mono text-xs text-ink-muted">
+                      {currentUser.email}
+                    </span>
+                    <div className="mt-1">
+                      <Badge variant={isSeller ? 'verifiedCompact' : 'demo'}>
+                        {isSeller
+                          ? t.auth.sellerRoleBadge
+                          : t.auth.buyerRoleBadge}
+                      </Badge>
+                    </div>
+                  </div>
+                  <DropdownMenu.Separator className="my-1 h-px bg-border" />
+                  {isSeller && (
+                    <>
+                      <DropdownMenu.Item asChild>
+                        <Link
+                          to="/seller"
+                          className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-ink outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                        >
+                          <LayoutDashboard
+                            className="h-4 w-4 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span>{t.nav.sellerDashboard}</span>
+                        </Link>
+                      </DropdownMenu.Item>
+                      {currentUser.sellerSlug && (
+                        <DropdownMenu.Item asChild>
+                          <Link
+                            to={`/sellers/${currentUser.sellerSlug}`}
+                            className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-ink outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                          >
+                            <Store
+                              className="h-4 w-4 text-ink-muted"
+                              aria-hidden="true"
+                            />
+                            <span>{t.nav.myStorefront}</span>
+                          </Link>
+                        </DropdownMenu.Item>
+                      )}
+                      <DropdownMenu.Separator className="my-1 h-px bg-border" />
+                    </>
+                  )}
+                  <DropdownMenu.Item
+                    onSelect={handleResetDemo}
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-ink outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                  >
+                    <RotateCcw
+                      className="h-4 w-4 text-ink-muted"
+                      aria-hidden="true"
+                    />
+                    <span>{t.nav.resetDemoData}</span>
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item
+                    onSelect={handleSignOut}
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-danger outline-none transition-colors hover:bg-danger-soft focus:bg-danger-soft"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    <span>{t.nav.signOut}</span>
+                  </DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Root>
+          ) : (
+            <Button
+              asChild
+              variant={pathname === '/login' ? 'primary' : 'secondary'}
+              size="sm"
+              className="hidden h-9 md:inline-flex"
+            >
+              <Link to="/login">
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                <span>{t.nav.signIn}</span>
+              </Link>
+            </Button>
+          )}
+
+          {/* Mobile Navigation & Account Menu */}
           <DropdownMenu.Root>
             <DropdownMenu.Trigger asChild>
               <Button
@@ -152,7 +323,7 @@ export function SiteHeader({ className }: SiteHeaderProps) {
               <DropdownMenu.Content
                 align="end"
                 sideOffset={8}
-                className="z-50 min-w-48 rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+                className="z-50 min-w-56 rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
               >
                 {mobileNavItems.map((item) => (
                   <DropdownMenu.Item key={item.to} asChild>
@@ -167,6 +338,90 @@ export function SiteHeader({ className }: SiteHeaderProps) {
                     </Link>
                   </DropdownMenu.Item>
                 ))}
+                <DropdownMenu.Separator className="my-1 h-px bg-border" />
+                {currentUser ? (
+                  <>
+                    <div className="flex flex-col gap-0.5 px-3 py-1.5">
+                      <span className="truncate text-xs font-semibold text-ink">
+                        {currentUser.fullName}
+                      </span>
+                      <span className="truncate font-mono text-[11px] text-ink-muted">
+                        {currentUser.email}
+                      </span>
+                    </div>
+                    {isSeller && (
+                      <>
+                        <DropdownMenu.Item asChild>
+                          <Link
+                            to="/seller"
+                            className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-ink outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                          >
+                            <LayoutDashboard
+                              className="h-4 w-4 text-primary"
+                              aria-hidden="true"
+                            />
+                            <span>{t.nav.sellerDashboard}</span>
+                          </Link>
+                        </DropdownMenu.Item>
+                        {currentUser.sellerSlug && (
+                          <DropdownMenu.Item asChild>
+                            <Link
+                              to={`/sellers/${currentUser.sellerSlug}`}
+                              className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-ink outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                            >
+                              <Store
+                                className="h-4 w-4 text-ink-muted"
+                                aria-hidden="true"
+                              />
+                              <span>{t.nav.myStorefront}</span>
+                            </Link>
+                          </DropdownMenu.Item>
+                        )}
+                      </>
+                    )}
+                    <DropdownMenu.Item
+                      onSelect={handleResetDemo}
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-ink outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                    >
+                      <RotateCcw
+                        className="h-4 w-4 text-ink-muted"
+                        aria-hidden="true"
+                      />
+                      <span>{t.nav.resetDemoData}</span>
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item
+                      onSelect={handleSignOut}
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-danger outline-none transition-colors hover:bg-danger-soft focus:bg-danger-soft"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden="true" />
+                      <span>{t.nav.signOut}</span>
+                    </DropdownMenu.Item>
+                  </>
+                ) : (
+                  <>
+                    <DropdownMenu.Item asChild>
+                      <Link
+                        to="/login"
+                        className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-primary outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                      >
+                        <LogIn className="h-4 w-4" aria-hidden="true" />
+                        <span>{t.nav.signIn}</span>
+                      </Link>
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item asChild>
+                      <Link
+                        to="/signup"
+                        className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-ink outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted"
+                      >
+                        <UserPlus
+                          className="h-4 w-4 text-ink-muted"
+                          aria-hidden="true"
+                        />
+                        <span>{t.nav.signUp}</span>
+                      </Link>
+                    </DropdownMenu.Item>
+                  </>
+                )}
               </DropdownMenu.Content>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>
@@ -182,6 +437,8 @@ export interface SiteFooterProps {
 
 export function SiteFooter({ className }: SiteFooterProps) {
   const { t } = useLanguage();
+  const handleResetDemo = useResetDemoAction();
+
   return (
     <footer
       className={cn(
@@ -211,9 +468,20 @@ export function SiteFooter({ className }: SiteFooterProps) {
           </p>
         </div>
 
-        <div className="hidden flex-col gap-1 md:flex md:items-end">
-          <span className="text-xs font-semibold text-ink">{t.brand.partner}</span>
-          <span className="text-sm text-ink-muted">{t.footer.registryNote}</span>
+        <div className="flex flex-col gap-1 md:items-end">
+          <span className="hidden text-xs font-semibold text-ink md:block">
+            {t.brand.partner}
+          </span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-sm text-ink-muted">{t.footer.registryNote}</span>
+            <button
+              type="button"
+              onClick={handleResetDemo}
+              className="cursor-pointer text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {t.nav.resetDemoData}
+            </button>
+          </div>
         </div>
       </div>
     </footer>

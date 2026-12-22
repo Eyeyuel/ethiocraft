@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Demo Account — EthioCraft Verify &amp; Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Demo / Prototype Registry Top Strip -->
+    <div role="region" aria-label="Demo registry notice" class="w-full px-md py-sm bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
+      <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">science</span>
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        Demo / Prototype Registry — Static SHA-256 verification &amp; simulated cart inquiry (no live charge)
+      </p>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="max-w-6xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-ink dark:text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Verify &amp; Market</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="#catalog" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Catalog</a>
+          <a href="#verify" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Verify</a>
+          <a href="#qr-cards" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">QR Cards</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" aria-label="Switch language" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border text-light-ink dark:text-dark-ink font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">language</span>
+            <span data-design-text-token="label-sm">EN / አማ</span>
+          </button>
+          <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-ink dark:text-dark-ink">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" aria-label="Open shopping bag with 2 items" class="inline-flex items-center gap-xs px-md py-xs h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-ink dark:text-dark-ink">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-sm hidden sm:inline" data-design-text-token="label-sm">Bag</span>
+            <span aria-hidden="true" class="inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </button>
+          <a href="#login" class="inline-flex items-center gap-xs px-md py-xs h-9 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border text-light-ink dark:text-dark-ink font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-sm">Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-lg py-2xl flex items-center">
+      <section class="w-full grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+        <!-- Left Editorial Panel -->
+        <div class="lg:col-span-5 relative rounded-lg overflow-hidden border border-light-border dark:border-dark-border min-h-[540px] flex flex-col justify-end">
+          <img src="../../images/hero_artisan_loom.jpg" alt="Ethiopian master weaver working at a traditional wooden pit loom" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/75 to-dark-bg/20"></div>
+          <div class="relative z-10 p-xl flex flex-col gap-md text-dark-ink">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-primary text-dark-on-primary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+              </span>
+              <span class="font-display text-title-lg text-dark-ink" data-design-text-token="title-lg">EthioCraft</span>
+            </div>
+            <h2 class="font-display text-headline-md text-dark-ink text-balance" data-design-text-token="headline-md">
+              Launch your cooperative storefront &amp; issue QR passports in minutes.
+            </h2>
+            <ul class="flex flex-col gap-sm">
+              <li class="flex items-center gap-sm font-body text-body-md text-dark-ink">
+                <span class="material-symbols-outlined text-[18px] text-dark-primary shrink-0" aria-hidden="true">inventory_2</span>
+                <span data-design-text-token="body-md">List finished crafts with cooperative origin metadata</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-md text-dark-ink">
+                <span class="material-symbols-outlined text-[18px] text-dark-primary shrink-0" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="body-md">Attach unique QR tags linked to static SHA-256 passports</span>
+              </li>
+              <li class="flex items-center gap-sm font-body text-body-md text-dark-ink">
+                <span class="material-symbols-outlined text-[18px] text-dark-verified shrink-0" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="body-md">Verify on delivery with zero PII stored in QR codes</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Sign Up Card -->
+        <div class="lg:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span class="inline-flex self-start items-center gap-xs px-md py-xs rounded-full bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storage</span>
+              <span data-design-text-token="label-sm">Demo Account — Local Browser Storage Only</span>
+            </span>
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-ink dark:text-dark-ink" data-design-text-token="headline-lg">Create demo account</h1>
+          </div>
+
+          <!-- Role Selection Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md" role="radiogroup" aria-label="Account role">
+            <button type="button" role="radio" aria-checked="true" class="text-left p-md rounded-lg border-2 border-light-primary dark:border-dark-primary bg-light-surface-muted dark:bg-dark-surface-muted flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs font-title text-title-md text-light-ink dark:text-dark-ink">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">storefront</span>
+                  <span data-design-text-token="title-md">Seller / Crafter</span>
+                </span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+              </div>
+              <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+                List crafts, print shipping QR tags, and manage your cooperative storefront.
+              </p>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" class="text-left p-md rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs font-title text-title-md text-light-ink dark:text-dark-ink">
+                  <span class="material-symbols-outlined text-[20px] text-light-ink-muted dark:text-dark-ink-muted" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="title-md">Buyer</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+                Browse verified crafts, submit demo inquiries, and verify deliveries.
+              </p>
+            </button>
+          </div>
+
+          <form class="flex flex-col gap-md" onsubmit="return false;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Full Name</span>
+                <input type="text" value="Abebe Bikila" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Email</span>
+                <input type="email" value="laketana@ethiocraft.demo" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Password</span>
+                <input type="password" value="demo-pass-2026" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Confirm Password</span>
+                <input type="password" value="demo-pass-2026" class="w-full px-md py-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+              </label>
+            </div>
+
+            <!-- Conditional Seller Fields -->
+            <div class="p-md rounded-lg bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border border-light-border dark:border-dark-border flex flex-col gap-md">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Seller Cooperative Details</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Studio / Cooperative Name</span>
+                  <input type="text" value="Lake Tana Weavers Cooperative" class="w-full px-md py-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Origin Region</span>
+                  <select class="w-full px-md py-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md">
+                    <option selected>Amhara (Gondar / Bahir Dar)</option>
+                    <option>Oromia (Jimma / Bale)</option>
+                    <option>Harari (Harar Jugol)</option>
+                    <option>Sidama (Hawassa)</option>
+                    <option>Tigray (Axum)</option>
+                    <option>Addis Ababa</option>
+                  </select>
+                </label>
+              </div>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Short Tagline / Cooperative Story</span>
+                <textarea rows="2" class="w-full px-md py-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md">34 master pit-loom weavers preserving hand-spun cotton and natural indigo tibeb borders.</textarea>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-xs px-lg py-md rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Create Demo Account</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted text-center" data-design-text-token="body-md">
+            Already have a demo account? <a href="#login" class="font-label text-light-primary dark:text-dark-primary hover:underline">Sign In</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pilot Roadmap Footer -->
+    <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface py-xl">
+      <div class="max-w-6xl mx-auto px-lg flex flex-col md:flex-row items-start justify-between gap-lg">
+        <div class="flex flex-col gap-xs max-w-xl">
+          <div class="flex items-center gap-sm">
+            <span class="font-display text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">EthioCraft Verify &amp; Market</span>
+            <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">v1.0 MVP</span>
+          </div>
+          <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+            <strong class="font-label text-light-ink dark:text-dark-ink">Pilot Roadmap:</strong> Production upgrades add ETTE API &amp; ERP inventory sync, server-side HSM signing, per-unit scan tracking, tamper-evident NFC/QR seals, and escrow checkout.
+          </p>
+        </div>
+        <div class="flex flex-col sm:items-end gap-xs">
+          <span class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Target Partner: ETTE (KAMA Track)</span>
+          <div class="flex items-center gap-sm">
+            <span class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Zero-Backend Static Registry • Demo Only</span>
+            <button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Reset Demo Data</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      if (btn && icon) {
+        icon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('ethiocraft-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
