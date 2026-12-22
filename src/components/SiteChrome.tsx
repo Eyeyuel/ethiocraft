@@ -1,4 +1,5 @@
-import { FlaskConical, Globe, Moon, QrCode, ShoppingBag, Sun } from 'lucide-react';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import { FlaskConical, Globe, Menu, Moon, QrCode, ShoppingBag, Sun } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -49,6 +50,12 @@ export function SiteHeader({ className }: SiteHeaderProps) {
     { to: '/catalog', label: t.nav.catalog, active: pathname.startsWith('/catalog') || pathname.startsWith('/products') },
     { to: '/verify', label: t.nav.verify, active: pathname.startsWith('/verify') },
     { to: '/qr-cards', label: t.nav.qrCards, active: pathname.startsWith('/qr-cards') },
+  ];
+
+  const mobileNavItems = [
+    { to: '/', label: t.nav.home, active: pathname === '/' },
+    ...navItems,
+    { to: '/cart', label: t.nav.cart, active: pathname.startsWith('/cart') },
   ];
 
   return (
@@ -129,6 +136,40 @@ export function SiteHeader({ className }: SiteHeaderProps) {
               {totalCount}
             </Badge>
           </button>
+
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger asChild>
+              <Button
+                variant="icon"
+                size="icon"
+                aria-label={t.nav.menuAria}
+                className="h-8 w-8 sm:h-9 sm:w-9 md:hidden"
+              >
+                <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
+              </Button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content
+                align="end"
+                sideOffset={8}
+                className="z-50 min-w-48 rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+              >
+                {mobileNavItems.map((item) => (
+                  <DropdownMenu.Item key={item.to} asChild>
+                    <Link
+                      to={item.to}
+                      className={cn(
+                        'flex w-full items-center rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold outline-none transition-colors hover:bg-surface-muted focus:bg-surface-muted',
+                        item.active ? 'bg-surface-muted text-primary' : 'text-ink',
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </DropdownMenu.Item>
+                ))}
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
         </div>
       </div>
     </header>

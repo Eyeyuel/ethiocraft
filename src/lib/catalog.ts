@@ -43,6 +43,7 @@ export interface LocalizedProductCopy {
   readonly materials: string[];
   readonly description: string;
   readonly artisanStory: string;
+  readonly specs: Record<string, string>;
 }
 
 export function localizeProduct(product: Product, lang: Language): LocalizedProductCopy {
@@ -63,5 +64,6 @@ export function localizeProduct(product: Product, lang: Language): LocalizedProd
       useAm && product.artisanStoryAm
         ? product.artisanStoryAm
         : (product.artisanStory ?? ''),
+    specs: useAm && product.specsAm ? product.specsAm : (product.specs ?? {}),
   };
 }

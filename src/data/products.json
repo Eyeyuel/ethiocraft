@@ -30,6 +30,12 @@
       "Weight": "340 g",
       "Technique": "Hand-spun treadle loom weave",
       "Care": "Cold hand wash, dry flat in shade"
+    },
+    "specsAm": {
+      "መጠን": "220 × 85 ሴ.ሜ",
+      "ክብደት": "340 ግራም",
+      "ዘዴ": "በእጅ የተፈተለ እና በባህላዊ መሸመኛ የተሰራ",
+      "እንክብካቤ": "በቀዝቃዛ ውሃ በእጅ ይታጠብ፣ በጥላ ይድረቅ"
     }
   },
   {
@@ -60,6 +66,12 @@
       "Weight": "890 g",
       "Technique": "Hand-coiled, pebble-burnished, pit-fired",
       "Care": "Rinse warm water only; no harsh soap"
+    },
+    "specsAm": {
+      "መጠን": "26 ሴ.ሜ ቁመት × 16 ሴ.ሜ መሠረት",
+      "ክብደት": "890 ግራም",
+      "ዘዴ": "በእጅ ተቀርጾ፣ ተወልውሎ እና በምድጃ ተጠብሶ የተሰራ",
+      "እንክብካቤ": "በሞቀ ውሃ ብቻ ይታጠብ፤ ጠንካራ ሳሙና አይጠቀሙ"
     }
   },
   {
@@ -90,6 +102,12 @@
       "Weight": "28 g",
       "Technique": "Hand-drawn filigree & granulation",
       "Care": "Buff gently with dry polishing cloth"
+    },
+    "specsAm": {
+      "መጠን": "6.5 × 4.2 ሴ.ሜ መስቀል",
+      "ክብደት": "28 ግራም",
+      "ዘዴ": "በእጅ የተሳበ የብር ሽቦ ጥልፍ እና ብየዳ",
+      "እንክብካቤ": "በደረቅ ማጽጃ ጨርቅ በቀስታ ይወልወል"
     }
   },
   {
@@ -120,6 +138,12 @@
       "Weight": "760 g",
       "Technique": "Tight coil basketry",
       "Care": "Dust with soft brush; keep away from moisture"
+    },
+    "specsAm": {
+      "መጠን": "32 ሴ.ሜ ስፋት × 26 ሴ.ሜ ቁመት",
+      "ክብደት": "760 ግራም",
+      "ዘዴ": "ጥብቅ ባህላዊ የመሶብ ጥልፍ",
+      "እንክብካቤ": "በለስላሳ ብሩሽ ያጽዱ፤ ከእርጥበት ያርቁ"
     }
   },
   {
@@ -150,6 +174,12 @@
       "Weight": "920 g",
       "Technique": "Vegetable-tanning & saddle stitch",
       "Care": "Condition twice yearly with neutral beeswax balm"
+    },
+    "specsAm": {
+      "መጠን": "38 × 30 × 12 ሴ.ሜ",
+      "ክብደት": "920 ግራም",
+      "ዘዴ": "ተፈጥሯዊ የቆዳ ልፈታ እና በእጅ ስፌት",
+      "እንክብካቤ": "በዓመት ሁለት ጊዜ በንብ ሰም ዘይት ይቀባ"
     }
   },
   {
@@ -180,6 +210,12 @@
       "Weight": "2.4 kg",
       "Technique": "Single-block adze carving",
       "Care": "Wipe dry; refresh occasionally with beeswax oil"
+    },
+    "specsAm": {
+      "መጠን": "34 ሴ.ሜ ስፋት × 24 ሴ.ሜ ቁመት",
+      "ክብደት": "2.4 ኪ.ግ",
+      "ዘዴ": "ከአንድ የዋንዛ ግንድ በእጅ ተቀርጾ የተሰራ",
+      "እንክብካቤ": "በደረቅ ጨርቅ ይጠረግ፤ አልፎ አልፎ በንብ ሰም ዘይት ይቀባ"
     }
   }
 ]

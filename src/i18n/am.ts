@@ -19,6 +19,7 @@ export const am: TranslationDictionary = {
     qrCards: 'QR ካርዶች',
     cart: 'ዘንቢል',
     openBagAria: 'ዘንቢል ክፈት',
+    menuAria: 'የማውጫ ምናሌ ክፈት',
   },
   theme: {
     light: 'ብሩህ',
@@ -102,6 +103,9 @@ export const am: TranslationDictionary = {
     outOfStock: 'አልቋል',
     materialsLabel: 'ግብዓቶች',
     quantityLabel: 'ብዛት',
+    decreaseQtyAria: 'ብዛት ቀንስ',
+    increaseQtyAria: 'ብዛት ጨምር',
+    thumbnailAriaPrefix: 'ምስል ቅድመ እይታ',
     addToBag: 'ወደ ዘንቢል ጨምር',
     verifyAuthenticity: 'እውነተኛነት አረጋግጥ',
     issuerLabel: 'ሰጪ አካል',
@@ -282,6 +286,10 @@ export const am: TranslationDictionary = {
     downloadPng: 'PNG አውርድ',
     downloadToast: 'የQR ምስል ወርዷል',
     runtimeOriginNote: 'የQR አድራሻዎች ወደ አሁኑ መተግበሪያ ይመራሉ:',
+    qrAltPrefix: 'የQR ኮድ ለ',
+    prepTitle: 'የቀጥታ ማሳያ ዝግጅት (PDF ክፍል 7)',
+    prepBody:
+      'ከ3–5 የQR ካርዶችን ያትሙ እና አጭር የቪዲዮ መጠባበቂያ ይቅረጹ። የስልክ ካሜራ ስካን HTTPS (Vercel/Netlify) ወይም localhost ይፈልጋል — በHTTP ላይ ምስል መጫን ወይም ኮድ በእጅ ማስገባትን ይጠቀሙ።',
   },
   routes: {
     home: 'መነሻ እና ተመራጭ የእጅ ስራዎች',
@@ -292,6 +300,8 @@ export const am: TranslationDictionary = {
     passport: 'ዲጂታል የእውነተኛነት ፓስፖርት',
     qrCards: 'ሊታተሙ የሚችሉ የሙከራ QR ካርዶች',
     notFound: 'ገጹ አልተገኘም',
+    notFoundBody:
+      'የጠየቁት ገጽ በዚህ የሙከራ መተግበሪያ ውስጥ የለም። ወደ መነሻ ይመለሱ ወይም የምርቶችን ዝርዝር ያስሱ።',
   },
   verifyStatus: {
     verified: 'እውነተኛነቱ ተረጋግጧል',

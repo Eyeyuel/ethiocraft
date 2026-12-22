@@ -40,7 +40,7 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
                 key={src}
                 type="button"
                 onClick={() => setSelectedIndex(index)}
-                aria-label={`${alt} preview ${index + 1}`}
+                aria-label={`${t.product.thumbnailAriaPrefix} ${index + 1}: ${alt}`}
                 aria-current={isSelected}
                 className={cn(
                   'h-16 w-20 shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-sm)] border-2 bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-20 sm:w-24',

@@ -1,4 +1,5 @@
 import { Minus, Plus } from 'lucide-react';
+import { useLanguage } from '@/i18n/LanguageContext';
 import { cn } from '@/lib/utils';
 
 export interface QuantityStepperProps {
@@ -18,14 +19,16 @@ export function QuantityStepper({
   onChange,
   size = 'md',
   className,
-  label = 'Quantity',
+  label,
 }: QuantityStepperProps) {
+  const { t } = useLanguage();
   const btnClass = size === 'sm' ? 'h-8 w-8' : 'h-9 w-9';
+  const groupLabel = label ?? t.product.quantityLabel;
 
   return (
     <div
       role="group"
-      aria-label={label}
+      aria-label={groupLabel}
       className={cn(
         'inline-flex items-center rounded-[var(--radius-sm)] border border-border bg-surface',
         className,
@@ -35,7 +38,7 @@ export function QuantityStepper({
         type="button"
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
-        aria-label={`Decrease ${label.toLowerCase()}`}
+        aria-label={t.product.decreaseQtyAria}
         className={cn(
           'inline-flex cursor-pointer items-center justify-center rounded-l-[var(--radius-sm)] text-ink transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40',
           btnClass,
@@ -53,7 +56,7 @@ export function QuantityStepper({
         type="button"
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
-        aria-label={`Increase ${label.toLowerCase()}`}
+        aria-label={t.product.increaseQtyAria}
         className={cn(
           'inline-flex cursor-pointer items-center justify-center rounded-r-[var(--radius-sm)] text-ink transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40',
           btnClass,

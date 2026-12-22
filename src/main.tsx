@@ -11,21 +11,14 @@ import { MotionConfig } from 'motion/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { Toaster } from 'sonner';
 
 import App from './App.tsx';
+import { ThemedToaster } from './components/ThemedToaster.tsx';
 import './index.css';
 import { CartProvider } from './hooks/useCart.tsx';
 import { ScanHistoryProvider } from './hooks/useScanHistory.tsx';
 import { LanguageProvider } from './i18n/LanguageContext.tsx';
-import { ThemeProvider, useTheme } from './theme/ThemeContext.tsx';
-
-function ThemedToaster() {
-  const { resolvedTheme } = useTheme();
-  return (
-    <Toaster theme={resolvedTheme} position="bottom-right" richColors closeButton />
-  );
-}
+import { ThemeProvider } from './theme/ThemeContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

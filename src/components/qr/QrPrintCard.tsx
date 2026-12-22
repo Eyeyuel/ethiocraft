@@ -100,7 +100,7 @@ export function QrPrintCard({
         {dataUrl ? (
           <img
             src={dataUrl}
-            alt={`QR code for ${certificateId}`}
+            alt={`${t.qrCards.qrAltPrefix} ${certificateId}`}
             className="h-full w-full object-contain"
           />
         ) : (

@@ -17,6 +17,7 @@ export const en = {
     qrCards: 'QR Cards',
     cart: 'Bag',
     openBagAria: 'Open shopping bag',
+    menuAria: 'Open navigation menu',
   },
   theme: {
     light: 'Light',
@@ -102,6 +103,9 @@ export const en = {
     outOfStock: 'Out of Stock',
     materialsLabel: 'Materials',
     quantityLabel: 'Quantity',
+    decreaseQtyAria: 'Decrease quantity',
+    increaseQtyAria: 'Increase quantity',
+    thumbnailAriaPrefix: 'Preview image',
     addToBag: 'Add to Bag',
     verifyAuthenticity: 'Verify Authenticity',
     issuerLabel: 'Issuer',
@@ -290,6 +294,10 @@ export const en = {
     downloadPng: 'Download PNG',
     downloadToast: 'QR image downloaded',
     runtimeOriginNote: 'QR links point to your active app URL:',
+    qrAltPrefix: 'QR code for',
+    prepTitle: 'Live Demo Prep (PDF Section 7)',
+    prepBody:
+      'Print 3–5 physical cards above and record a short fallback video before presenting. Phone camera scanning requires HTTPS (Vercel/Netlify) or localhost — over plain HTTP LAN IPs, use Upload QR or Manual Entry.',
   },
   routes: {
     home: 'Landing & featured crafts',
@@ -300,6 +308,8 @@ export const en = {
     passport: 'Digital Authenticity Passport',
     qrCards: 'Printable demo QR sheet',
     notFound: 'Page not found',
+    notFoundBody:
+      'The page you requested does not exist in this demo app. Return home or browse the craft catalog.',
   },
   verifyStatus: {
     verified: 'Verified Authentic',

@@ -24,6 +24,7 @@ export interface Product {
   artisanStory?: string;
   artisanStoryAm?: string;
   specs?: Record<string, string>;
+  specsAm?: Record<string, string>;
 }
 
 export interface Certificate {

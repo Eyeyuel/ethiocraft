@@ -16,7 +16,7 @@ export function ProductDetailsTabs({ product, certificate }: ProductDetailsTabsP
   const [tab, setTab] = useState('story');
 
   const specRows: Array<[string, string, boolean]> = [
-    ...Object.entries(product.specs ?? {}).map(
+    ...Object.entries(copy.specs).map(
       ([k, v]): [string, string, boolean] => [k, v, false],
     ),
     [t.product.specCertificateId, product.certificateId, true],

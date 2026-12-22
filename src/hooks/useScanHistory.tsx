@@ -117,6 +117,7 @@ export function ScanHistoryProvider({ children }: ScanHistoryProviderProps) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useScanHistory() {
   const context = useContext(ScanHistoryContext);
   if (!context) {
