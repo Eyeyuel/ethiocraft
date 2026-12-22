@@ -1,8 +1,9 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Store } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { getSellerSlugForProduct } from '@/lib/catalog';
 import type { Product } from '@/types/manifest';
 
 export interface ProductCardProps {
@@ -20,6 +21,11 @@ export function ProductCard({ product, onAddToBag }: ProductCardProps) {
       : product.originRegion;
   const category =
     lang === 'am' && product.categoryAm ? product.categoryAm : product.category;
+  const artisanGroup =
+    lang === 'am' && product.artisanGroupAm
+      ? product.artisanGroupAm
+      : product.artisanGroup;
+  const sellerSlug = getSellerSlugForProduct(product);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface transition-colors duration-[120ms] ease-out hover:border-primary/40">
@@ -59,6 +65,16 @@ export function ProductCard({ product, onAddToBag }: ProductCardProps) {
             <p className="mt-0.5 text-sm leading-[22px] text-ink-muted">
               {origin} • {category}
             </p>
+            {sellerSlug && (
+              <Link
+                to={`/sellers/${sellerSlug}`}
+                aria-label={`${t.storefront.visitStorefrontAria} ${artisanGroup}`}
+                className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <Store className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span className="truncate">{artisanGroup}</span>
+              </Link>
+            )}
           </div>
           <span className="shrink-0 text-sm font-semibold leading-5 text-ink tabular-nums">
             ${product.priceUsd}

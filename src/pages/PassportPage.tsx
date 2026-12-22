@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useScanHistory } from '@/hooks/useScanHistory';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { localizeProduct } from '@/lib/catalog';
+import { getSellerSlugForProduct, localizeProduct } from '@/lib/catalog';
 import { verifyCode } from '@/lib/verify';
 import type { VerificationResult } from '@/types/manifest';
 
@@ -164,7 +164,18 @@ export function PassportPage({ className }: PassportPageProps) {
                               : 'mt-0.5 text-sm font-medium text-ink'
                           }
                         >
-                          {value}
+                          {label === t.passport.fields.artisanGroup &&
+                          result.product &&
+                          getSellerSlugForProduct(result.product) ? (
+                            <Link
+                              to={`/sellers/${getSellerSlugForProduct(result.product)}`}
+                              className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            >
+                              {value}
+                            </Link>
+                          ) : (
+                            value
+                          )}
                         </dd>
                       </div>
                     ))}

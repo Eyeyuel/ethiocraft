@@ -36,6 +36,11 @@ const LoginPage = lazy(() =>
 const SignupPage = lazy(() =>
   import('@/pages/SignupPage').then((m) => ({ default: m.SignupPage })),
 );
+const SellerStorefrontPage = lazy(() =>
+  import('@/pages/SellerStorefrontPage').then((m) => ({
+    default: m.SellerStorefrontPage,
+  })),
+);
 
 function RouteFallback() {
   return (
@@ -66,6 +71,7 @@ export default function App() {
             <Route path="/qr-cards" element={<QrCardsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
+            <Route path="/sellers/:slug" element={<SellerStorefrontPage />} />
             <Route
               path="/seller"
               element={

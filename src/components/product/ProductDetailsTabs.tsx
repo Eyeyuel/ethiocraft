@@ -1,8 +1,9 @@
 import { MapPin, Users } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { localizeProduct } from '@/lib/catalog';
+import { getSellerSlugForProduct, localizeProduct } from '@/lib/catalog';
 import type { Certificate, Product } from '@/types/manifest';
 
 export interface ProductDetailsTabsProps {
@@ -13,6 +14,7 @@ export interface ProductDetailsTabsProps {
 export function ProductDetailsTabs({ product, certificate }: ProductDetailsTabsProps) {
   const { lang, t } = useLanguage();
   const copy = localizeProduct(product, lang);
+  const sellerSlug = getSellerSlugForProduct(product);
   const [tab, setTab] = useState('story');
 
   const specRows: Array<[string, string, boolean]> = [
@@ -61,7 +63,18 @@ export function ProductDetailsTabs({ product, certificate }: ProductDetailsTabsP
                   <div className="text-xs font-semibold text-ink-muted">
                     {t.product.cooperativeHeading}
                   </div>
-                  <div className="text-sm font-semibold text-ink">{copy.artisanGroup}</div>
+                  <div className="text-sm font-semibold text-ink">
+                    {sellerSlug ? (
+                      <Link
+                        to={`/sellers/${sellerSlug}`}
+                        className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        {copy.artisanGroup}
+                      </Link>
+                    ) : (
+                      copy.artisanGroup
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

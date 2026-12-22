@@ -383,6 +383,23 @@ export const en = {
       'Auth and protected routing are active. The full Seller Dashboard (Overview, My Products, Orders & QR Tags, and Shop Profile) will be added in Phase E.',
     phaseEPreviewVerifyCta: 'Open Verification Hub',
   },
+  storefront: {
+    verifiedSellerBadge: 'Verified Seller (Demo)',
+    joinedPrefix: 'Joined',
+    craftSingular: 'Verified Craft',
+    craftPlural: 'Verified Crafts',
+    storyHeading: 'Cooperative Story',
+    allCraftsFilter: 'All Crafts',
+    manageDashboard: 'Manage in Dashboard',
+    emptyCraftsTitle: 'No crafts listed yet',
+    emptyCraftsBody:
+      'This cooperative has not published any verified crafts yet. Check back soon or explore the full catalog.',
+    notFoundTitle: 'Storefront not found',
+    notFoundBody:
+      'We could not find an artisan cooperative storefront matching that URL in the demo registry.',
+    backToCatalog: 'Browse Catalog',
+    visitStorefrontAria: 'Visit seller storefront for',
+  },
   routes: {
     home: 'Landing & featured crafts',
     catalog: 'Filterable catalog & search',

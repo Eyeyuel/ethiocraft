@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { localizeProduct } from '@/lib/catalog';
+import { getSellerSlugForProduct, localizeProduct } from '@/lib/catalog';
 import { buildVerifyPath, formatShortDigest, getShortHash } from '@/lib/verify';
 import type { Certificate, Product } from '@/types/manifest';
 
@@ -22,6 +22,7 @@ export function ProductPurchasePanel({
 }: ProductPurchasePanelProps) {
   const { lang, t } = useLanguage();
   const copy = localizeProduct(product, lang);
+  const sellerSlug = getSellerSlugForProduct(product);
   const [quantity, setQuantity] = useState(1);
 
   const verifyPath = certificate
@@ -51,7 +52,17 @@ export function ProductPurchasePanel({
           {copy.title}
         </h1>
         <p className="mt-1 text-sm leading-[22px] text-ink-muted">
-          {copy.artisanGroup} • {copy.originRegion}
+          {sellerSlug ? (
+            <Link
+              to={`/sellers/${sellerSlug}`}
+              className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {copy.artisanGroup}
+            </Link>
+          ) : (
+            copy.artisanGroup
+          )}{' '}
+          • {copy.originRegion}
         </p>
       </div>
 

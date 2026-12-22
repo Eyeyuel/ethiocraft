@@ -372,6 +372,23 @@ export const am: TranslationDictionary = {
       'መግቢያ እና ጥበቃ ያለው መንገድ በትክክል እየሰራ ነው። ሙሉው የሻጭ ዳሽቦርድ በምዕራፍ E ይጨመራል።',
     phaseEPreviewVerifyCta: 'ማረጋገጫ ገጽ ክፈት',
   },
+  storefront: {
+    verifiedSellerBadge: 'የተረጋገጠ ሻጭ (ሙከራ)',
+    joinedPrefix: 'የተቀላቀለው',
+    craftSingular: 'የተረጋገጠ ምርት',
+    craftPlural: 'የተረጋገጡ ምርቶች',
+    storyHeading: 'የማህበሩ ታሪክ',
+    allCraftsFilter: 'ሁሉም ምርቶች',
+    manageDashboard: 'በዳሽቦርድ አስተዳድር',
+    emptyCraftsTitle: 'እስካሁን ምርት አልተመዘገበም',
+    emptyCraftsBody:
+      'ይህ ማህበር እስካሁን የተረጋገጡ ምርቶችን አላተመም። በቅርቡ ይመለሱ ወይም ሙሉ የምርቶችን ዝርዝር ያስሱ።',
+    notFoundTitle: 'መደብሩ አልተገኘም',
+    notFoundBody:
+      'በዚህ አድራሻ የተመዘገበ የባለሙያ ማህበር መደብር በሙከራ መዝገቡ ውስጥ አልተገኘም።',
+    backToCatalog: 'ምርቶችን አስስ',
+    visitStorefrontAria: 'የሻጭ መደብር ክፈት ለ',
+  },
   routes: {
     home: 'መነሻ እና ተመራጭ የእጅ ስራዎች',
     catalog: 'የምርት ዝርዝር፣ ፍለጋ እና ማጣሪያ',
