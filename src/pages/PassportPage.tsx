@@ -49,8 +49,6 @@ export function PassportPage({ className }: PassportPageProps) {
     };
   }, [code, sig, recordScan, version]);
 
-  const routeHint = sig ? `/verify/${code}?sig=${sig}` : `/verify/${code}`;
-
   return (
     <div className={className}>
       <section className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -62,9 +60,6 @@ export function PassportPage({ className }: PassportPageProps) {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{t.passport.backToVerify}</span>
           </Link>
-          <span className="truncate font-mono text-xs text-ink-muted tabular-nums">
-            {routeHint}
-          </span>
         </div>
 
         {!result ? (

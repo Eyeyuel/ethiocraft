@@ -22,19 +22,26 @@ export function CameraScannerPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-[var(--radius-md)] border border-border bg-surface-muted">
+      <div className="dark relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-[var(--radius-lg)] bg-bg text-ink">
         <div id={containerId} className="h-full w-full [&_video]:h-full [&_video]:w-full [&_video]:object-cover" />
 
         {!isActive && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-            <div className="relative flex h-24 w-24 items-center justify-center">
-              <span className="absolute left-0 top-0 h-5 w-5 rounded-tl-[6px] border-l-2 border-t-2 border-primary" />
-              <span className="absolute right-0 top-0 h-5 w-5 rounded-tr-[6px] border-r-2 border-t-2 border-primary" />
-              <span className="absolute bottom-0 left-0 h-5 w-5 rounded-bl-[6px] border-b-2 border-l-2 border-primary" />
-              <span className="absolute bottom-0 right-0 h-5 w-5 rounded-br-[6px] border-b-2 border-r-2 border-primary" />
-              <ScanLine className="h-8 w-8 text-primary" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+            <img
+              src="/images/craft_shemma_shawl.jpg"
+              alt={t.hero.imageAlt}
+              className="absolute inset-0 h-full w-full object-cover opacity-30"
+            />
+            <div className="relative z-10 flex h-56 w-56 flex-col items-center justify-center sm:h-64 sm:w-64">
+              <span className="absolute left-0 top-0 h-8 w-8 border-l-2 border-t-2 border-primary" />
+              <span className="absolute right-0 top-0 h-8 w-8 border-r-2 border-t-2 border-primary" />
+              <span className="absolute bottom-0 left-0 h-8 w-8 border-b-2 border-l-2 border-primary" />
+              <span className="absolute bottom-0 right-0 h-8 w-8 border-b-2 border-r-2 border-primary" />
+              <ScanLine className="h-10 w-10 text-ink/90" aria-hidden="true" />
+              <p className="mt-3 max-w-[200px] text-center text-xs font-semibold text-ink/90">
+                {t.verify.cameraHint}
+              </p>
             </div>
-            <p className="max-w-xs text-sm text-ink-muted">{t.verify.cameraHint}</p>
           </div>
         )}
       </div>

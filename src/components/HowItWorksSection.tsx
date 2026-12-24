@@ -20,7 +20,7 @@ export function HowItWorksSection({ className }: HowItWorksSectionProps) {
     },
     {
       id: VERIFICATION_STEPS[1].id,
-      eyebrow: '02 / STATIC SHA-256 SEAL',
+      eyebrow: '02 / DIGITAL SEAL',
       eyebrowClass: 'text-primary',
       title: t.howItWorks.step2Title,
       body: t.howItWorks.step2Body,

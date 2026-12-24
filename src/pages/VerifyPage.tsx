@@ -1,4 +1,4 @@
-import { Camera, KeyRound, Lock, Upload } from 'lucide-react';
+import { Camera, KeyRound, Upload } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { CameraScannerPanel } from '@/components/verify/CameraScannerPanel';
@@ -46,72 +46,71 @@ export function VerifyPage({ className }: VerifyPageProps) {
 
   return (
     <div className={className}>
-      <section className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8 sm:gap-8 sm:px-6 sm:py-12">
-        {/* Centered Header */}
-        <motion.header
+      <section className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-center gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-14 lg:px-8">
+        {/* Left 5 Cols: Calm Editorial Guidance & Test Presets */}
+        <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25, ease: [0.2, 0, 0, 1] }}
-          className="flex flex-col items-center gap-2.5 text-center"
+          className="flex flex-col gap-6 lg:col-span-5"
         >
-          <span className="font-mono text-xs font-medium uppercase tracking-wide text-primary">
-            ETTE STATIC SHA-256 VERIFIER
-          </span>
-          <h1 className="font-display text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-ink sm:text-[42px] sm:leading-[48px]">
-            {t.verify.title}
-          </h1>
-          <p className="max-w-xl text-sm leading-[22px] text-ink-muted sm:text-base sm:leading-[26px]">
-            {t.verify.subtitle}
-          </p>
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
-            <Lock className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-            <span>{t.verify.privacyPill}</span>
-          </p>
-        </motion.header>
-
-        {/* Segmented Mode Switcher Directly ABOVE the Scanner Stage */}
-        <div className="flex flex-col gap-5">
-          <div className="flex justify-center">
-            <div
-              role="tablist"
-              aria-label={t.verify.title}
-              className="inline-flex w-full max-w-xl flex-wrap items-center justify-center gap-1 rounded-[var(--radius-md)] border border-border bg-surface-muted p-1 sm:w-auto sm:flex-nowrap"
-            >
-              {modes.map((mode) => {
-                const Icon = mode.icon;
-                const active = activeTab === mode.key;
-                return (
-                  <button
-                    key={mode.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => handleTabChange(mode.key)}
-                    className={cn(
-                      'inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] px-4 py-2 text-sm font-semibold transition-all duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-initial',
-                      active
-                        ? 'bg-surface text-ink shadow-sm'
-                        : 'text-ink-muted hover:text-ink',
-                    )}
-                  >
-                    <Icon
-                      className={cn('h-4 w-4 shrink-0', active && 'text-primary')}
-                      aria-hidden="true"
-                    />
-                    <span>{mode.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex flex-col gap-2.5">
+            <h1 className="font-display text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-ink sm:text-[42px] sm:leading-[48px] md:text-[48px] md:leading-[54px] md:tracking-[-0.75px]">
+              {t.verify.title}
+            </h1>
+            <p className="max-w-lg text-sm leading-[22px] text-ink-muted sm:text-base sm:leading-[26px]">
+              {t.verify.subtitle}
+            </p>
           </div>
 
-          {/* Active Verification Stage Card */}
+          <DemoPresetsRow className="border-t border-border pt-5" />
+        </motion.div>
+
+        {/* Right 7 Cols: Mode-Switching Buttons Directly Above Frameless Viewfinder */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.05, ease: [0.2, 0, 0, 1] }}
+          className="flex flex-col items-center gap-5 lg:col-span-7"
+        >
+          <div
+            role="tablist"
+            aria-label={t.verify.title}
+            className="inline-flex w-full max-w-2xl flex-wrap items-center justify-center gap-1 rounded-[var(--radius-md)] border border-border bg-surface-muted p-1 sm:w-auto sm:flex-nowrap"
+          >
+            {modes.map((mode) => {
+              const Icon = mode.icon;
+              const active = activeTab === mode.key;
+              return (
+                <button
+                  key={mode.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleTabChange(mode.key)}
+                  className={cn(
+                    'inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] px-4 py-2 text-sm font-semibold transition-all duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-initial',
+                    active
+                      ? 'bg-surface text-ink shadow-sm'
+                      : 'text-ink-muted hover:text-ink',
+                  )}
+                >
+                  <Icon
+                    className={cn('h-4 w-4 shrink-0', active && 'text-primary')}
+                    aria-hidden="true"
+                  />
+                  <span>{mode.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <motion.div
             key={activeTab}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-            className="rounded-[var(--radius-lg)] border border-border bg-surface p-4 sm:p-6"
+            className="w-full max-w-xl"
           >
             {activeTab === 'camera' && (
               <CameraScannerPanel
@@ -123,19 +122,22 @@ export function VerifyPage({ className }: VerifyPageProps) {
             )}
 
             {activeTab === 'upload' && (
-              <QrUploadPanel
-                isDecoding={isDecodingFile}
-                error={fileError}
-                onSelectFile={(file) => void decodeFile(file, t.verify.uploadError)}
-              />
+              <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
+                <QrUploadPanel
+                  isDecoding={isDecodingFile}
+                  error={fileError}
+                  onSelectFile={(file) => void decodeFile(file, t.verify.uploadError)}
+                />
+              </div>
             )}
 
-            {activeTab === 'manual' && <ManualLookupPanel />}
+            {activeTab === 'manual' && (
+              <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
+                <ManualLookupPanel />
+              </div>
+            )}
           </motion.div>
-        </div>
-
-        {/* Preset Test Pills Neatly Centered Below */}
-        <DemoPresetsRow className="items-center border-t border-border pt-6 text-center" />
+        </motion.div>
       </section>
     </div>
   );

@@ -1,9 +1,8 @@
-import { Info, Printer, ScanLine } from 'lucide-react';
+import { Printer, ScanLine } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { QrPrintCard, type QrCardKind } from '@/components/qr/QrPrintCard';
-import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getCertificateById, getFeaturedProducts, localizeProduct } from '@/lib/catalog';
@@ -87,10 +86,6 @@ export function QrCardsPage({ className }: QrCardsPageProps) {
               {t.qrCards.title}
             </h1>
             <p className="text-sm leading-[22px] text-ink-muted">{t.qrCards.subtitle}</p>
-            <p className="font-mono text-xs text-ink-muted">
-              {t.qrCards.runtimeOriginNote}{' '}
-              <span className="font-semibold text-ink">{baseUrl}</span>
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -123,15 +118,6 @@ export function QrCardsPage({ className }: QrCardsPageProps) {
             />
           ))}
         </div>
-
-        <Banner
-          variant="neutral"
-          icon={<Info className="h-4 w-4 text-primary" aria-hidden="true" />}
-          title={t.qrCards.prepTitle}
-          className="no-print mt-8"
-        >
-          {t.qrCards.prepBody}
-        </Banner>
       </section>
     </div>
   );

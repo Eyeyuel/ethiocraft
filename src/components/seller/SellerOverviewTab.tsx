@@ -87,7 +87,7 @@ export function SellerOverviewTab({
             <span className="font-mono text-[32px] font-semibold leading-[38px] text-verified tabular-nums">
               {verifiedCount}
             </span>
-            <span className="text-xs text-ink-muted">SHA-256</span>
+            <span className="text-xs text-ink-muted">{t.seller.verifiedDemoShort}</span>
           </div>
         </div>
 

@@ -134,9 +134,6 @@ export function QrPrintCard({
             </div>
           )}
         </dl>
-
-        <p className="truncate font-mono text-[10px] text-ink-muted">{verifyPath}</p>
-        <p className="text-[11px] font-medium text-ink-muted">{t.qrCards.noPiiNote}</p>
       </div>
 
       <div className="no-print mt-auto flex items-center gap-2 pt-2">
