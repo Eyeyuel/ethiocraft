@@ -1,126 +1,16 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Public Seller Storefront — Full-Bleed — EthioCraft Verify &amp; Market</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="0a2625ed413f338f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'light-bg': '#FAF7F2',
-        'light-surface': '#FFFFFF',
-        'light-surface-muted': '#F2ECE1',
-        'light-border': '#E5DCD0',
-        'light-ink': '#1F1B18',
-        'light-ink-muted': '#665D54',
-        'light-on-surface': '#1F1B18',
-        'light-on-surface-muted': '#1F1B18',
-        'light-primary': '#B4532A',
-        'light-primary-hover': '#9C441F',
-        'light-on-primary': '#FFFFFF',
-        'light-verified': '#1F5E3B',
-        'light-verified-soft': '#E6F2EB',
-        'light-on-verified': '#FFFFFF',
-        'light-on-verified-soft': '#1F5E3B',
-        'light-accent': '#C8922A',
-        'light-accent-soft': '#F9F0DC',
-        'light-on-accent': '#1F1B18',
-        'light-on-accent-soft': '#664810',
-        'light-danger': '#A62B2B',
-        'light-danger-soft': '#F9E8E8',
-        'light-on-danger': '#FFFFFF',
-        'light-on-danger-soft': '#A62B2B',
-        'dark-bg': '#141210',
-        'dark-surface': '#1E1A17',
-        'dark-surface-muted': '#28231E',
-        'dark-border': '#362F28',
-        'dark-ink': '#F5EFE6',
-        'dark-ink-muted': '#B6ABA0',
-        'dark-on-surface': '#F5EFE6',
-        'dark-on-surface-muted': '#F5EFE6',
-        'dark-primary': '#DF7648',
-        'dark-primary-hover': '#E8895E',
-        'dark-on-primary': '#141210',
-        'dark-verified': '#46A873',
-        'dark-verified-soft': '#162E22',
-        'dark-on-verified': '#141210',
-        'dark-on-verified-soft': '#46A873',
-        'dark-accent': '#E2AE4B',
-        'dark-accent-soft': '#302614',
-        'dark-on-accent': '#141210',
-        'dark-on-accent-soft': '#E2AE4B',
-        'dark-danger': '#E05C5C',
-        'dark-danger-soft': '#331A1A',
-        'dark-on-danger': '#141210',
-        'dark-on-danger-soft': '#E05D5D',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Fraunces"', 'sans-serif'],
-        'headline': ['"Fraunces"', 'sans-serif'],
-        'title': ['"Fraunces"', 'sans-serif'],
-        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '280ms',
-        'surface-exit': '180ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined {
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
@@ -139,11 +29,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
   <div class="min-h-screen flex flex-col">
-    <div role="region" aria-label="Demo registry notice" class="w-full px-xl py-xs bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
-      <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">science</span>
-      <p class="font-label text-label-sm" data-design-text-token="label-sm">Demo / Prototype Registry — Static SHA-256 verification &amp; simulated cart inquiry (no live charge)</p>
-    </div>
-
     <header class="sticky top-0 z-40 w-full bg-light-bg/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
       <div class="max-w-[1440px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
         <a href="#top" class="flex items-center gap-sm">
@@ -174,7 +59,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 flex flex-col">
       <!-- True Full-Bleed Cooperative Banner -->
       <div class="relative w-full h-72 bg-dark-bg overflow-hidden">
-        <img src="[BASE64_IMG]" alt="Lake Tana Weavers Cooperative loom studio" class="w-full h-full object-cover opacity-80" data-stitch-original-src="ab2f614868b1145c===../../images/hero_artisan_loom.jpg">
+        <img src="../../images/hero_artisan_loom.jpg" alt="Lake Tana Weavers Cooperative loom studio" class="w-full h-full object-cover opacity-80">
       </div>
 
       <!-- Overlapping Emblem & Identity Header -->
@@ -187,7 +72,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-xs">
               <span class="inline-flex self-start items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft font-label text-label-sm">
                 <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
-                <span data-design-text-token="label-sm">Verified Seller (Demo)</span>
+                <span data-design-text-token="label-sm">Verified Seller</span>
               </span>
               <h1 class="font-display text-headline-lg text-light-ink dark:text-dark-ink" data-design-text-token="headline-lg">Lake Tana Weavers Cooperative</h1>
             </div>
@@ -211,56 +96,83 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="pb-sm font-mono text-mono-sm text-light-ink-muted" data-design-text-token="mono-sm">/sellers/lake-tana-weavers</span>
         </div>
 
-        <!-- Wide Borderless 3-Column Craft Grid -->
-        <div class="grid grid-cols-3 gap-xl py-lg">
-          <article class="flex flex-col gap-sm">
-            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-light-surface-muted">
-              <img src="[BASE64_IMG]" alt="Handwoven Shemma Shawl" class="w-full h-full object-cover" data-stitch-original-src="c8d4eee9dc5b37b2===../../images/craft_shemma_shawl.jpg">
-              <span class="absolute top-3 left-3 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface/95 text-light-verified font-label text-label-sm">
-                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
-                <span data-design-text-token="label-sm">Verified</span>
-              </span>
+        <!-- Wide Framed 3-Column Craft Grid -->
+        <div class="grid grid-cols-3 gap-lg py-lg">
+          <article class="flex flex-col bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg overflow-hidden transition-colors hover:border-light-primary/50 dark:hover:border-dark-primary/50">
+            <div class="aspect-[4/3] bg-light-surface-muted dark:bg-dark-surface-muted overflow-hidden">
+              <img src="../../images/craft_shemma_shawl.jpg" alt="Handwoven Shemma Shawl" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-start justify-between">
-              <div>
-                <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">Handwoven Shemma Shawl</h2>
-                <p class="font-mono text-mono-sm text-light-ink-muted tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0001</p>
+            <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0001</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="min-w-0">
+                    <h2 class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Handwoven Shemma Shawl</h2>
+                    <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Gondar • Textiles</p>
+                    <a href="#seller" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Lake Tana Weavers</a>
+                  </div>
+                  <span class="font-mono text-title-md text-light-ink dark:text-dark-ink tabular-nums shrink-0" data-design-text-token="title-md">$85</span>
+                </div>
               </div>
-              <span class="font-mono text-title-lg tabular-nums" data-design-text-token="title-lg">$85</span>
+              <button type="button" class="w-full h-10 rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary font-label text-label-sm transition-colors" data-design-text-token="label-sm">Add to Bag</button>
             </div>
           </article>
 
-          <article class="flex flex-col gap-sm">
-            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-light-surface-muted">
-              <img src="[BASE64_IMG]" alt="Gondar Indigo Netela Wrap" class="w-full h-full object-cover" data-stitch-original-src="8688c9f5db5732f9===../../images/craft_harar_basket.jpg">
-              <span class="absolute top-3 left-3 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface/95 text-light-verified font-label text-label-sm">
-                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
-                <span data-design-text-token="label-sm">Verified</span>
-              </span>
+          <article class="flex flex-col bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg overflow-hidden transition-colors hover:border-light-primary/50 dark:hover:border-dark-primary/50">
+            <div class="aspect-[4/3] bg-light-surface-muted dark:bg-dark-surface-muted overflow-hidden">
+              <img src="../../images/craft_harar_basket.jpg" alt="Gondar Indigo Netela Wrap" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-start justify-between">
-              <div>
-                <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">Gondar Indigo Netela Wrap</h2>
-                <p class="font-mono text-mono-sm text-light-ink-muted tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0007</p>
+            <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0007</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="min-w-0">
+                    <h2 class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Gondar Indigo Netela Wrap</h2>
+                    <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Gondar • Textiles</p>
+                    <a href="#seller" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Lake Tana Weavers</a>
+                  </div>
+                  <span class="font-mono text-title-md text-light-ink dark:text-dark-ink tabular-nums shrink-0" data-design-text-token="title-md">$68</span>
+                </div>
               </div>
-              <span class="font-mono text-title-lg tabular-nums" data-design-text-token="title-lg">$68</span>
+              <button type="button" class="w-full h-10 rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary font-label text-label-sm transition-colors" data-design-text-token="label-sm">Add to Bag</button>
             </div>
           </article>
 
-          <article class="flex flex-col gap-sm">
-            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-light-surface-muted">
-              <img src="[BASE64_IMG]" alt="Tana Ceremonial Gabi Throw" class="w-full h-full object-cover" data-stitch-original-src="f79a4272a51a8149===../../images/craft_wooden_stool.jpg">
-              <span class="absolute top-3 left-3 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface/95 text-light-verified font-label text-label-sm">
-                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
-                <span data-design-text-token="label-sm">Verified</span>
-              </span>
+          <article class="flex flex-col bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg overflow-hidden transition-colors hover:border-light-primary/50 dark:hover:border-dark-primary/50">
+            <div class="aspect-[4/3] bg-light-surface-muted dark:bg-dark-surface-muted overflow-hidden">
+              <img src="../../images/craft_wooden_stool.jpg" alt="Tana Ceremonial Gabi Throw" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-start justify-between">
-              <div>
-                <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">Tana Ceremonial Gabi Throw</h2>
-                <p class="font-mono text-mono-sm text-light-ink-muted tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0008</p>
+            <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0008</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="min-w-0">
+                    <h2 class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Tana Ceremonial Gabi Throw</h2>
+                    <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Gondar • Textiles</p>
+                    <a href="#seller" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Lake Tana Weavers</a>
+                  </div>
+                  <span class="font-mono text-title-md text-light-ink dark:text-dark-ink tabular-nums shrink-0" data-design-text-token="title-md">$115</span>
+                </div>
               </div>
-              <span class="font-mono text-title-lg tabular-nums" data-design-text-token="title-lg">$115</span>
+              <button type="button" class="w-full h-10 rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:hover:bg-dark-primary-hover dark:text-dark-on-primary font-label text-label-sm transition-colors" data-design-text-token="label-sm">Add to Bag</button>
             </div>
           </article>
         </div>
@@ -268,12 +180,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
-      <div class="max-w-[1440px] mx-auto px-xl py-lg flex items-center justify-between">
-        <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">EthioCraft Verify &amp; Market • Pilot Roadmap</span>
-        <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">Target Partner: ETTE (KAMA Track) • Demo Only</span>
+      <div class="max-w-[1440px] mx-auto px-xl py-lg flex items-center justify-between gap-lg">
+        <span class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">EthioCraft Verify &amp; Market</span>
+        <div class="flex items-center gap-lg shrink-0">
+          <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Target Partner: ETTE (KAMA Track)</span>
+          <button type="button" class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary underline-offset-2 hover:underline" data-design-text-token="label-sm">Reset Data</button>
+        </div>
       </div>
     </footer>
   </div>
-
-
-</body></html>
+</body>
+</html>

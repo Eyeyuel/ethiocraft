@@ -1,126 +1,16 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Digital Authenticity Passport — Credential Sheet — EthioCraft Verify &amp; Market</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="0a2625ed413f338f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'light-bg': '#FAF7F2',
-        'light-surface': '#FFFFFF',
-        'light-surface-muted': '#F2ECE1',
-        'light-border': '#E5DCD0',
-        'light-ink': '#1F1B18',
-        'light-ink-muted': '#665D54',
-        'light-on-surface': '#1F1B18',
-        'light-on-surface-muted': '#1F1B18',
-        'light-primary': '#B4532A',
-        'light-primary-hover': '#9C441F',
-        'light-on-primary': '#FFFFFF',
-        'light-verified': '#1F5E3B',
-        'light-verified-soft': '#E6F2EB',
-        'light-on-verified': '#FFFFFF',
-        'light-on-verified-soft': '#1F5E3B',
-        'light-accent': '#C8922A',
-        'light-accent-soft': '#F9F0DC',
-        'light-on-accent': '#1F1B18',
-        'light-on-accent-soft': '#664810',
-        'light-danger': '#A62B2B',
-        'light-danger-soft': '#F9E8E8',
-        'light-on-danger': '#FFFFFF',
-        'light-on-danger-soft': '#A62B2B',
-        'dark-bg': '#141210',
-        'dark-surface': '#1E1A17',
-        'dark-surface-muted': '#28231E',
-        'dark-border': '#362F28',
-        'dark-ink': '#F5EFE6',
-        'dark-ink-muted': '#B6ABA0',
-        'dark-on-surface': '#F5EFE6',
-        'dark-on-surface-muted': '#F5EFE6',
-        'dark-primary': '#DF7648',
-        'dark-primary-hover': '#E8895E',
-        'dark-on-primary': '#141210',
-        'dark-verified': '#46A873',
-        'dark-verified-soft': '#162E22',
-        'dark-on-verified': '#141210',
-        'dark-on-verified-soft': '#46A873',
-        'dark-accent': '#E2AE4B',
-        'dark-accent-soft': '#302614',
-        'dark-on-accent': '#141210',
-        'dark-on-accent-soft': '#E2AE4B',
-        'dark-danger': '#E05C5C',
-        'dark-danger-soft': '#331A1A',
-        'dark-on-danger': '#141210',
-        'dark-on-danger-soft': '#E05D5D',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      fontFamily: {
-        'display': ['"Fraunces"', 'sans-serif'],
-        'headline': ['"Fraunces"', 'sans-serif'],
-        'title': ['"Fraunces"', 'sans-serif'],
-        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '280ms',
-        'surface-exit': '180ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined {
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
@@ -139,11 +29,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
   <div class="min-h-screen flex flex-col">
-    <div role="region" aria-label="Demo registry notice" class="w-full px-xl py-xs bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
-      <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">science</span>
-      <p class="font-label text-label-sm" data-design-text-token="label-sm">Demo / Prototype Registry — Static SHA-256 verification &amp; simulated cart inquiry (no live charge)</p>
-    </div>
-
     <header class="sticky top-0 z-40 w-full bg-light-bg/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
       <div class="max-w-[1440px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
         <a href="#top" class="flex items-center gap-sm">
@@ -185,7 +70,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <div>
               <h1 class="font-display text-headline-md" data-design-text-token="headline-md">Authentic Craft Passport</h1>
-              <p class="font-body text-body-md" data-design-text-token="body-md">SHA-256 payload digest matches the ETTE Quality &amp; Origin Desk demo registry.</p>
+              <p class="font-body text-body-md" data-design-text-token="body-md">SHA-256 payload digest matches the ETTE Quality &amp; Origin Desk registry.</p>
             </div>
           </div>
           <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-verified text-light-on-verified font-label text-label-sm">
@@ -198,7 +83,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="p-xl grid grid-cols-12 gap-2xl items-start">
           <div class="col-span-5 flex flex-col gap-sm">
             <div class="rounded-md overflow-hidden bg-light-surface-muted">
-              <img src="[BASE64_IMG]" alt="Registered Handwoven Shemma Shawl" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="c8d4eee9dc5b37b2===../../images/craft_shemma_shawl.jpg">
+              <img src="../../images/craft_shemma_shawl.jpg" alt="Registered Handwoven Shemma Shawl" class="w-full aspect-[4/3] object-cover">
             </div>
             <p class="font-body text-body-md text-light-ink-muted flex items-center gap-xs" data-design-text-token="body-md">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">compare</span>
@@ -246,12 +131,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
-      <div class="max-w-[1440px] mx-auto px-xl py-lg flex items-center justify-between">
-        <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">EthioCraft Verify &amp; Market • Pilot Roadmap</span>
-        <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">Target Partner: ETTE (KAMA Track) • Demo Only</span>
+      <div class="max-w-[1440px] mx-auto px-xl py-lg flex items-center justify-between gap-lg">
+        <span class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">EthioCraft Verify &amp; Market</span>
+        <div class="flex items-center gap-lg shrink-0">
+          <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Target Partner: ETTE (KAMA Track)</span>
+          <button type="button" class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary underline-offset-2 hover:underline" data-design-text-token="label-sm">Reset Data</button>
+        </div>
       </div>
     </footer>
   </div>
-
-
-</body></html>
+</body>
+</html>

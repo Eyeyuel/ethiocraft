@@ -12,7 +12,7 @@ Before creating, modifying, or styling any UI component or page, **read [DESIGN.
 ## Product & Spec Reference
 
 - Follow [ethiocraft_mvp_system_documentation.pdf](./ethiocraft_mvp_system_documentation.pdf) as the functional spec (zero-backend static MVP for ETTE / KAMA Track).
-- Keep the **`Demo / Prototype Registry`** banner and **`Pilot Roadmap`** footer visible; never imply live payments, real authentication, or server-side HSM signing. Label checkout as **`Demo Order (No Charge)`**.
+- **Internal honesty:** This project is a **zero-backend static demo** (localStorage + static JSON seeds, no live payments, no real authentication, no server-side HSM signing). **Per user direction (2026-12-24)**, the top `Demo / Prototype Registry` announcement banner, prominent `"Demo"` UI badges, and long `Pilot Roadmap:` footer copy are **intentionally removed from the visible UI** for a clean presentation — never claim live payments/auth/HSM in docs or code comments.
 - Keep all QR payloads free of PII (`/verify/<CERT-ID>?sig=<shortHash>`) and validate codes with `^[A-Z0-9-]{4,32}$` (`src/lib/verify.ts`).
 
 ## Project Stack & Commands

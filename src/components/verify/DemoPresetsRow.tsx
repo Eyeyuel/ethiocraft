@@ -40,7 +40,7 @@ export function DemoPresetsRow({ className }: DemoPresetsRowProps) {
       <h2 className="text-xs font-semibold text-ink-muted">
         {t.verify.presetsHeading}
       </h2>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {presets.map((preset) => {
           const Icon = preset.icon;
           return (

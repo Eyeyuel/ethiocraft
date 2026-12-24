@@ -1,7 +1,6 @@
 import {
   ArrowLeft,
   CheckCircle2,
-  FlaskConical,
   QrCode,
   ShoppingBag,
   Trash2,
@@ -11,7 +10,6 @@ import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { CartLineItem } from '@/components/cart/CartLineItem';
 import { CartSummaryPanel } from '@/components/cart/CartSummaryPanel';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useCart } from '@/hooks/useCart';
@@ -54,10 +52,6 @@ export function CartPage({ className }: CartPageProps) {
             <h1 className="font-display text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-ink sm:text-[36px] sm:leading-[42px]">
               {t.cart.title}
             </h1>
-            <Badge variant="demo">
-              <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t.cart.demoPill}</span>
-            </Badge>
           </div>
           <Link
             to="/catalog"

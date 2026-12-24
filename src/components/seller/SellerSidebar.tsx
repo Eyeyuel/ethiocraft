@@ -151,7 +151,7 @@ export function SellerSidebar({
       {/* Desktop Flush Full-Height Left Sidebar Rail */}
       <aside
         aria-label={t.seller.workspaceNavAria}
-        className="hidden w-64 shrink-0 flex-col justify-between border-r border-border bg-surface lg:sticky lg:top-0 lg:flex lg:h-[calc(100dvh-33px)]"
+        className="hidden w-64 shrink-0 flex-col justify-between border-r border-border bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh"
       >
         <div className="flex flex-col">
           {/* Brand Header */}

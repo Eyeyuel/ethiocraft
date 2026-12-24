@@ -1,8 +1,7 @@
-import { CheckCircle2, FlaskConical, QrCode } from 'lucide-react';
+import { CheckCircle2, QrCode } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Dialog, DialogContent } from '@/components/ui/Dialog';
 import { Input } from '@/components/ui/Input';
@@ -195,12 +194,6 @@ export function DemoInquiryModal({ className }: DemoInquiryModalProps) {
         description={confirmation ? undefined : t.inquiry.subtitle}
         closeAriaLabel={t.cart.closeDrawerAria}
         className={className}
-        headerExtra={
-          <Badge variant="demo">
-            <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t.cart.demoPill}</span>
-          </Badge>
-        }
       >
         {confirmation ? (
           <div className="flex flex-col items-center gap-4 p-6 text-center">

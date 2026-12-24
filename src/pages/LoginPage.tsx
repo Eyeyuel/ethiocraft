@@ -1,9 +1,8 @@
-import { ArrowRight, Database, Eye, EyeOff, ShieldAlert } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, ShieldAlert } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { AuthSplitShell } from '@/components/auth/AuthSplitShell';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { SEEDED_USERS } from '@/data/sellers';
@@ -80,13 +79,7 @@ export function LoginPage({ className }: LoginPageProps) {
 
   return (
     <AuthSplitShell mode="login" className={className}>
-      <div className="flex flex-col gap-2.5">
-        <div className="inline-flex">
-          <Badge variant="demo" role="status">
-            <Database className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{t.auth.demoBadge}</span>
-          </Badge>
-        </div>
+      <div className="flex flex-col gap-2">
         <h1 className="font-display text-[26px] font-semibold leading-[32px] tracking-[-0.25px] text-ink md:text-[36px] md:leading-[42px] md:tracking-[-0.5px]">
           {t.auth.loginTitle}
         </h1>

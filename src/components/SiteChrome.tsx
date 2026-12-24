@@ -448,19 +448,12 @@ export function SiteFooter({ className }: SiteFooterProps) {
         className,
       )}
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-4 sm:px-6 md:flex-row md:items-center md:gap-6 lg:px-8">
-        <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-4">
-          <span className="shrink-0 font-display text-base font-semibold text-ink">
-            {t.brand.name} {t.brand.subtitle}
-          </span>
-          <p className="text-xs leading-[18px] text-ink-muted sm:text-sm sm:leading-[22px]">
-            <strong className="font-semibold text-ink">{t.footer.pilotTitle}</strong>{' '}
-            <span className="sm:hidden">{t.footer.pilotNoteShort}</span>
-            <span className="hidden sm:inline">{t.footer.pilotNote}</span>
-          </p>
-        </div>
+      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <span className="font-display text-base font-semibold text-ink">
+          {t.brand.name} {t.brand.subtitle}
+        </span>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
           <span className="font-semibold text-ink-muted">{t.brand.partner}</span>
           <button
             type="button"

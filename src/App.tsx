@@ -2,7 +2,7 @@ import { Compass } from 'lucide-react';
 import { Suspense, lazy } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 
-import { DemoBanner, SiteFooter, SiteHeader } from '@/components/SiteChrome';
+import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { ProtectedSellerRoute } from '@/components/auth/ProtectedSellerRoute';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { DemoInquiryModal } from '@/components/cart/DemoInquiryModal';
@@ -69,7 +69,6 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg text-ink selection:bg-primary selection:text-primary-ink">
-      <DemoBanner />
       {usePublicChrome && <SiteHeader />}
 
       <main id="top" className={usePublicChrome ? 'flex-1' : 'flex flex-1 flex-col'}>
