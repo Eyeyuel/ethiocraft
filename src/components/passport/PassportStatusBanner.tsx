@@ -1,12 +1,11 @@
 import {
   AlertTriangle,
-  FlaskConical,
+  CheckCircle2,
   HelpCircle,
   ShieldCheck,
   ShieldX,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Badge } from '@/components/ui/Badge';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { cn } from '@/lib/utils';
 import type { VerificationOutcome } from '@/types/manifest';
@@ -26,31 +25,46 @@ export function PassportStatusBanner({
     verified: {
       title: t.passport.outcomes.verifiedTitle,
       body: t.passport.outcomes.verifiedBody,
-      wrapper: 'border-verified/30 bg-verified-soft text-on-verified-soft',
+      wrapper: 'border-b border-border bg-verified-soft text-on-verified-soft',
+      iconBg: 'bg-verified text-on-verified',
+      pill: 'bg-verified text-on-verified',
+      pillLabel: 'VERIFIED',
       icon: ShieldCheck,
     },
     verified_no_sig: {
       title: t.passport.outcomes.manualTitle,
       body: t.passport.outcomes.manualBody,
-      wrapper: 'border-accent/40 bg-accent-soft text-on-accent-soft',
+      wrapper: 'border-b border-border bg-accent-soft text-on-accent-soft',
+      iconBg: 'bg-accent text-on-accent',
+      pill: 'bg-accent text-on-accent',
+      pillLabel: 'MANUAL',
       icon: AlertTriangle,
     },
     mismatch: {
       title: t.passport.outcomes.mismatchTitle,
       body: t.passport.outcomes.mismatchBody,
-      wrapper: 'border-danger/40 bg-danger-soft text-on-danger-soft',
+      wrapper: 'border-b border-border bg-danger-soft text-on-danger-soft',
+      iconBg: 'bg-danger text-on-danger',
+      pill: 'bg-danger text-on-danger',
+      pillLabel: 'MISMATCH',
       icon: ShieldX,
     },
     unknown: {
       title: t.passport.outcomes.unknownTitle,
       body: t.passport.outcomes.unknownBody,
-      wrapper: 'border-danger/30 bg-danger-soft text-on-danger-soft',
+      wrapper: 'border-b border-border bg-danger-soft text-on-danger-soft',
+      iconBg: 'bg-danger text-on-danger',
+      pill: 'bg-danger text-on-danger',
+      pillLabel: 'UNKNOWN',
       icon: HelpCircle,
     },
     invalid_format: {
       title: t.passport.outcomes.invalidTitle,
       body: t.passport.outcomes.invalidBody,
-      wrapper: 'border-danger/30 bg-danger-soft text-on-danger-soft',
+      wrapper: 'border-b border-border bg-danger-soft text-on-danger-soft',
+      iconBg: 'bg-danger text-on-danger',
+      pill: 'bg-danger text-on-danger',
+      pillLabel: 'INVALID',
       icon: ShieldX,
     },
   } as const;
@@ -62,11 +76,11 @@ export function PassportStatusBanner({
     <div
       role="status"
       className={cn(
-        'flex flex-col gap-3 rounded-[var(--radius-lg)] border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6',
+        'flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6',
         cfg.wrapper,
       )}
     >
-      <div className="flex items-start gap-3.5">
+      <div className="flex items-start gap-4">
         <motion.div
           initial={outcome === 'verified' ? { scale: 0.6, opacity: 0 } : { opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -75,19 +89,22 @@ export function PassportStatusBanner({
               ? { type: 'spring', stiffness: 360, damping: 20 }
               : { duration: 0.2 }
           }
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-current/25 bg-surface/80"
+          className={cn(
+            'flex h-12 w-12 shrink-0 items-center justify-center rounded-full',
+            cfg.iconBg,
+          )}
         >
           <Icon className="h-6 w-6" aria-hidden="true" />
         </motion.div>
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-2xl font-semibold leading-[30px] sm:text-[28px]">
+            <h1 className="font-display text-2xl font-semibold leading-[30px]">
               {cfg.title}
             </h1>
             {normalizedCode && (
-              <span className="rounded-[var(--radius-sm)] border border-current/20 bg-surface/70 px-2 py-0.5 font-mono text-xs font-medium tabular-nums">
-                {normalizedCode}
+              <span className="font-mono text-xs font-medium opacity-80 tabular-nums">
+                ({normalizedCode})
               </span>
             )}
           </div>
@@ -95,10 +112,15 @@ export function PassportStatusBanner({
         </div>
       </div>
 
-      <Badge variant="demo" className="self-start sm:self-center">
-        <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>{t.demoBanner.label}</span>
-      </Badge>
+      <span
+        className={cn(
+          'inline-flex shrink-0 self-start items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold sm:self-center',
+          cfg.pill,
+        )}
+      >
+        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{cfg.pillLabel}</span>
+      </span>
     </div>
   );
 }

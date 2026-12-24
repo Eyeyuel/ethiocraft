@@ -1,7 +1,6 @@
 import {
   BadgeCheck,
   LayoutDashboard,
-  MapPin,
   Package,
   Store,
 } from 'lucide-react';
@@ -36,6 +35,7 @@ export function SellerStorefrontPage({ className }: SellerStorefrontPageProps) {
   const { currentUser } = useAuth();
   const { version } = useSellerStore();
 
+  const [activeTab, setActiveTab] = useState<'crafts' | 'story'>('crafts');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
   const seller = useMemo(() => {
@@ -85,7 +85,7 @@ export function SellerStorefrontPage({ className }: SellerStorefrontPageProps) {
 
   if (!seller) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <EmptyState
           icon={<Store className="h-6 w-6" aria-hidden="true" />}
           title={t.storefront.notFoundTitle}
@@ -119,143 +119,164 @@ export function SellerStorefrontPage({ className }: SellerStorefrontPageProps) {
 
   return (
     <div className={className}>
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-8">
-        {/* Banner + Overlapping Cooperative Emblem */}
-        <motion.section
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
-          className="flex flex-col"
-        >
-          <div className="h-44 overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface-muted sm:h-64">
-            <img
-              src={seller.bannerImage}
-              alt={shopName}
-              className="h-full w-full object-cover"
-            />
-          </div>
+      {/* True Full-Bleed Cooperative Banner */}
+      <div className="relative h-52 w-full overflow-hidden bg-surface-muted sm:h-72">
+        <img
+          src={seller.bannerImage}
+          alt={shopName}
+          className="h-full w-full object-cover"
+        />
+      </div>
 
-          <div className="relative z-10 -mt-8 flex flex-col justify-between gap-4 px-2 sm:-mt-10 sm:px-6 lg:flex-row lg:items-end">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
-              <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border-2 border-border bg-surface text-primary sm:h-20 sm:w-20">
-                <Store className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true" />
-              </span>
-              <div className="flex flex-col gap-1.5 sm:pt-2">
-                {seller.verifiedDemo && (
-                  <div className="inline-flex">
-                    <Badge variant="verified" role="status">
-                      <BadgeCheck
-                        className="h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{t.storefront.verifiedSellerBadge}</span>
-                    </Badge>
-                  </div>
-                )}
-                <h1 className="font-display text-[26px] font-semibold leading-[32px] tracking-[-0.25px] text-ink md:text-[36px] md:leading-[42px] md:tracking-[-0.5px]">
-                  {shopName}
-                </h1>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-ink">
-                <MapPin
-                  className="h-3.5 w-3.5 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <span>{region}</span>
-              </span>
-              <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs font-medium text-ink tabular-nums">
-                {t.storefront.joinedPrefix} {joinedYear}
-              </span>
-              <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs font-medium text-ink tabular-nums">
-                {craftCountLabel}
-              </span>
-              {isOwner && (
-                <Button asChild variant="secondary" size="sm">
-                  <Link to="/seller">
-                    <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{t.storefront.manageDashboard}</span>
-                  </Link>
-                </Button>
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: [0.2, 0, 0, 1] }}
+        className="relative z-10 mx-auto -mt-10 flex w-full max-w-[1440px] flex-col gap-6 px-4 pb-12 sm:px-6 lg:px-8"
+      >
+        {/* Overlapping Emblem & Identity Row */}
+        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-5">
+            <span className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-border bg-surface text-primary shadow-md">
+              <Store className="h-8 w-8" aria-hidden="true" />
+            </span>
+            <div className="flex flex-col gap-1.5">
+              {seller.verifiedDemo && (
+                <div className="inline-flex">
+                  <Badge variant="verified" role="status">
+                    <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t.storefront.verifiedSellerBadge}</span>
+                  </Badge>
+                </div>
               )}
+              <h1 className="font-display text-[28px] font-semibold leading-[34px] tracking-[-0.25px] text-ink md:text-[36px] md:leading-[42px] md:tracking-[-0.5px]">
+                {shopName}
+              </h1>
             </div>
           </div>
-        </motion.section>
 
-        {/* Cooperative Story */}
-        <section className="rounded-[var(--radius-lg)] border border-border bg-surface p-5 sm:p-6">
-          <h2 className="font-display text-xl font-semibold leading-[26px] text-ink">
-            {t.storefront.storyHeading}
-          </h2>
-          <p className="mt-2 max-w-prose text-sm leading-[24px] text-ink-muted sm:text-base sm:leading-[26px]">
-            {story}
-          </p>
-        </section>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
+            <span>{region}</span>
+            <span aria-hidden="true">•</span>
+            <span className="font-mono tabular-nums">
+              {t.storefront.joinedPrefix} {joinedYear}
+            </span>
+            <span aria-hidden="true">•</span>
+            <span className="font-mono tabular-nums">{craftCountLabel}</span>
+            {isOwner && (
+              <Button asChild variant="outline" size="sm" className="ml-1">
+                <Link to="/seller">
+                  <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.storefront.manageDashboard}</span>
+                </Link>
+              </Button>
+            )}
+          </div>
+        </div>
 
-        {/* Category Filter Chips + Product Grid */}
-        <section className="flex flex-col gap-5">
-          {categories.length > 1 && (
-            <div
-              role="group"
-              aria-label={t.catalog.searchLabel}
-              className="flex flex-wrap items-center gap-2"
+        {/* Horizontal Underline Tab Bar */}
+        <div className="flex items-center justify-between gap-4 border-b border-border">
+          <div role="tablist" className="flex items-center gap-8">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'crafts'}
+              onClick={() => setActiveTab('crafts')}
+              className={cn(
+                'cursor-pointer border-b-2 pb-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                activeTab === 'crafts'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-ink-muted hover:text-ink',
+              )}
             >
-              <button
-                type="button"
-                onClick={() => setSelectedCategory('ALL')}
-                className={cn(
-                  'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                  activeCategory === 'ALL'
-                    ? 'bg-primary text-primary-ink'
-                    : 'border border-border bg-surface-muted text-ink hover:border-primary',
-                )}
-              >
-                {t.storefront.allCraftsFilter} ({products.length})
-              </button>
-              {categories.map(([key, label]) => (
+              {t.storefront.craftsTab} ({products.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'story'}
+              onClick={() => setActiveTab('story')}
+              className={cn(
+                'cursor-pointer border-b-2 pb-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                activeTab === 'story'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-ink-muted hover:text-ink',
+              )}
+            >
+              {t.storefront.storyTab}
+            </button>
+          </div>
+          <span className="hidden pb-2.5 font-mono text-xs text-ink-muted sm:inline">
+            /sellers/{seller.slug}
+          </span>
+        </div>
+
+        {activeTab === 'story' ? (
+          <div className="max-w-3xl py-4">
+            <h2 className="font-display text-2xl font-semibold text-ink">
+              {t.storefront.storyHeading}
+            </h2>
+            <p className="mt-3 text-base leading-[28px] text-ink-muted">{story}</p>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-6 pt-1">
+            {categories.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2">
                 <button
-                  key={key}
                   type="button"
-                  onClick={() => setSelectedCategory(key)}
+                  onClick={() => setSelectedCategory('ALL')}
                   className={cn(
-                    'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                    activeCategory === key
-                      ? 'bg-primary text-primary-ink'
-                      : 'border border-border bg-surface-muted text-ink hover:border-primary',
+                    'cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-colors',
+                    activeCategory === 'ALL'
+                      ? 'bg-ink text-surface'
+                      : 'bg-surface-muted text-ink hover:bg-border',
                   )}
                 >
-                  {label}
+                  {t.storefront.allCraftsFilter} ({products.length})
                 </button>
-              ))}
-            </div>
-          )}
+                {categories.map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setSelectedCategory(key)}
+                    className={cn(
+                      'cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-colors',
+                      activeCategory === key
+                        ? 'bg-ink text-surface'
+                        : 'bg-surface-muted text-ink hover:bg-border',
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
 
-          {filteredProducts.length === 0 ? (
-            <EmptyState
-              icon={<Package className="h-6 w-6" aria-hidden="true" />}
-              title={t.storefront.emptyCraftsTitle}
-              description={t.storefront.emptyCraftsBody}
-              actions={
-                <Button asChild variant="secondary">
-                  <Link to="/catalog">{t.storefront.backToCatalog}</Link>
-                </Button>
-              }
-            />
-          ) : (
-            <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAddToBag={handleAddToBag}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-      </div>
+            {filteredProducts.length === 0 ? (
+              <EmptyState
+                icon={<Package className="h-6 w-6" aria-hidden="true" />}
+                title={t.storefront.emptyCraftsTitle}
+                description={t.storefront.emptyCraftsBody}
+                actions={
+                  <Button asChild variant="secondary">
+                    <Link to="/catalog">{t.storefront.backToCatalog}</Link>
+                  </Button>
+                }
+              />
+            ) : (
+              <div className="grid grid-cols-1 items-stretch gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+                {filteredProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAddToBag={handleAddToBag}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </motion.section>
     </div>
   );
 }

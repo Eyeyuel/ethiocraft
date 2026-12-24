@@ -1,7 +1,6 @@
-import { ArrowRight, CheckCircle2, ScanLine, ShieldCheck } from 'lucide-react';
+import { BadgeCheck, ScanLine } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { HERO_MEDIA } from '@/data/landing';
 import { useQuickLookup } from '@/hooks/useQuickLookup';
@@ -13,174 +12,113 @@ export interface HeroSectionProps {
   readonly featuredCertificate: Certificate;
 }
 
-function formatShortDigest(sha256: string): string {
-  if (!sha256 || sha256.startsWith('REPLACE_')) return 'pending';
-  return `${sha256.slice(0, 4)}...${sha256.slice(-4)}`;
-}
-
 export function HeroSection({
   featuredProduct,
   featuredCertificate,
 }: HeroSectionProps) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const { code, hasError, handleChange, handleSubmit } = useQuickLookup(
-    HERO_MEDIA.featuredCertificateId,
+    HERO_MEDIA.featuredCertificateId || featuredProduct.certificateId,
   );
-
-  const artisanLabel =
-    lang === 'am' && featuredProduct.artisanGroupAm
-      ? featuredProduct.artisanGroupAm
-      : featuredProduct.artisanGroup;
-  const originLabel =
-    lang === 'am' && featuredProduct.originRegionAm
-      ? featuredProduct.originRegionAm
-      : featuredProduct.originRegion;
+  void featuredCertificate;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
-      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-        {/* Editorial Left Column */}
+    <section className="dark relative flex min-h-[460px] w-full items-end overflow-hidden bg-bg text-ink sm:min-h-[540px]">
+      <img
+        src={HERO_MEDIA.image}
+        alt={t.hero.imageAlt}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-bg/95 via-bg/65 to-bg/35"
+      />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-6 px-4 pb-10 pt-20 sm:px-6 sm:pb-12 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        {/* Left Editorial Hero Headline */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
-          className="flex flex-col gap-4 sm:gap-6 lg:col-span-6"
+          className="flex flex-col gap-4 lg:col-span-7"
         >
-          <div className="inline-flex">
-            <Badge variant="verified" role="status">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="sm:hidden">{t.hero.badgeShort}</span>
-              <span className="hidden sm:inline">{t.hero.badge}</span>
-            </Badge>
-          </div>
+          <span className="inline-flex self-start items-center gap-1.5 rounded-full bg-verified-soft/95 px-3 py-1 text-xs font-semibold text-on-verified-soft">
+            <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="sm:hidden">{t.hero.badgeShort}</span>
+            <span className="hidden sm:inline">{t.hero.badge}</span>
+          </span>
 
-          <h1 className="font-display text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-balance text-ink md:text-[48px] md:leading-[54px] md:tracking-[-0.75px]">
+          <h1 className="font-display text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-balance text-ink sm:text-[42px] sm:leading-[48px] md:text-[48px] md:leading-[54px] md:tracking-[-0.75px]">
             {t.hero.title}
           </h1>
 
-          <p className="max-w-prose text-sm leading-[22px] text-pretty text-ink-muted sm:text-base sm:leading-[26px]">
+          <p className="max-w-xl text-sm leading-[22px] text-pretty text-ink/90 sm:text-base sm:leading-[26px]">
             <span className="sm:hidden">{t.hero.descriptionShort}</span>
             <span className="hidden sm:inline">{t.hero.description}</span>
           </p>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-            <Button asChild className="w-full sm:w-auto">
+          <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <Button
+              asChild
+              className="h-11 rounded-[var(--radius-sm)] px-6"
+            >
+              <Link to="/catalog">
+                <span>{t.hero.ctaBrowse} →</span>
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              className="h-11 rounded-[var(--radius-sm)] bg-surface/90 px-5 text-ink hover:bg-surface"
+            >
               <Link to="/verify">
                 <ScanLine className="h-[18px] w-[18px]" aria-hidden="true" />
                 <span>{t.hero.ctaScan}</span>
               </Link>
             </Button>
-
-            <Button asChild variant="secondary" className="w-full sm:w-auto">
-              <Link to="/catalog">
-                <span>{t.hero.ctaBrowse}</span>
-              </Link>
-            </Button>
-          </div>
-
-          {/* Desktop Quick Lookup anchored in left column */}
-          <div className="hidden border-t border-border pt-4 lg:block">
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-end"
-            >
-              <label className="flex flex-1 flex-col gap-1">
-                <span className="text-xs font-semibold text-ink-muted">
-                  {t.hero.lookupLabel}
-                </span>
-                <input
-                  type="text"
-                  value={code}
-                  onChange={(e) => handleChange(e.target.value)}
-                  placeholder={t.hero.lookupPlaceholder}
-                  aria-invalid={hasError}
-                  className="w-full rounded-[var(--radius-sm)] border border-border bg-surface px-4 py-2 font-mono text-[13px] font-medium leading-5 text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </label>
-              <Button type="submit" variant="ink" className="h-10 px-6">
-                <span>{t.hero.lookupButton}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </form>
-            {hasError && (
-              <p className="mt-1 text-xs font-medium text-danger" role="alert">
-                {t.hero.lookupInvalid}
-              </p>
-            )}
           </div>
         </motion.div>
 
-        {/* Visual Right Column: Loom + Passport Preview */}
+        {/* Right Minimal Instant Passport Lookup Card */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.34, delay: 0.06, ease: [0.2, 0, 0, 1] }}
-          className="flex flex-col gap-4 lg:col-span-6"
+          className="lg:col-span-5"
         >
-          <div className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
-            <img
-              src={HERO_MEDIA.image}
-              alt={t.hero.imageAlt}
-              className="aspect-[16/9] w-full object-cover sm:aspect-[4/3]"
-            />
-            <div className="flex items-center justify-between gap-3 border-t border-border bg-surface p-4 sm:gap-4">
-              <div className="flex min-w-0 flex-col gap-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-medium text-ink tabular-nums sm:text-[13px]">
-                    {featuredProduct.certificateId}
-                  </span>
-                  <Badge variant="verifiedCompact" className="hidden sm:inline-flex">
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{t.hero.verifiedBadge}</span>
-                  </Badge>
-                </div>
-                <p className="truncate text-sm text-ink-muted">
-                  {artisanLabel} • {originLabel}
-                </p>
-              </div>
-
-              <Badge variant="verifiedCompact" className="shrink-0 sm:hidden">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t.hero.verifiedBadge}</span>
-              </Badge>
-
-              <div className="hidden shrink-0 flex-col items-end sm:flex">
-                <span className="text-xs font-semibold text-ink-muted">
-                  {t.hero.digestLabel}
-                </span>
-                <span className="font-mono text-xs font-medium text-ink tabular-nums">
-                  {formatShortDigest(featuredCertificate.payloadSha256)}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Mobile/Tablet Quick Lookup Card */}
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-border bg-surface p-4 lg:hidden"
+            className="flex flex-col gap-2.5 rounded-[var(--radius-md)] border border-border bg-surface/95 p-5 text-ink backdrop-blur-md"
           >
-            <label className="flex flex-col gap-1">
-              <span className="text-xs font-semibold text-ink-muted">
-                {t.hero.lookupLabel}
-              </span>
+            <label
+              htmlFor="hero-lookup-code"
+              className="text-xs font-semibold text-ink-muted"
+            >
+              {t.hero.lookupLabel}
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
+                id="hero-lookup-code"
                 type="text"
                 value={code}
                 onChange={(e) => handleChange(e.target.value)}
                 placeholder={t.hero.lookupPlaceholder}
                 aria-invalid={hasError}
-                className="w-full rounded-[var(--radius-sm)] border border-border bg-bg px-4 py-2 font-mono text-[13px] font-medium text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
+                className="h-10 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-border bg-bg px-3.5 font-mono text-[13px] font-medium text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
               />
-            </label>
+              <Button
+                type="submit"
+                className="h-10 shrink-0 rounded-[var(--radius-sm)] bg-verified px-5 text-on-verified hover:opacity-90"
+              >
+                {t.hero.lookupButton}
+              </Button>
+            </div>
             {hasError && (
               <p className="text-xs font-medium text-danger" role="alert">
                 {t.hero.lookupInvalid}
               </p>
             )}
-            <Button type="submit" variant="ink" size="full">
-              <span>{t.hero.lookupButton}</span>
-            </Button>
           </form>
         </motion.div>
       </div>

@@ -1,11 +1,26 @@
-import { BadgeCheck, Clock, Printer, Truck } from 'lucide-react';
+import {
+  BadgeCheck,
+  CheckCircle2,
+  Circle,
+  CircleDot,
+  Printer,
+  QrCode,
+  Truck,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getProductById, localizeProduct } from '@/lib/catalog';
-import type { DemoOrder, DemoOrderItem, SellerProfile } from '@/types/demo';
+import { cn } from '@/lib/utils';
+import type {
+  DemoOrder,
+  DemoOrderItem,
+  OrderStatus,
+  SellerProfile,
+} from '@/types/demo';
 
 export interface SellerOrdersTabProps {
   readonly seller: SellerProfile;
@@ -14,10 +29,7 @@ export interface SellerOrdersTabProps {
   readonly onOpenTagModal: (order: DemoOrder, item: DemoOrderItem) => void;
 }
 
-function formatShortDate(iso?: string): string {
-  if (!iso) return '';
-  return iso.slice(0, 10);
-}
+type OrderFilter = 'all' | OrderStatus;
 
 export function SellerOrdersTab({
   seller,
@@ -26,16 +38,72 @@ export function SellerOrdersTab({
   onOpenTagModal,
 }: SellerOrdersTabProps) {
   const { lang, t } = useLanguage();
+  const [filter, setFilter] = useState<OrderFilter>('all');
+
+  const counts = useMemo(
+    () => ({
+      all: orders.length,
+      ordered: orders.filter((o) => o.status === 'ordered').length,
+      shipped_with_tag: orders.filter((o) => o.status === 'shipped_with_tag')
+        .length,
+      verified_received: orders.filter((o) => o.status === 'verified_received')
+        .length,
+    }),
+    [orders],
+  );
+
+  const visibleOrders = useMemo(() => {
+    if (filter === 'all') return orders;
+    return orders.filter((o) => o.status === filter);
+  }, [orders, filter]);
+
+  const filterTabs: Array<{ key: OrderFilter; label: string }> = [
+    { key: 'all', label: `${t.seller.filterAllOrders} (${counts.all})` },
+    { key: 'ordered', label: `${t.seller.filterToShip} (${counts.ordered})` },
+    {
+      key: 'shipped_with_tag',
+      label: `${t.seller.filterShipped} (${counts.shipped_with_tag})`,
+    },
+    {
+      key: 'verified_received',
+      label: `${t.seller.filterVerified} (${counts.verified_received})`,
+    },
+  ];
 
   return (
     <section className="flex flex-col gap-5">
-      <div>
-        <h2 className="font-display text-2xl font-semibold leading-[30px] text-ink sm:text-[32px] sm:leading-[38px]">
-          {t.seller.ordersTitle}
-        </h2>
-        <p className="mt-1 text-sm leading-[22px] text-ink-muted">
-          {t.seller.ordersSubtitle}
-        </p>
+      {/* Segmented Underline Filter Bar */}
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border">
+        <div
+          role="tablist"
+          aria-label={t.seller.ordersTitle}
+          className="flex items-center gap-6 overflow-x-auto"
+        >
+          {filterTabs.map((tab) => {
+            const active = filter === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(tab.key)}
+                className={cn(
+                  'shrink-0 cursor-pointer whitespace-nowrap border-b-2 pb-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  active
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-ink-muted hover:text-ink',
+                )}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <span className="hidden pb-2.5 text-xs text-ink-muted xl:inline">
+          {t.seller.ordersDemoNote}
+        </span>
       </div>
 
       {orders.length === 0 ? (
@@ -49,129 +117,169 @@ export function SellerOrdersTab({
             </Button>
           }
         />
+      ) : visibleOrders.length === 0 ? (
+        <EmptyState
+          icon={<Truck className="h-5 w-5" aria-hidden="true" />}
+          title={t.seller.emptyOrdersTitle}
+          description={t.seller.ordersSubtitle}
+          className="border-dashed bg-bg py-8"
+        />
       ) : (
-        <div className="flex flex-col gap-4">
-          {orders.map((order) => {
+        <div className="divide-y divide-border border-b border-border">
+          {visibleOrders.map((order) => {
             const sellerItems = order.items.filter(
               (item) => item.sellerSlug === seller.slug,
             );
-            const displayItems =
-              sellerItems.length > 0 ? sellerItems : order.items;
+            const firstItem = sellerItems[0] ?? order.items[0];
+            const catalogProduct = firstItem
+              ? getProductById(firstItem.productId)
+              : undefined;
+            const title = catalogProduct
+              ? localizeProduct(catalogProduct, lang).title
+              : firstItem?.title ?? '';
+            const thumb =
+              catalogProduct?.images[0] ?? '/images/craft_shemma_shawl.jpg';
+            const lineTotal = firstItem
+              ? firstItem.unitPriceUsd * firstItem.quantity
+              : order.subtotalUsd;
+
+            const isShipped =
+              order.status === 'shipped_with_tag' ||
+              order.status === 'verified_received';
+            const isVerified = order.status === 'verified_received';
 
             return (
-              <article
+              <div
                 key={order.referenceId}
-                className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-border bg-surface p-4 sm:p-6"
+                className="grid grid-cols-1 items-center gap-4 py-5 xl:grid-cols-12 xl:gap-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-mono text-[13px] font-medium text-ink tabular-nums">
+                {/* Col 1: Product + Order details */}
+                <div className="flex min-w-0 items-center gap-3.5 xl:col-span-4">
+                  <img
+                    src={thumb}
+                    alt={title}
+                    className="h-14 w-14 shrink-0 rounded-[var(--radius-sm)] object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate font-mono text-xs text-ink-muted tabular-nums">
                       {order.referenceId}
-                    </span>
-                    <span className="text-sm text-ink-muted">
-                      {order.customerName} • {order.cityRegion}
-                    </span>
+                    </p>
+                    <p className="truncate text-sm font-semibold text-ink">
+                      {title} × {firstItem?.quantity ?? 1}
+                    </p>
+                    <p className="truncate text-xs text-ink-muted">
+                      {order.customerName} • {order.cityRegion} •{' '}
+                      <span className="font-mono tabular-nums">${lineTotal}</span>
+                    </p>
                   </div>
+                </div>
 
+                {/* Col 2: Visual 3-Step Fulfillment Progress */}
+                <div className="flex items-center gap-2 xl:col-span-4">
+                  <span
+                    className={cn(
+                      'inline-flex shrink-0 items-center gap-1 text-xs font-semibold',
+                      isShipped ? 'text-verified' : 'text-primary',
+                    )}
+                  >
+                    {isShipped ? (
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <CircleDot className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span>{t.seller.stepOrdered}</span>
+                  </span>
+
+                  <span
+                    className={cn(
+                      'h-px flex-1',
+                      isShipped ? 'bg-verified' : 'bg-border',
+                    )}
+                  />
+
+                  <span
+                    className={cn(
+                      'inline-flex shrink-0 items-center gap-1 text-xs font-semibold',
+                      isVerified
+                        ? 'text-verified'
+                        : isShipped
+                          ? 'text-primary'
+                          : 'text-ink-muted',
+                    )}
+                  >
+                    {isVerified ? (
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    ) : isShipped ? (
+                      <Truck className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Circle className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span>{t.seller.stepTagAttached}</span>
+                  </span>
+
+                  <span
+                    className={cn(
+                      'h-px flex-1',
+                      isVerified ? 'bg-verified' : 'bg-border',
+                    )}
+                  />
+
+                  <span
+                    className={cn(
+                      'inline-flex shrink-0 items-center gap-1 text-xs font-semibold',
+                      isVerified ? 'text-verified' : 'text-ink-muted',
+                    )}
+                  >
+                    {isVerified ? (
+                      <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Circle className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span>{t.seller.stepVerified}</span>
+                  </span>
+                </div>
+
+                {/* Col 3: Primary Action / Status Pill */}
+                <div className="flex flex-wrap items-center gap-2 xl:col-span-4 xl:justify-end">
                   {order.status === 'ordered' && (
-                    <Badge variant="demo" role="status">
-                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{t.seller.statusOrdered}</span>
-                    </Badge>
+                    <>
+                      <Button
+                        size="sm"
+                        onClick={() => onMarkShipped(order.referenceId)}
+                        className="rounded-[var(--radius-sm)]"
+                      >
+                        {t.seller.markShippedButton}
+                      </Button>
+                      {firstItem && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => onOpenTagModal(order, firstItem)}
+                        >
+                          <QrCode className="h-4 w-4" aria-hidden="true" />
+                          <span>{t.seller.printViewTagButton}</span>
+                        </Button>
+                      )}
+                    </>
                   )}
-                  {order.status === 'shipped_with_tag' && (
-                    <span
-                      role="status"
-                      className="inline-flex items-center gap-1 rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-ink"
+                  {order.status === 'shipped_with_tag' && firstItem && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onOpenTagModal(order, firstItem)}
                     >
-                      <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>
-                        {t.seller.statusShipped}
-                        {order.shippedAt
-                          ? ` • ${formatShortDate(order.shippedAt)}`
-                          : ''}
-                      </span>
-                    </span>
+                      <Printer className="h-4 w-4" aria-hidden="true" />
+                      <span>{t.seller.reprintTagButton}</span>
+                    </Button>
                   )}
                   {order.status === 'verified_received' && (
                     <Badge variant="verified" role="status">
                       <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{t.seller.statusVerified}</span>
+                      <span>{t.seller.buyerScannedNote}</span>
                     </Badge>
                   )}
                 </div>
-
-                <div className="flex flex-col gap-3">
-                  {displayItems.map((item) => {
-                    const catalogProduct = getProductById(item.productId);
-                    const title = catalogProduct
-                      ? localizeProduct(catalogProduct, lang).title
-                      : item.title;
-                    const thumb =
-                      catalogProduct?.images[0] ?? '/images/craft_shemma_shawl.jpg';
-                    const lineTotal = item.unitPriceUsd * item.quantity;
-
-                    return (
-                      <div
-                        key={`${order.referenceId}-${item.productId}`}
-                        className="flex flex-wrap items-center justify-between gap-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <img
-                            src={thumb}
-                            alt={title}
-                            className="h-14 w-14 shrink-0 rounded-[var(--radius-sm)] border border-border bg-surface-muted object-cover"
-                          />
-                          <div className="min-w-0">
-                            <p className="truncate text-base font-semibold text-ink">
-                              {title} × {item.quantity}
-                            </p>
-                            <p
-                              className={
-                                order.status === 'verified_received'
-                                  ? 'truncate font-mono text-xs font-medium text-verified tabular-nums'
-                                  : 'truncate font-mono text-xs font-medium text-primary tabular-nums'
-                              }
-                            >
-                              {item.certificateId} • ${lineTotal} USD
-                              {order.status === 'verified_received'
-                                ? ` • ${t.seller.buyerScannedNote}`
-                                : ''}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            onClick={() => onOpenTagModal(order, item)}
-                          >
-                            <Printer className="h-4 w-4" aria-hidden="true" />
-                            <span>
-                              {order.status === 'ordered'
-                                ? t.seller.printViewTagButton
-                                : t.seller.reprintTagButton}
-                            </span>
-                          </Button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {order.status === 'ordered' && (
-                  <div className="flex justify-end border-t border-border pt-3">
-                    <Button
-                      size="sm"
-                      onClick={() => onMarkShipped(order.referenceId)}
-                    >
-                      <Truck className="h-4 w-4" aria-hidden="true" />
-                      <span>{t.seller.markShippedButton}</span>
-                    </Button>
-                  </div>
-                )}
-              </article>
+              </div>
             );
           })}
         </div>

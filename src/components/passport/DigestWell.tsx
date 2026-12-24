@@ -34,9 +34,9 @@ export function DigestWell({
   };
 
   return (
-    <div className="space-y-3 rounded-[var(--radius-md)] border border-border bg-surface-muted p-4">
+    <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-ink">
+        <span className="text-xs font-semibold text-ink-muted">
           {t.passport.digestHeading}
         </span>
 
@@ -60,13 +60,13 @@ export function DigestWell({
         )}
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <code className="flex-1 break-all rounded-[var(--radius-sm)] border border-border bg-surface px-3 py-2 font-mono text-xs font-medium text-ink tabular-nums">
+      <div className="flex items-center justify-between gap-2 rounded-[var(--radius-sm)] bg-surface-muted px-3.5 py-2.5">
+        <code className="min-w-0 flex-1 truncate font-mono text-xs font-medium text-ink tabular-nums">
           {computedSha256}
         </code>
         <Button
           variant="outline"
-          size="sm"
+          size="compact"
           onClick={() => void handleCopy()}
           className="shrink-0"
         >
@@ -81,11 +81,11 @@ export function DigestWell({
 
       {outcome === 'mismatch' && providedSig && expectedShortHash && (
         <div className="grid grid-cols-1 gap-2 pt-1 font-mono text-xs sm:grid-cols-2">
-          <div className="rounded-[var(--radius-sm)] border border-danger/30 bg-danger-soft px-3 py-2 text-on-danger-soft">
+          <div className="rounded-[var(--radius-sm)] bg-danger-soft px-3 py-2 text-on-danger-soft">
             <span className="font-semibold">{t.passport.providedSigLabel}:</span>{' '}
             {providedSig}
           </div>
-          <div className="rounded-[var(--radius-sm)] border border-border bg-surface px-3 py-2 text-ink-muted">
+          <div className="rounded-[var(--radius-sm)] bg-surface-muted px-3 py-2 text-ink-muted">
             <span className="font-semibold text-ink">{t.passport.expectedSigLabel}:</span>{' '}
             {expectedShortHash}
           </div>

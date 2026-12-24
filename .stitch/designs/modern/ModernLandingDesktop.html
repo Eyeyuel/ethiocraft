@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EthioCraft Verify &amp; Market — Editorial Fluid Landing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a2625ed413f338f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-bg': '#FAF7F2',
+        'light-surface': '#FFFFFF',
+        'light-surface-muted': '#F2ECE1',
+        'light-border': '#E5DCD0',
+        'light-ink': '#1F1B18',
+        'light-ink-muted': '#665D54',
+        'light-on-surface': '#1F1B18',
+        'light-on-surface-muted': '#1F1B18',
+        'light-primary': '#B4532A',
+        'light-primary-hover': '#9C441F',
+        'light-on-primary': '#FFFFFF',
+        'light-verified': '#1F5E3B',
+        'light-verified-soft': '#E6F2EB',
+        'light-on-verified': '#FFFFFF',
+        'light-on-verified-soft': '#1F5E3B',
+        'light-accent': '#C8922A',
+        'light-accent-soft': '#F9F0DC',
+        'light-on-accent': '#1F1B18',
+        'light-on-accent-soft': '#664810',
+        'light-danger': '#A62B2B',
+        'light-danger-soft': '#F9E8E8',
+        'light-on-danger': '#FFFFFF',
+        'light-on-danger-soft': '#A62B2B',
+        'dark-bg': '#141210',
+        'dark-surface': '#1E1A17',
+        'dark-surface-muted': '#28231E',
+        'dark-border': '#362F28',
+        'dark-ink': '#F5EFE6',
+        'dark-ink-muted': '#B6ABA0',
+        'dark-on-surface': '#F5EFE6',
+        'dark-on-surface-muted': '#F5EFE6',
+        'dark-primary': '#DF7648',
+        'dark-primary-hover': '#E8895E',
+        'dark-on-primary': '#141210',
+        'dark-verified': '#46A873',
+        'dark-verified-soft': '#162E22',
+        'dark-on-verified': '#141210',
+        'dark-on-verified-soft': '#46A873',
+        'dark-accent': '#E2AE4B',
+        'dark-accent-soft': '#302614',
+        'dark-on-accent': '#141210',
+        'dark-on-accent-soft': '#E2AE4B',
+        'dark-danger': '#E05C5C',
+        'dark-danger-soft': '#331A1A',
+        'dark-on-danger': '#141210',
+        'dark-on-danger-soft': '#E05D5D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Ultra-Thin Demo Strip -->
+    <div role="region" aria-label="Demo registry notice" class="w-full px-xl py-xs bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
+      <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">science</span>
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        Demo / Prototype Registry — Static SHA-256 verification &amp; simulated cart inquiry (no live charge)
+      </p>
+    </div>
+
+    <!-- Sleek Full-Width Header -->
+    <header class="sticky top-0 z-40 w-full bg-light-bg/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1440px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-ink dark:text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Verify &amp; Market</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="#catalog" class="font-label text-label-lg text-light-ink dark:text-dark-ink hover:text-light-primary" data-design-text-token="label-lg">Catalog</a>
+          <a href="#verify" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Verify</a>
+          <a href="#qr-cards" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">QR Cards</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm">
+            <span data-design-text-token="label-sm">EN / አማ</span>
+          </button>
+          <button type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" aria-label="Open shopping bag" class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Bag</span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </button>
+          <a href="#login" class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+      <!-- Dramatic Full-Bleed Editorial Hero -->
+      <section class="relative w-full h-[540px] bg-dark-bg text-dark-ink overflow-hidden flex items-end">
+        <img src="[BASE64_IMG]" alt="Ethiopian master weaver working on traditional wooden loom" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="ab2f614868b1145c===../../images/hero_artisan_loom.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/95 via-dark-bg/65 to-dark-bg/35" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-[1440px] w-full mx-auto px-xl pb-2xl grid grid-cols-12 gap-xl items-end">
+          <div class="col-span-7 flex flex-col gap-md">
+            <span class="inline-flex self-start items-center gap-xs px-md py-xs rounded-full bg-dark-verified-soft/95 text-dark-on-verified-soft font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">ETTE • KAMA Track Provenance Registry</span>
+            </span>
+            <h1 class="font-display text-display-lg text-dark-ink" data-design-text-token="display-lg">
+              Handcrafted in Ethiopia. Cryptographically verifiable on delivery.
+            </h1>
+            <p class="font-body text-body-lg text-dark-ink max-w-xl" data-design-text-token="body-lg">
+              Discover heritage textiles, black-clay pottery, and silversmithing directly from regional cooperatives—each piece paired with a tamper-evident digital passport.
+            </p>
+            <div class="flex items-center gap-md pt-xs">
+              <a href="#catalog" class="inline-flex items-center gap-xs px-xl h-11 rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Explore Craft Catalog →</a>
+              <a href="#verify" class="inline-flex items-center gap-xs px-lg h-11 rounded-sm bg-dark-surface/90 text-dark-ink border border-dark-border font-label text-label-lg" data-design-text-token="label-lg">Scan / Verify a Craft</a>
+            </div>
+          </div>
+
+          <!-- Minimal Instant Verification Strip -->
+          <div class="col-span-5 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md rounded-md p-lg text-light-ink dark:text-dark-ink flex flex-col gap-sm">
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Instant Passport Lookup</span>
+            <div class="flex items-center gap-sm">
+              <input type="text" value="CERT-ETTE-0001" aria-label="Certificate ID" class="flex-1 h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-md">
+              <button type="button" class="px-lg h-10 rounded-sm bg-light-verified text-light-on-verified font-label text-label-sm" data-design-text-token="label-sm">Verify</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Airy 3-Step Verification Band Separated by Hairlines (No Boxes) -->
+      <section class="max-w-[1440px] w-full mx-auto px-xl py-2xl border-b border-light-border dark:border-dark-border">
+        <div class="grid grid-cols-3 divide-x divide-light-border dark:divide-dark-border">
+          <div class="pr-xl flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">01 / COOPERATIVE ORIGIN</span>
+            <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">Artisan Registration</h2>
+            <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Cooperatives record weave, clay, or filigree specs alongside a studio reference photograph.</p>
+          </div>
+          <div class="px-xl flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">02 / STATIC SHA-256 SEAL</span>
+            <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">Signed QR Passport</h2>
+            <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Each parcel carries a printed QR tag with a deterministic SHA-256 signature and zero PII.</p>
+          </div>
+          <div class="pl-xl flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-light-verified dark:text-dark-verified tabular-nums" data-design-text-token="mono-sm">03 / BUYER VERIFICATION</span>
+            <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">Instant Delivery Match</h2>
+            <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Scan on arrival to compare the physical piece against the registered cooperative passport.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wide 4-Column Borderless Craft Gallery -->
+      <section class="max-w-[1440px] w-full mx-auto px-xl py-2xl flex flex-col gap-lg">
+        <div class="flex items-end justify-between border-b border-light-border dark:border-dark-border pb-md">
+          <div>
+            <h2 class="font-display text-headline-lg text-light-ink dark:text-dark-ink" data-design-text-token="headline-lg">Curated Heritage Crafts</h2>
+            <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Photography-first selection from verified regional cooperatives</p>
+          </div>
+          <a href="#catalog" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-lg">View all 6 crafts →</a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-xl">
+          <!-- Tile 1 -->
+          <article class="flex flex-col gap-sm group">
+            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-light-surface-muted dark:bg-dark-surface-muted">
+              <img src="[BASE64_IMG]" alt="Handwoven Shemma Shawl" class="w-full h-full object-cover" data-stitch-original-src="c8d4eee9dc5b37b2===../../images/craft_shemma_shawl.jpg">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface/95 dark:bg-dark-surface/95 text-light-verified dark:text-dark-verified font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm">Verified</span>
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <h3 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Handwoven Shemma Shawl</h3>
+                <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Lake Tana Weavers • Gondar</p>
+              </div>
+              <span class="font-mono text-title-md text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="title-md">$85</span>
+            </div>
+          </article>
+
+          <!-- Tile 2 -->
+          <article class="flex flex-col gap-sm group">
+            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-light-surface-muted dark:bg-dark-surface-muted">
+              <img src="[BASE64_IMG]" alt="Black Clay Jebena" class="w-full h-full object-cover" data-stitch-original-src="b7e5f3f9a9cf5d17===../../images/craft_jebena_pottery.jpg">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface/95 dark:bg-dark-surface/95 text-light-verified dark:text-dark-verified font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm">Verified</span>
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <h3 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Black Clay Jebena</h3>
+                <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Kechene Potters • Addis Ababa</p>
+              </div>
+              <span class="font-mono text-title-md text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="title-md">$42</span>
+            </div>
+          </article>
+
+          <!-- Tile 3 -->
+          <article class="flex flex-col gap-sm group">
+            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-light-surface-muted dark:bg-dark-surface-muted">
+              <img src="[BASE64_IMG]" alt="Lalibela Filigree Cross" class="w-full h-full object-cover" data-stitch-original-src="209b5a8352376312===../../images/craft_lalibela_cross.jpg">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface/95 dark:bg-dark-surface/95 text-light-verified dark:text-dark-verified font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm">Verified</span>
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <h3 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Lalibela Filigree Cross</h3>
+                <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Lasta Silversmiths • Lalibela</p>
+              </div>
+              <span class="font-mono text-title-md text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="title-md">$140</span>
+            </div>
+          </article>
+
+          <!-- Tile 4 -->
+          <article class="flex flex-col gap-sm group">
+            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-light-surface-muted dark:bg-dark-surface-muted">
+              <img src="[BASE64_IMG]" alt="Harar Woven Mesob" class="w-full h-full object-cover" data-stitch-original-src="8688c9f5db5732f9===../../images/craft_harar_basket.jpg">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface/95 dark:bg-dark-surface/95 text-light-verified dark:text-dark-verified font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm">Verified</span>
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <h3 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Harar Woven Mesob</h3>
+                <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Jugol Basketry • Harar</p>
+              </div>
+              <span class="font-mono text-title-md text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="title-md">$95</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Horizontal Pilot Roadmap Footer -->
+    <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1440px] mx-auto px-xl py-lg flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <span class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">EthioCraft Verify &amp; Market</span>
+          <span class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Pilot Roadmap: ETTE ERP sync, HSM signing, per-unit NFC/QR seals &amp; escrow checkout.</span>
+        </div>
+        <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted shrink-0" data-design-text-token="label-sm">Target Partner: ETTE (KAMA Track) • Demo Only</span>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

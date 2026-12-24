@@ -68,11 +68,11 @@ export function DemoBanner({ className }: DemoBannerProps) {
       role="region"
       aria-label={t.demoBanner.label}
       className={cn(
-        'no-print flex w-full items-center justify-center gap-2 border-b border-border bg-accent-soft px-4 py-1.5 text-center text-on-accent-soft sm:py-2',
+        'no-print flex w-full items-center justify-center gap-2 border-b border-border bg-accent-soft px-4 py-1.5 text-center text-on-accent-soft',
         className,
       )}
     >
-      <FlaskConical className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+      <FlaskConical className="h-[15px] w-[15px] shrink-0" aria-hidden="true" />
       <p className="text-xs font-semibold leading-4 tracking-[0.25px]">
         <span className="sm:hidden">
           {t.demoBanner.label} ({t.demoBanner.shortNote})
@@ -123,11 +123,11 @@ export function SiteHeader({ className }: SiteHeaderProps) {
   return (
     <header
       className={cn(
-        'no-print sticky top-0 z-40 w-full border-b border-border bg-surface/90 backdrop-blur-md',
+        'no-print sticky top-0 z-40 w-full border-b border-border bg-bg/90 backdrop-blur-md',
         className,
       )}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-4 sm:h-16 sm:gap-6 sm:px-6 lg:px-8">
         <Link
           to="/"
           className="flex items-center gap-2 rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-2.5"
@@ -145,14 +145,16 @@ export function SiteHeader({ className }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               className={cn(
-                'text-sm font-semibold transition-colors duration-[120ms] ease-out hover:text-primary',
-                item.active ? 'text-primary' : 'text-ink-muted',
+                'border-b-2 py-1 text-sm font-semibold transition-colors duration-[120ms] ease-out hover:text-primary',
+                item.active
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-ink-muted',
               )}
             >
               {item.label}
@@ -442,46 +444,31 @@ export function SiteFooter({ className }: SiteFooterProps) {
   return (
     <footer
       className={cn(
-        'no-print border-t border-border bg-surface py-6 sm:py-8',
+        'no-print border-t border-border bg-surface py-5',
         className,
       )}
     >
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:px-6 md:flex-row md:gap-6">
-        <div className="flex max-w-xl flex-col gap-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-base font-semibold text-ink sm:text-xl">
-              <span className="sm:hidden">
-                {t.brand.name} • {t.brand.partner}
-              </span>
-              <span className="hidden sm:inline">
-                {t.brand.name} {t.brand.subtitle}
-              </span>
-            </span>
-            <span className="hidden font-mono text-xs font-medium text-ink-muted sm:inline">
-              {t.brand.version}
-            </span>
-          </div>
-          <p className="text-sm leading-[22px] text-ink-muted">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-4 sm:px-6 md:flex-row md:items-center md:gap-6 lg:px-8">
+        <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-4">
+          <span className="shrink-0 font-display text-base font-semibold text-ink">
+            {t.brand.name} {t.brand.subtitle}
+          </span>
+          <p className="text-xs leading-[18px] text-ink-muted sm:text-sm sm:leading-[22px]">
             <strong className="font-semibold text-ink">{t.footer.pilotTitle}</strong>{' '}
             <span className="sm:hidden">{t.footer.pilotNoteShort}</span>
             <span className="hidden sm:inline">{t.footer.pilotNote}</span>
           </p>
         </div>
 
-        <div className="flex flex-col gap-1 md:items-end">
-          <span className="hidden text-xs font-semibold text-ink md:block">
-            {t.brand.partner}
-          </span>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-sm text-ink-muted">{t.footer.registryNote}</span>
-            <button
-              type="button"
-              onClick={handleResetDemo}
-              className="cursor-pointer text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {t.nav.resetDemoData}
-            </button>
-          </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          <span className="font-semibold text-ink-muted">{t.brand.partner}</span>
+          <button
+            type="button"
+            onClick={handleResetDemo}
+            className="cursor-pointer font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {t.nav.resetDemoData}
+          </button>
         </div>
       </div>
     </footer>

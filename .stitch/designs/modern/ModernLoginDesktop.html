@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Full-Viewport Split — EthioCraft Verify &amp; Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a2625ed413f338f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-bg': '#FAF7F2',
+        'light-surface': '#FFFFFF',
+        'light-surface-muted': '#F2ECE1',
+        'light-border': '#E5DCD0',
+        'light-ink': '#1F1B18',
+        'light-ink-muted': '#665D54',
+        'light-on-surface': '#1F1B18',
+        'light-on-surface-muted': '#1F1B18',
+        'light-primary': '#B4532A',
+        'light-primary-hover': '#9C441F',
+        'light-on-primary': '#FFFFFF',
+        'light-verified': '#1F5E3B',
+        'light-verified-soft': '#E6F2EB',
+        'light-on-verified': '#FFFFFF',
+        'light-on-verified-soft': '#1F5E3B',
+        'light-accent': '#C8922A',
+        'light-accent-soft': '#F9F0DC',
+        'light-on-accent': '#1F1B18',
+        'light-on-accent-soft': '#664810',
+        'light-danger': '#A62B2B',
+        'light-danger-soft': '#F9E8E8',
+        'light-on-danger': '#FFFFFF',
+        'light-on-danger-soft': '#A62B2B',
+        'dark-bg': '#141210',
+        'dark-surface': '#1E1A17',
+        'dark-surface-muted': '#28231E',
+        'dark-border': '#362F28',
+        'dark-ink': '#F5EFE6',
+        'dark-ink-muted': '#B6ABA0',
+        'dark-on-surface': '#F5EFE6',
+        'dark-on-surface-muted': '#F5EFE6',
+        'dark-primary': '#DF7648',
+        'dark-primary-hover': '#E8895E',
+        'dark-on-primary': '#141210',
+        'dark-verified': '#46A873',
+        'dark-verified-soft': '#162E22',
+        'dark-on-verified': '#141210',
+        'dark-on-verified-soft': '#46A873',
+        'dark-accent': '#E2AE4B',
+        'dark-accent-soft': '#302614',
+        'dark-on-accent': '#141210',
+        'dark-on-accent-soft': '#E2AE4B',
+        'dark-danger': '#E05C5C',
+        'dark-danger-soft': '#331A1A',
+        'dark-on-danger': '#141210',
+        'dark-on-danger-soft': '#E05D5D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Ultra-Thin Demo Strip -->
+    <div role="region" aria-label="Demo registry notice" class="w-full px-lg py-xs bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
+      <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">science</span>
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        Demo / Prototype Registry — Static SHA-256 verification &amp; simulated cart inquiry (no live charge)
+      </p>
+    </div>
+
+    <!-- Edge-to-Edge 50/50 Split Viewport -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-[960px]">
+      <!-- Left 50%: Full-Bleed Ethiopian Loom Photography -->
+      <section aria-label="EthioCraft story" class="relative flex flex-col justify-between p-2xl bg-dark-bg text-dark-ink overflow-hidden">
+        <img src="[BASE64_IMG]" alt="Ethiopian artisan weaving on traditional wooden loom" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="ab2f614868b1145c===../../images/hero_artisan_loom.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/95 via-dark-bg/70 to-dark-bg/55" aria-hidden="true"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <a href="#top" class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+            </span>
+            <span class="font-display text-title-lg text-dark-ink" data-design-text-token="title-lg">EthioCraft</span>
+          </a>
+          <a href="#catalog" class="font-label text-label-sm text-dark-ink hover:underline" data-design-text-token="label-sm">← Back to Catalog</a>
+        </div>
+
+        <div class="relative z-10 flex flex-col gap-lg max-w-lg">
+          <h2 class="font-display text-display-lg text-dark-ink" data-design-text-token="display-lg">
+            Built for Ethiopian artisan cooperatives &amp; verified buyers.
+          </h2>
+          <ul class="flex flex-col gap-sm font-body text-body-lg text-dark-ink">
+            <li class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">storefront</span>
+              <span data-design-text-token="body-lg">List finished crafts with cooperative origin metadata</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="body-lg">Attach unique QR tags linked to static SHA-256 passports</span>
+            </li>
+            <li class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-dark-verified" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="body-lg">Verify on delivery with zero PII stored in QR codes</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right 50%: Calm, Borderless Editorial Form Column -->
+      <section aria-label="Sign in form" class="flex flex-col justify-between px-2xl py-xl bg-light-bg dark:bg-dark-bg">
+        <!-- Minimal Top Utility Bar -->
+        <div class="flex items-center justify-end gap-sm">
+          <button type="button" class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm">
+            <span data-design-text-token="label-sm">EN / አማ</span>
+          </button>
+          <button type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+
+        <!-- Centered Borderless Form -->
+        <div class="w-full max-w-md mx-auto flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span class="inline-flex self-start items-center gap-xs px-sm py-xs rounded-full bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">dns</span>
+              <span data-design-text-token="label-sm">Demo Account — Local Browser Storage Only</span>
+            </span>
+            <h1 class="font-display text-headline-lg text-light-ink dark:text-dark-ink" data-design-text-token="headline-lg">Sign in to EthioCraft</h1>
+            <p class="font-body text-body-lg text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-lg">
+              Access your seller cooperative workspace or continue as a verified craft buyer.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="login-email" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Email</label>
+              <input id="login-email" type="email" value="laketana@ethiocraft.demo" class="h-11 px-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="login-password" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Password</label>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" value="demo-password-123" class="w-full h-11 pl-md pr-10 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md">
+                <span class="material-symbols-outlined text-[18px] text-light-ink-muted absolute right-3" aria-hidden="true">visibility</span>
+              </div>
+              <p class="font-label text-label-sm text-light-danger dark:text-dark-danger flex items-center gap-xs" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                <span>Demo validation hint: use a Quick fill preset or any local demo password.</span>
+              </p>
+            </div>
+
+            <button type="submit" class="w-full h-11 rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg mt-xs" data-design-text-token="label-lg">
+              Sign In →
+            </button>
+          </form>
+
+          <div class="pt-md border-t border-light-border dark:border-dark-border flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Quick fill demo:</span>
+              <div class="flex items-center gap-xs">
+                <button type="button" class="px-md py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm hover:border-light-primary" data-design-text-token="label-sm">Demo Seller</button>
+                <button type="button" class="px-md py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm hover:border-light-primary" data-design-text-token="label-sm">Demo Buyer</button>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+              Don&#39;t have a demo account? <a href="#signup" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Sign up</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Minimal Pilot Roadmap Footer -->
+        <footer class="pt-md border-t border-light-border dark:border-dark-border flex items-center justify-between text-light-ink-muted dark:text-dark-ink-muted">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">ETTE • KAMA Track Pilot Roadmap</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Demo Only • Zero Live Auth</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

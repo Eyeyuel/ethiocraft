@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, QrCode, ScanLine } from 'lucide-react';
+import { ArrowLeft, GitCompareArrows, QrCode, ScanLine } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -53,22 +53,24 @@ export function PassportPage({ className }: PassportPageProps) {
 
   return (
     <div className={className}>
-      <section className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+      <section className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/verify"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted hover:text-primary"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{t.passport.backToVerify}</span>
           </Link>
-          <span className="truncate font-mono text-xs text-ink-muted">{routeHint}</span>
+          <span className="truncate font-mono text-xs text-ink-muted tabular-nums">
+            {routeHint}
+          </span>
         </div>
 
         {!result ? (
           <div className="space-y-4">
             <Skeleton className="h-24 w-full rounded-[var(--radius-lg)]" />
-            <Skeleton className="h-72 w-full rounded-[var(--radius-lg)]" />
+            <Skeleton className="h-80 w-full rounded-[var(--radius-lg)]" />
           </div>
         ) : (
           <motion.div
@@ -77,146 +79,152 @@ export function PassportPage({ className }: PassportPageProps) {
             transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
             className="space-y-6"
           >
-            <PassportStatusBanner
-              outcome={result.outcome}
-              normalizedCode={result.certificateId ?? result.normalizedCode}
-            />
+            {/* High-Trust Credential Sheet */}
+            <section
+              aria-label="Digital Authenticity Passport"
+              className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface shadow-lg"
+            >
+              <PassportStatusBanner
+                outcome={result.outcome}
+                normalizedCode={result.certificateId ?? result.normalizedCode}
+              />
 
-            {result.certificate && result.certificateId && (
-              <div className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
-                <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 md:grid-cols-12">
+              {result.certificate && result.certificateId && (
+                <div className="grid grid-cols-1 items-start gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12">
                   {/* Registered Photo Comparison */}
                   {result.product && (
-                    <div className="flex flex-col gap-2.5 md:col-span-5">
-                      <div className="aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] border border-border bg-surface-muted">
+                    <div className="flex flex-col gap-3 lg:col-span-5">
+                      <div className="aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-surface-muted">
                         <img
                           src={result.product.images[0]}
                           alt={localizeProduct(result.product, lang).title}
                           className="h-full w-full object-cover"
                         />
                       </div>
-                      <p className="text-xs leading-[18px] text-ink-muted">
-                        {t.passport.registeredPhotoCaption}
+                      <p className="inline-flex items-start gap-1.5 text-xs leading-[18px] text-ink-muted">
+                        <GitCompareArrows
+                          className="mt-0.5 h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{t.passport.registeredPhotoCaption}</span>
                       </p>
                       <Link
                         to={`/products/${result.product.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                        className="text-xs font-semibold text-primary hover:underline"
                       >
-                        <span>{t.passport.viewProductLink}</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        {t.passport.viewProductLink} →
                       </Link>
                     </div>
                   )}
 
-                  {/* Metadata Grid */}
-                  <dl
+                  {/* Provenance & Cryptographic Digest */}
+                  <div
                     className={
                       result.product
-                        ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 md:col-span-7'
-                        : 'grid grid-cols-1 gap-3 sm:grid-cols-2 md:col-span-12'
+                        ? 'flex flex-col gap-5 lg:col-span-7'
+                        : 'flex flex-col gap-5 lg:col-span-12'
                     }
                   >
-                    {(
-                      [
-                        [t.passport.fields.certificateId, result.certificateId, true],
-                        [t.passport.fields.productId, result.certificate.productId, true],
-                        ...(result.product
-                          ? [
-                              [
-                                t.passport.fields.productTitle,
-                                localizeProduct(result.product, lang).title,
-                                false,
-                              ],
-                            ]
-                          : []),
-                        [t.passport.fields.issuer, result.certificate.issuer, false],
-                        [t.passport.fields.issuedAt, result.certificate.issuedAt, true],
-                        [t.passport.fields.batchCode, result.certificate.batchCode, true],
-                        ...(result.product
-                          ? [
-                              [
-                                t.passport.fields.originRegion,
-                                localizeProduct(result.product, lang).originRegion,
-                                false,
-                              ],
-                              [
-                                t.passport.fields.artisanGroup,
-                                localizeProduct(result.product, lang).artisanGroup,
-                                false,
-                              ],
-                            ]
-                          : []),
-                        [
-                          t.passport.fields.verificationMode,
-                          t.passport.modes[result.outcome],
-                          false,
-                        ],
-                      ] as Array<[string, string, boolean]>
-                    ).map(([label, value, isMono]) => (
-                      <div
-                        key={label}
-                        className="rounded-[var(--radius-sm)] border border-border bg-surface-muted/60 px-3.5 py-2.5"
-                      >
-                        <dt className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
-                          {label}
+                    <div className="border-b border-border pb-4">
+                      <span className="font-mono text-xs font-medium text-primary tabular-nums">
+                        {result.certificateId}
+                      </span>
+                      {result.product && (
+                        <>
+                          <h2 className="mt-1 font-display text-2xl font-semibold leading-[30px] text-ink">
+                            {localizeProduct(result.product, lang).title}
+                          </h2>
+                          <p className="mt-0.5 text-sm text-ink-muted">
+                            {getSellerSlugForProduct(result.product) ? (
+                              <Link
+                                to={`/sellers/${getSellerSlugForProduct(result.product)}`}
+                                className="font-semibold text-primary hover:underline"
+                              >
+                                {localizeProduct(result.product, lang).artisanGroup}
+                              </Link>
+                            ) : (
+                              localizeProduct(result.product, lang).artisanGroup
+                            )}{' '}
+                            • {localizeProduct(result.product, lang).originRegion}
+                          </p>
+                        </>
+                      )}
+                    </div>
+
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-border pb-5">
+                      <div>
+                        <dt className="text-xs font-semibold text-ink-muted">
+                          {t.passport.fields.productId}
                         </dt>
-                        <dd
-                          className={
-                            isMono
-                              ? 'mt-0.5 font-mono text-xs font-medium text-ink tabular-nums sm:text-[13px]'
-                              : 'mt-0.5 text-sm font-medium text-ink'
-                          }
-                        >
-                          {label === t.passport.fields.artisanGroup &&
-                          result.product &&
-                          getSellerSlugForProduct(result.product) ? (
-                            <Link
-                              to={`/sellers/${getSellerSlugForProduct(result.product)}`}
-                              className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                            >
-                              {value}
-                            </Link>
-                          ) : (
-                            value
-                          )}
+                        <dd className="mt-0.5 font-mono text-sm font-medium text-ink tabular-nums">
+                          {result.certificate.productId}
                         </dd>
                       </div>
-                    ))}
-                  </dl>
-                </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-ink-muted">
+                          {t.passport.fields.batchCode}
+                        </dt>
+                        <dd className="mt-0.5 font-mono text-sm font-medium text-ink tabular-nums">
+                          {result.certificate.batchCode}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-ink-muted">
+                          {t.passport.fields.issuedAt}
+                        </dt>
+                        <dd className="mt-0.5 font-mono text-sm font-medium text-ink tabular-nums">
+                          {result.certificate.issuedAt}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold text-ink-muted">
+                          {t.passport.fields.issuer}
+                        </dt>
+                        <dd className="mt-0.5 text-sm font-medium text-ink">
+                          {result.certificate.issuer}
+                        </dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt className="text-xs font-semibold text-ink-muted">
+                          {t.passport.fields.verificationMode}
+                        </dt>
+                        <dd className="mt-0.5 text-sm font-medium text-ink">
+                          {t.passport.modes[result.outcome]}
+                        </dd>
+                      </div>
+                    </dl>
 
-                {result.computedSha256 && (
-                  <div className="border-t border-border p-5 sm:p-6">
-                    <DigestWell
-                      outcome={result.outcome}
-                      computedSha256={result.computedSha256}
-                      providedSig={result.providedSig}
-                      expectedShortHash={result.expectedShortHash}
+                    {result.computedSha256 && (
+                      <DigestWell
+                        outcome={result.outcome}
+                        computedSha256={result.computedSha256}
+                        providedSig={result.providedSig}
+                        expectedShortHash={result.expectedShortHash}
+                      />
+                    )}
+
+                    <DemoScanClaimCard
+                      record={getRecord(result.certificateId)}
+                      canClaim={
+                        result.outcome === 'verified' ||
+                        result.outcome === 'verified_no_sig'
+                      }
+                      onClaim={() => claimCertificate(result.certificateId!)}
+                      onReset={() => resetCertificate(result.certificateId!)}
                     />
                   </div>
-                )}
-              </div>
-            )}
+                </div>
+              )}
+            </section>
 
-            {result.certificateId && (
-              <DemoScanClaimCard
-                record={getRecord(result.certificateId)}
-                canClaim={
-                  result.outcome === 'verified' || result.outcome === 'verified_no_sig'
-                }
-                onClaim={() => claimCertificate(result.certificateId!)}
-                onReset={() => resetCertificate(result.certificateId!)}
-              />
-            )}
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button asChild>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild className="rounded-[var(--radius-sm)]">
                 <Link to="/verify">
                   <ScanLine className="h-4 w-4" aria-hidden="true" />
                   <span>{t.passport.scanAnother}</span>
                 </Link>
               </Button>
-              <Button asChild variant="secondary">
+              <Button asChild variant="outline">
                 <Link to="/qr-cards">
                   <QrCode className="h-4 w-4" aria-hidden="true" />
                   <span>{t.passport.openQrCards}</span>

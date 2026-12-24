@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard — Full-Bleed Workspace — EthioCraft Verify &amp; Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a2625ed413f338f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-bg': '#FAF7F2',
+        'light-surface': '#FFFFFF',
+        'light-surface-muted': '#F2ECE1',
+        'light-border': '#E5DCD0',
+        'light-ink': '#1F1B18',
+        'light-ink-muted': '#665D54',
+        'light-on-surface': '#1F1B18',
+        'light-on-surface-muted': '#1F1B18',
+        'light-primary': '#B4532A',
+        'light-primary-hover': '#9C441F',
+        'light-on-primary': '#FFFFFF',
+        'light-verified': '#1F5E3B',
+        'light-verified-soft': '#E6F2EB',
+        'light-on-verified': '#FFFFFF',
+        'light-on-verified-soft': '#1F5E3B',
+        'light-accent': '#C8922A',
+        'light-accent-soft': '#F9F0DC',
+        'light-on-accent': '#1F1B18',
+        'light-on-accent-soft': '#664810',
+        'light-danger': '#A62B2B',
+        'light-danger-soft': '#F9E8E8',
+        'light-on-danger': '#FFFFFF',
+        'light-on-danger-soft': '#A62B2B',
+        'dark-bg': '#141210',
+        'dark-surface': '#1E1A17',
+        'dark-surface-muted': '#28231E',
+        'dark-border': '#362F28',
+        'dark-ink': '#F5EFE6',
+        'dark-ink-muted': '#B6ABA0',
+        'dark-on-surface': '#F5EFE6',
+        'dark-on-surface-muted': '#F5EFE6',
+        'dark-primary': '#DF7648',
+        'dark-primary-hover': '#E8895E',
+        'dark-on-primary': '#141210',
+        'dark-verified': '#46A873',
+        'dark-verified-soft': '#162E22',
+        'dark-on-verified': '#141210',
+        'dark-on-verified-soft': '#46A873',
+        'dark-accent': '#E2AE4B',
+        'dark-accent-soft': '#302614',
+        'dark-on-accent': '#141210',
+        'dark-on-accent-soft': '#E2AE4B',
+        'dark-danger': '#E05C5C',
+        'dark-danger-soft': '#331A1A',
+        'dark-on-danger': '#141210',
+        'dark-on-danger-soft': '#E05D5D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Ultra-Thin Demo Registry Strip -->
+    <div role="region" aria-label="Demo registry notice" class="w-full px-lg py-xs bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
+      <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">science</span>
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        Demo / Prototype Registry — Static SHA-256 verification &amp; local browser storage workspace (no live charge)
+      </p>
+    </div>
+
+    <!-- Full-Bleed Workspace Shell -->
+    <div class="flex-1 flex w-full">
+      <!-- Fixed Left Sidebar Rail Pinned to Viewport Edge -->
+      <aside aria-label="Seller workspace navigation" class="w-64 shrink-0 bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between">
+        <div class="flex flex-col">
+          <!-- Brand Header inside Rail -->
+          <div class="h-14 px-lg flex items-center gap-sm border-b border-light-border dark:border-dark-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-display text-title-md text-light-ink dark:text-dark-ink leading-none" data-design-text-token="title-md">EthioCraft</span>
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Seller Studio</span>
+            </div>
+          </div>
+
+          <!-- Cooperative Switcher -->
+          <div class="p-md border-b border-light-border dark:border-dark-border">
+            <button type="button" class="w-full flex items-center justify-between gap-sm px-sm py-sm rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted hover:border-light-primary border border-transparent transition-colors">
+              <span class="flex items-center gap-sm min-w-0">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft shrink-0">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">storefront</span>
+                </span>
+                <span class="flex flex-col text-left min-w-0">
+                  <span class="font-label text-label-sm text-light-ink dark:text-dark-ink truncate" data-design-text-token="label-sm">Lake Tana Weavers</span>
+                  <span class="font-label text-label-sm text-light-verified dark:text-dark-verified" data-design-text-token="label-sm">Verified Demo</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined text-[16px] text-light-ink-muted dark:text-dark-ink-muted shrink-0" aria-hidden="true">unfold_more</span>
+            </button>
+          </div>
+
+          <!-- Primary Workspace Nav -->
+          <nav class="p-md flex flex-col gap-xs">
+            <a href="#overview" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border-l-2 border-light-primary dark:border-dark-primary text-light-ink dark:text-dark-ink font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="#products" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-ink-muted dark:text-dark-ink-muted hover:text-light-ink dark:hover:text-dark-ink hover:bg-light-surface-muted/50 font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg">My Products</span>
+            </a>
+            <a href="#orders" class="flex items-center justify-between gap-sm px-md py-sm rounded-sm text-light-ink-muted dark:text-dark-ink-muted hover:text-light-ink dark:hover:text-dark-ink hover:bg-light-surface-muted/50 font-label text-label-lg">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+                <span data-design-text-token="label-lg">Orders &amp; QR Tags</span>
+              </span>
+              <span class="font-mono text-mono-sm px-xs rounded-full bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft tabular-nums" data-design-text-token="mono-sm">2</span>
+            </a>
+            <a href="#profile" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-ink-muted dark:text-dark-ink-muted hover:text-light-ink dark:hover:text-dark-ink hover:bg-light-surface-muted/50 font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">Shop Profile</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Pinned Bottom Links -->
+        <div class="p-md border-t border-light-border dark:border-dark-border flex flex-col gap-xs">
+          <a href="#storefront" class="flex items-center justify-between gap-sm px-md py-sm rounded-sm text-light-ink dark:text-dark-ink hover:bg-light-surface-muted font-label text-label-sm">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[17px] text-light-ink-muted" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-sm">View Public Storefront</span>
+            </span>
+          </a>
+          <button type="button" class="flex items-center gap-sm px-md py-sm rounded-sm text-light-ink-muted dark:text-dark-ink-muted hover:text-light-danger font-label text-label-sm text-left">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-sm">Reset Demo Data</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Edge-to-Edge Content Area -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Slim Top Workspace Bar -->
+        <header class="sticky top-0 z-30 h-14 px-xl bg-light-bg/95 dark:bg-dark-bg/95 backdrop-blur-md border-b border-light-border dark:border-dark-border flex items-center justify-between gap-lg">
+          <div class="flex items-center gap-sm">
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Workspace</span>
+            <span class="text-light-border dark:text-dark-border">/</span>
+            <h1 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Overview &amp; Catalog</h1>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[17px] text-light-ink-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search workspace" placeholder="Search SKU, craft, or order..." class="w-64 pl-9 pr-md h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md">
+            </div>
+            <button type="button" class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Add Product</span>
+            </button>
+            <button type="button" aria-label="Switch language" class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm">
+              <span data-design-text-token="label-sm">EN / አማ</span>
+            </button>
+            <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            </button>
+            <button type="button" aria-label="Account menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">
+              LT
+            </button>
+          </div>
+        </header>
+
+        <!-- Open Fluid Workspace Canvas -->
+        <main class="flex-1 px-xl py-lg flex flex-col gap-xl">
+          <!-- Asymmetric Borderless KPI Row with Hairline Dividers -->
+          <section aria-label="Cooperative performance metrics" class="grid grid-cols-12 border-b border-light-border dark:border-dark-border pb-lg">
+            <div class="col-span-3 pr-lg border-r border-light-border dark:border-dark-border flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Listed Crafts</span>
+              <div class="flex items-baseline gap-sm">
+                <span class="font-mono text-headline-lg text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="headline-lg">4</span>
+                <span class="font-label text-label-sm text-light-verified dark:text-dark-verified" data-design-text-token="label-sm">3 in stock</span>
+              </div>
+            </div>
+
+            <div class="col-span-3 px-lg border-r border-light-border dark:border-dark-border flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Orders to Ship</span>
+              <div class="flex items-baseline gap-sm">
+                <span class="font-mono text-headline-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-lg">2</span>
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">QR tags ready</span>
+              </div>
+            </div>
+
+            <div class="col-span-3 px-lg border-r border-light-border dark:border-dark-border flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Verified Deliveries</span>
+              <div class="flex items-baseline gap-sm">
+                <span class="font-mono text-headline-lg text-light-verified dark:text-dark-verified tabular-nums" data-design-text-token="headline-lg">5</span>
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">100% SHA-256 match</span>
+              </div>
+            </div>
+
+            <div class="col-span-3 pl-lg flex flex-col justify-between gap-xs">
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Fulfillment Pipeline</span>
+              <div class="flex items-center gap-xs">
+                <span class="h-2 flex-1 rounded-full bg-light-accent dark:bg-dark-accent" title="2 Ordered"></span>
+                <span class="h-2 w-12 rounded-full bg-light-primary dark:bg-dark-primary" title="1 Shipped"></span>
+                <span class="h-2 flex-[2] rounded-full bg-light-verified dark:bg-dark-verified" title="5 Verified"></span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">2 ordered • 1 shipped • 5 verified</span>
+            </div>
+          </section>
+
+          <!-- Sleek Recent Orders Strip (No Nested Boxes) -->
+          <section aria-label="Recent orders" class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">Needs Attention</h2>
+              <a href="#orders" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">View all 8 orders →</a>
+            </div>
+            <div class="border-t border-b border-light-border dark:border-dark-border divide-y divide-light-border dark:divide-dark-border">
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-lg">
+                  <span class="font-mono text-mono-sm text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="mono-sm">DEMO-ORD-2026-0412</span>
+                  <span class="font-body text-body-md text-light-ink dark:text-dark-ink" data-design-text-token="body-md">Handwoven Shemma Shawl × 1</span>
+                  <span class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Selamawit Bekele • Addis Ababa</span>
+                </div>
+                <div class="flex items-center gap-md">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm">Ordered</span>
+                  </span>
+                  <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm hover:border-light-primary">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">qr_code</span>
+                    <span data-design-text-token="label-sm">Print QR Tag</span>
+                  </button>
+                </div>
+              </div>
+              <div class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-lg">
+                  <span class="font-mono text-mono-sm text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="mono-sm">DEMO-ORD-2026-0409</span>
+                  <span class="font-body text-body-md text-light-ink dark:text-dark-ink" data-design-text-token="body-md">Gondar Indigo Netela Wrap × 2</span>
+                  <span class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Dawit Mekonnen • Bahir Dar</span>
+                </div>
+                <div class="flex items-center gap-md">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-muted text-light-ink dark:bg-dark-surface-muted dark:text-dark-ink font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_shipping</span>
+                    <span data-design-text-token="label-sm">Tag Attached &amp; Shipped</span>
+                  </span>
+                  <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm hover:border-light-primary">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">print</span>
+                    <span data-design-text-token="label-sm">Reprint Tag</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Full-Width Modern Data Table for Products -->
+          <section aria-label="My Products" class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <h2 class="font-title text-title-lg text-light-ink dark:text-dark-ink" data-design-text-token="title-lg">My Products</h2>
+                <div class="flex items-center gap-xs border-l border-light-border dark:border-dark-border pl-md">
+                  <button type="button" class="px-sm py-xs rounded-full bg-light-ink text-light-surface dark:bg-dark-ink dark:text-dark-bg font-label text-label-sm" data-design-text-token="label-sm">All (4)</button>
+                  <button type="button" class="px-sm py-xs rounded-full text-light-ink-muted dark:text-dark-ink-muted hover:bg-light-surface-muted font-label text-label-sm" data-design-text-token="label-sm">In Stock (3)</button>
+                  <button type="button" class="px-sm py-xs rounded-full text-light-ink-muted dark:text-dark-ink-muted hover:bg-light-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Out of Stock (1)</button>
+                </div>
+              </div>
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Every product auto-issues a static SHA-256 certificate</span>
+            </div>
+
+            <div class="w-full overflow-x-auto border-t border-light-border dark:border-dark-border">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-border dark:border-dark-border text-light-ink-muted dark:text-dark-ink-muted">
+                    <th class="py-sm pr-md font-label text-label-sm font-semibold" data-design-text-token="label-sm">Craft &amp; Identifiers</th>
+                    <th class="py-sm px-md font-label text-label-sm font-semibold" data-design-text-token="label-sm">Category</th>
+                    <th class="py-sm px-md font-label text-label-sm font-semibold" data-design-text-token="label-sm">Origin</th>
+                    <th class="py-sm px-md font-label text-label-sm font-semibold text-right" data-design-text-token="label-sm">Price</th>
+                    <th class="py-sm px-md font-label text-label-sm font-semibold" data-design-text-token="label-sm">Availability</th>
+                    <th class="py-sm pl-md font-label text-label-sm font-semibold text-right" data-design-text-token="label-sm">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-border dark:divide-dark-border">
+                  <tr class="hover:bg-light-surface/60 dark:hover:bg-dark-surface/60 transition-colors">
+                    <td class="py-md pr-md">
+                      <div class="flex items-center gap-md">
+                        <img src="[BASE64_IMG]" alt="Handwoven Shemma Shawl" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="c8d4eee9dc5b37b2===../../images/craft_shemma_shawl.jpg">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Handwoven Shemma Shawl</span>
+                          <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">ETTE-2026-0001 • CERT-ETTE-0001</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-md px-md">
+                      <span class="px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Textiles</span>
+                    </td>
+                    <td class="py-md px-md font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Amhara (Gondar)</td>
+                    <td class="py-md px-md text-right font-mono text-label-lg text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="label-lg">$85</td>
+                    <td class="py-md px-md">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                        <span data-design-text-token="label-sm">In Stock</span>
+                      </span>
+                    </td>
+                    <td class="py-md pl-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" aria-label="View QR Tag" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted hover:text-light-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                        </button>
+                        <button type="button" aria-label="Edit product" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted hover:text-light-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Delete product" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-danger-soft text-light-ink-muted hover:text-light-danger">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface/60 dark:hover:bg-dark-surface/60 transition-colors">
+                    <td class="py-md pr-md">
+                      <div class="flex items-center gap-md">
+                        <img src="[BASE64_IMG]" alt="Gondar Indigo Netela Wrap" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="8688c9f5db5732f9===../../images/craft_harar_basket.jpg">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Gondar Indigo Netela Wrap</span>
+                          <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">ETTE-2026-0007 • CERT-ETTE-0007</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-md px-md">
+                      <span class="px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Textiles</span>
+                    </td>
+                    <td class="py-md px-md font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Amhara (Bahir Dar)</td>
+                    <td class="py-md px-md text-right font-mono text-label-lg text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="label-lg">$68</td>
+                    <td class="py-md px-md">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                        <span data-design-text-token="label-sm">In Stock</span>
+                      </span>
+                    </td>
+                    <td class="py-md pl-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" aria-label="View QR Tag" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted hover:text-light-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                        </button>
+                        <button type="button" aria-label="Edit product" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted hover:text-light-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Delete product" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-danger-soft text-light-ink-muted hover:text-light-danger">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface/60 dark:hover:bg-dark-surface/60 transition-colors">
+                    <td class="py-md pr-md">
+                      <div class="flex items-center gap-md">
+                        <img src="[BASE64_IMG]" alt="Tana Ceremonial Gabi Throw" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="f79a4272a51a8149===../../images/craft_wooden_stool.jpg">
+                        <div class="flex flex-col">
+                          <span class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Tana Ceremonial Gabi Throw</span>
+                          <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">ETTE-2026-0008 • CERT-ETTE-0008</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-md px-md">
+                      <span class="px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Ceremonial</span>
+                    </td>
+                    <td class="py-md px-md font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">Amhara (Gondar)</td>
+                    <td class="py-md px-md text-right font-mono text-label-lg text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="label-lg">$115</td>
+                    <td class="py-md px-md">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-muted text-light-ink-muted dark:bg-dark-surface-muted dark:text-dark-ink-muted font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">pause_circle</span>
+                        <span data-design-text-token="label-sm">Out of Stock</span>
+                      </span>
+                    </td>
+                    <td class="py-md pl-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" aria-label="View QR Tag" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted hover:text-light-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                        </button>
+                        <button type="button" aria-label="Edit product" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted hover:text-light-ink">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Delete product" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-danger-soft text-light-ink-muted hover:text-light-danger">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

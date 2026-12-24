@@ -1,4 +1,4 @@
-import { CheckCircle2, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { BadgeCheck, ScanLine } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
@@ -30,56 +30,51 @@ export function ProductPurchasePanel({
     : buildVerifyPath(product.certificateId);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge variant="verified" role="status">
-          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{t.featured.verifiedBadge}</span>
-        </Badge>
-        <span className="font-mono text-xs font-medium text-ink-muted">
-          {t.product.skuLabel}: {product.id}
-        </span>
-        <span className="text-border" aria-hidden="true">
-          •
-        </span>
-        <span className="font-mono text-xs font-medium text-ink">
-          {product.certificateId}
-        </span>
-      </div>
+    <aside className="flex flex-col gap-6 lg:sticky lg:top-24">
+      <div className="flex flex-col gap-2.5 border-b border-border pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Badge variant="verified" role="status">
+            <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t.featured.verifiedBadge}</span>
+          </Badge>
+          <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
+            {product.id}
+          </span>
+        </div>
 
-      <div>
         <h1 className="font-display text-[28px] font-semibold leading-[34px] tracking-[-0.5px] text-ink sm:text-[36px] sm:leading-[42px]">
           {copy.title}
         </h1>
-        <p className="mt-1 text-sm leading-[22px] text-ink-muted">
+
+        <p className="text-sm font-semibold text-ink-muted">
           {sellerSlug ? (
             <Link
               to={`/sellers/${sellerSlug}`}
-              className="font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              {copy.artisanGroup}
+              {copy.artisanGroup} • {copy.originRegion} →
             </Link>
           ) : (
-            copy.artisanGroup
-          )}{' '}
-          • {copy.originRegion}
+            <span>
+              {copy.artisanGroup} • {copy.originRegion}
+            </span>
+          )}
         </p>
-      </div>
 
-      <div className="flex items-baseline gap-3">
-        <span className="font-display text-3xl font-semibold text-ink tabular-nums">
-          ${product.priceUsd}
-        </span>
-        <span className="text-xs font-semibold text-ink-muted">{product.currency}</span>
-        <span
-          className={
-            product.inStock
-              ? 'text-xs font-semibold text-verified'
-              : 'text-xs font-semibold text-danger'
-          }
-        >
-          • {product.inStock ? t.product.inStock : t.product.outOfStock}
-        </span>
+        <div className="flex items-baseline gap-3 pt-1">
+          <span className="font-mono text-2xl font-semibold text-ink tabular-nums">
+            ${product.priceUsd} {product.currency}
+          </span>
+          <span
+            className={
+              product.inStock
+                ? 'text-xs font-semibold text-verified'
+                : 'text-xs font-semibold text-danger'
+            }
+          >
+            {product.inStock ? t.product.inStock : t.product.outOfStock}
+          </span>
+        </div>
       </div>
 
       {copy.description && (
@@ -88,82 +83,65 @@ export function ProductPurchasePanel({
         </p>
       )}
 
-      <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-semibold text-ink-muted">
-          {t.product.materialsLabel}
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {copy.materials.map((material) => (
-            <span
-              key={material}
-              className="rounded-full border border-border bg-surface-muted px-3 py-1 text-xs font-medium text-ink"
-            >
-              {material}
-            </span>
-          ))}
-        </div>
+      <div className="flex flex-wrap gap-2">
+        {copy.materials.map((material) => (
+          <span
+            key={material}
+            className="rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-ink"
+          >
+            {material}
+          </span>
+        ))}
       </div>
 
-      <div className="flex flex-col gap-3 pt-2">
-        {product.inStock && (
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-semibold text-ink">
-              {t.product.quantityLabel}
-            </span>
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center gap-2.5">
+          {product.inStock && (
             <QuantityStepper
               value={quantity}
               onChange={setQuantity}
               label={t.product.quantityLabel}
             />
-          </div>
-        )}
-
-        <div className="flex flex-col gap-2.5 sm:flex-row">
+          )}
           <Button
             size="default"
             disabled={!product.inStock}
             onClick={() => onAddToBag(product, quantity)}
-            className="flex-1"
+            className="h-11 flex-1 rounded-[var(--radius-sm)]"
           >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            <span>{product.inStock ? t.product.addToBag : t.product.outOfStock}</span>
-          </Button>
-
-          <Button asChild variant="secondary" className="flex-1">
-            <Link to={verifyPath}>
-              <ShieldCheck className="h-4 w-4 text-verified" aria-hidden="true" />
-              <span>{t.product.verifyAuthenticity}</span>
-            </Link>
+            {product.inStock ? t.product.addToBag : t.product.outOfStock}
           </Button>
         </div>
+
+        <Button
+          asChild
+          variant="outline"
+          className="h-11 w-full rounded-[var(--radius-sm)]"
+        >
+          <Link to={verifyPath}>
+            <ScanLine className="h-[18px] w-[18px]" aria-hidden="true" />
+            <span>{t.product.verifyAuthenticity}</span>
+          </Link>
+        </Button>
       </div>
 
+      {/* Unboxed Cryptographic Provenance Strip */}
       {certificate && (
-        <dl className="grid grid-cols-2 gap-3 rounded-[var(--radius-lg)] border border-border bg-surface p-4 text-xs sm:grid-cols-4">
-          <div className="col-span-2 sm:col-span-2">
-            <dt className="font-semibold text-ink-muted">{t.product.issuerLabel}</dt>
-            <dd className="mt-0.5 text-ink">{certificate.issuer}</dd>
+        <div className="flex flex-col gap-2 border-t border-border pt-5">
+          <span className="text-xs font-semibold text-ink-muted">
+            {t.product.digestLabel}
+          </span>
+          <div className="flex items-center justify-between gap-2 font-mono text-xs tabular-nums">
+            <span className="font-medium text-ink">{product.certificateId}</span>
+            <span className="text-ink-muted">{certificate.batchCode}</span>
           </div>
-          <div>
-            <dt className="font-semibold text-ink-muted">{t.product.batchLabel}</dt>
-            <dd className="mt-0.5 font-mono font-medium text-ink">
-              {certificate.batchCode}
-            </dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-ink-muted">{t.product.issuedLabel}</dt>
-            <dd className="mt-0.5 font-mono font-medium text-ink tabular-nums">
-              {certificate.issuedAt}
-            </dd>
-          </div>
-          <div className="col-span-2 border-t border-border pt-2 sm:col-span-4">
-            <dt className="font-semibold text-ink-muted">{t.product.digestLabel}</dt>
-            <dd className="mt-0.5 font-mono font-medium text-ink tabular-nums">
-              {formatShortDigest(certificate.payloadSha256)}
-            </dd>
-          </div>
-        </dl>
+          <p className="break-all font-mono text-xs text-ink-muted tabular-nums">
+            sha256: {formatShortDigest(certificate.payloadSha256)} •{' '}
+            {certificate.issuedAt}
+          </p>
+          <p className="text-xs text-ink-muted">{certificate.issuer}</p>
+        </div>
       )}
-    </div>
+    </aside>
   );
 }

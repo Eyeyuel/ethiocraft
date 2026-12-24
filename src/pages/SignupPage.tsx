@@ -231,7 +231,7 @@ export function SignupPage({ className }: SignupPageProps) {
               clearFieldError('fullName');
             }}
             error={fieldErrors.fullName}
-            className="bg-bg"
+            className="h-10 bg-surface"
           />
           <Input
             id="signup-email"
@@ -245,7 +245,7 @@ export function SignupPage({ className }: SignupPageProps) {
               clearFieldError('email');
             }}
             error={fieldErrors.email}
-            className="bg-bg"
+            className="h-10 bg-surface"
           />
         </div>
 
@@ -262,7 +262,7 @@ export function SignupPage({ className }: SignupPageProps) {
               clearFieldError('password');
             }}
             error={fieldErrors.password}
-            className="bg-bg"
+            className="h-10 bg-surface"
             trailingSlot={
               <button
                 type="button"
@@ -294,13 +294,13 @@ export function SignupPage({ className }: SignupPageProps) {
               clearFieldError('confirmPassword');
             }}
             error={fieldErrors.confirmPassword}
-            className="bg-bg"
+            className="h-10 bg-surface"
           />
         </div>
 
-        {/* Conditional Seller Fields */}
+        {/* Conditional Seller Fields separated cleanly by hairline */}
         {role === 'seller' && (
-          <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-border bg-surface-muted/60 p-4">
+          <div className="flex flex-col gap-3 border-t border-border pt-4">
             <span className="text-xs font-semibold text-primary">
               {t.auth.sellerDetailsHeading}
             </span>
@@ -359,7 +359,7 @@ export function SignupPage({ className }: SignupPageProps) {
           </div>
         )}
 
-        <Button type="submit" size="full" className="py-3">
+        <Button type="submit" size="full" className="mt-1 h-11 rounded-[var(--radius-sm)]">
           <span>{t.auth.createAccountButton}</span>
           <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
         </Button>

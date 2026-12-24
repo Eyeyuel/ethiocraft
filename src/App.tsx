@@ -1,6 +1,6 @@
 import { Compass } from 'lucide-react';
 import { Suspense, lazy } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 
 import { DemoBanner, SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { ProtectedSellerRoute } from '@/components/auth/ProtectedSellerRoute';
@@ -49,7 +49,10 @@ const SellerDashboardPage = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6" aria-busy="true">
+    <div
+      className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-10 sm:px-6 lg:px-8"
+      aria-busy="true"
+    >
       <Skeleton className="h-10 w-64" />
       <Skeleton className="h-64 w-full rounded-[var(--radius-lg)]" />
     </div>
@@ -58,13 +61,18 @@ function RouteFallback() {
 
 export default function App() {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+
+  const isAuthShell = pathname === '/login' || pathname === '/signup';
+  const isWorkspaceShell = pathname === '/seller' || pathname.startsWith('/seller/');
+  const usePublicChrome = !isAuthShell && !isWorkspaceShell;
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg text-ink selection:bg-primary selection:text-primary-ink">
       <DemoBanner />
-      <SiteHeader />
+      {usePublicChrome && <SiteHeader />}
 
-      <main id="top" className="flex-1">
+      <main id="top" className={usePublicChrome ? 'flex-1' : 'flex flex-1 flex-col'}>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
@@ -88,7 +96,7 @@ export default function App() {
             <Route
               path="*"
               element={
-                <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+                <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
                   <EmptyState
                     icon={<Compass className="h-6 w-6" aria-hidden="true" />}
                     title={t.routes.notFound}
@@ -111,9 +119,9 @@ export default function App() {
         </Suspense>
       </main>
 
-      <SiteFooter />
-      <CartDrawer />
-      <DemoInquiryModal />
+      {usePublicChrome && <SiteFooter />}
+      {usePublicChrome && <CartDrawer />}
+      {usePublicChrome && <DemoInquiryModal />}
     </div>
   );
 }

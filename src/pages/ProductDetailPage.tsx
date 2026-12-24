@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight, PackageX, ShieldCheck } from 'lucide-react';
+import { PackageX, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -47,7 +47,7 @@ export function ProductDetailPage({ className }: ProductDetailPageProps) {
 
   if (!product) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <EmptyState
           icon={<PackageX className="h-6 w-6" aria-hidden="true" />}
           title={t.product.notFoundTitle}
@@ -72,43 +72,43 @@ export function ProductDetailPage({ className }: ProductDetailPageProps) {
 
   const copy = localizeProduct(product, lang);
   const certificate = getCertificateById(product.certificateId);
-  const related = getRelatedProducts(product, 3);
+  const related = getRelatedProducts(product, 4);
 
   return (
     <div className={className}>
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-10">
+      <div className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
-          <Link to="/" className="hover:text-primary">
-            {t.product.breadcrumbHome}
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-muted"
+        >
           <Link to="/catalog" className="hover:text-primary">
             {t.product.breadcrumbCatalog}
           </Link>
-          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <span aria-hidden="true">/</span>
           <Link
             to={`/catalog?category=${encodeURIComponent(product.category)}`}
             className="hover:text-primary"
           >
             {copy.category}
           </Link>
-          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="font-medium text-ink">{copy.title}</span>
+          <span aria-hidden="true">/</span>
+          <span className="text-ink">{copy.title}</span>
         </nav>
 
-        {/* Two-column product hero */}
+        {/* Wide Asymmetric Split */}
         <motion.section
           key={product.id}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
-          className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10"
+          className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
         >
-          <div className="lg:col-span-6">
+          <div className="flex flex-col gap-8 lg:col-span-7">
             <ProductGallery images={product.images} alt={copy.title} />
+            <ProductDetailsTabs product={product} certificate={certificate} />
           </div>
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <ProductPurchasePanel
               product={product}
               certificate={certificate}
@@ -117,24 +117,20 @@ export function ProductDetailPage({ className }: ProductDetailPageProps) {
           </div>
         </motion.section>
 
-        {/* Story & Specs Tabs */}
-        <ProductDetailsTabs product={product} certificate={certificate} />
-
         {/* Related Crafts */}
-        <section>
-          <div className="mb-4 flex items-end justify-between gap-4 sm:mb-6">
-            <h2 className="font-display text-[24px] font-semibold leading-[30px] text-ink sm:text-[30px]">
+        <section className="border-t border-border pt-10">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="font-display text-2xl font-semibold leading-[30px] text-ink sm:text-[30px]">
               {t.product.relatedTitle}
             </h2>
             <Link
               to="/catalog"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline sm:text-sm"
+              className="text-xs font-semibold text-primary hover:underline sm:text-sm"
             >
-              <span>{t.product.relatedLink}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t.product.relatedLink} →
             </Link>
           </div>
-          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
             {related.map((item) => (
               <ProductCard
                 key={item.id}

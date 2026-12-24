@@ -81,42 +81,35 @@ export function OrderQrTagModal({
         }
         description={t.seller.tagModalDescription}
         closeAriaLabel={t.seller.cancelButton}
-        className="max-w-md"
+        className="max-w-[420px]"
       >
         {target && (
           <div className="flex flex-col gap-5 p-6">
-            {/* Cut-ready dashed shipping tag */}
-            <div className="print-card flex flex-col gap-4 rounded-[var(--radius-lg)] border-2 border-dashed border-border bg-bg p-5">
-              <div className="flex items-center justify-between gap-2">
+            <div className="print-card flex flex-col items-center gap-4 rounded-[var(--radius-md)] border-2 border-dashed border-border bg-bg p-5">
+              <div className="flex w-full items-center justify-between gap-2">
                 <span className="font-display text-base font-semibold text-ink">
                   {t.brand.name}
                 </span>
                 <Badge variant="verifiedCompact">{t.seller.tagBadge}</Badge>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex w-full items-center gap-3">
                 <img
                   src={target.productImage}
                   alt={target.productTitle}
-                  className="h-12 w-12 shrink-0 rounded-[var(--radius-sm)] border border-border object-cover"
+                  className="h-10 w-10 shrink-0 rounded-[var(--radius-sm)] object-cover"
                 />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-ink">
                     {target.shopName}
                   </p>
-                  {target.orderReferenceId ? (
-                    <p className="truncate font-mono text-xs text-ink-muted tabular-nums">
-                      {t.seller.tagOrderPrefix} {target.orderReferenceId}
-                    </p>
-                  ) : (
-                    <p className="truncate text-xs text-ink-muted">
-                      {target.productTitle}
-                    </p>
-                  )}
+                  <p className="truncate font-mono text-xs text-ink-muted tabular-nums">
+                    {target.orderReferenceId ?? target.productTitle}
+                  </p>
                 </div>
               </div>
 
-              <div className="mx-auto flex aspect-square w-full max-w-[200px] items-center justify-center rounded-[var(--radius-md)] border border-border bg-surface p-2">
+              <div className="flex h-[180px] w-[180px] items-center justify-center rounded-[var(--radius-md)] border border-border bg-surface p-2">
                 {dataUrl ? (
                   <img
                     src={dataUrl}
@@ -128,7 +121,7 @@ export function OrderQrTagModal({
                 )}
               </div>
 
-              <dl className="grid grid-cols-2 gap-3 border-t border-border pt-3">
+              <dl className="grid w-full grid-cols-2 gap-3 border-t border-border pt-3">
                 <div>
                   <dt className="text-xs font-semibold text-ink-muted">
                     {t.seller.tagCertLabel}
@@ -153,7 +146,10 @@ export function OrderQrTagModal({
             </div>
 
             <div className="no-print grid grid-cols-2 gap-2.5">
-              <Button onClick={() => window.print()}>
+              <Button
+                onClick={() => window.print()}
+                className="rounded-[var(--radius-sm)]"
+              >
                 <Printer className="h-4 w-4" aria-hidden="true" />
                 <span>{t.seller.printTagButton}</span>
               </Button>
@@ -161,6 +157,7 @@ export function OrderQrTagModal({
                 variant="secondary"
                 onClick={handleDownload}
                 disabled={!dataUrl}
+                className="rounded-[var(--radius-sm)]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>{t.seller.downloadPngButton}</span>

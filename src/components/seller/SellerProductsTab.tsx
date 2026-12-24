@@ -1,17 +1,16 @@
 import {
+  CheckCircle2,
   Package,
+  PauseCircle,
   Pencil,
   Plus,
   QrCode,
   Search,
-  ToggleLeft,
-  ToggleRight,
   Trash2,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Input } from '@/components/ui/Input';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { localizeProduct } from '@/lib/catalog';
 import type { StoredProduct } from '@/lib/demoStore';
@@ -20,6 +19,7 @@ import { cn } from '@/lib/utils';
 export interface SellerProductsTabProps {
   readonly products: readonly StoredProduct[];
   readonly staticProductIds: ReadonlySet<string>;
+  readonly globalQuery?: string;
   readonly onAddProduct: () => void;
   readonly onEditProduct: (product: StoredProduct) => void;
   readonly onToggleStock: (productId: string) => void;
@@ -27,9 +27,12 @@ export interface SellerProductsTabProps {
   readonly onViewQrTag: (product: StoredProduct) => void;
 }
 
+type StockFilter = 'all' | 'in' | 'out';
+
 export function SellerProductsTab({
   products,
   staticProductIds,
+  globalQuery = '',
   onAddProduct,
   onEditProduct,
   onToggleStock,
@@ -37,63 +40,89 @@ export function SellerProductsTab({
   onViewQrTag,
 }: SellerProductsTabProps) {
   const { lang, t } = useLanguage();
-  const [query, setQuery] = useState('');
-  const [inStockOnly, setInStockOnly] = useState(false);
+  const [localQuery, setLocalQuery] = useState('');
+  const [stockFilter, setStockFilter] = useState<StockFilter>('all');
+
+  const effectiveQuery = (localQuery || globalQuery).trim().toLowerCase();
+  const inStockCount = products.filter((p) => p.inStock).length;
+  const outOfStockCount = products.length - inStockCount;
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     return products.filter((item) => {
-      if (inStockOnly && !item.inStock) return false;
-      if (!q) return true;
+      if (stockFilter === 'in' && !item.inStock) return false;
+      if (stockFilter === 'out' && item.inStock) return false;
+      if (!effectiveQuery) return true;
       return [
         item.title,
         item.titleAm,
         item.id,
         item.certificateId,
         item.category,
+        item.originRegion,
       ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()
-        .includes(q);
+        .includes(effectiveQuery);
     });
-  }, [products, query, inStockOnly]);
+  }, [products, effectiveQuery, stockFilter]);
+
+  const filterButtons: Array<{ key: StockFilter; label: string }> = [
+    { key: 'all', label: `${t.seller.filterAll} (${products.length})` },
+    { key: 'in', label: `${t.seller.inStock} (${inStockCount})` },
+    { key: 'out', label: `${t.seller.outOfStock} (${outOfStockCount})` },
+  ];
 
   return (
-    <section className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-border bg-surface p-4 sm:p-6">
+    <section className="flex flex-col gap-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <h2 className="font-display text-2xl font-semibold leading-[30px] text-ink">
-          {t.seller.productsTitle}
-        </h2>
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="font-display text-2xl font-semibold leading-[30px] text-ink">
+            {t.seller.productsTitle}
+          </h2>
+          <div className="flex items-center gap-1.5 border-l border-border pl-3">
+            {filterButtons.map((btn) => {
+              const active = stockFilter === btn.key;
+              return (
+                <button
+                  key={btn.key}
+                  type="button"
+                  onClick={() => setStockFilter(btn.key)}
+                  className={cn(
+                    'cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    active
+                      ? 'bg-ink text-surface'
+                      : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+                  )}
+                >
+                  {btn.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Input
-            id="seller-product-search"
-            type="search"
-            aria-label={t.seller.searchAria}
-            placeholder={t.seller.searchPlaceholder}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            leadingIcon={<Search className="h-4 w-4" aria-hidden="true" />}
-            className="h-9 bg-bg py-1.5"
-            containerClassName="w-full sm:w-56"
-          />
+          <div className="relative flex items-center lg:hidden">
+            <Search
+              className="pointer-events-none absolute left-3 h-4 w-4 text-ink-muted"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              aria-label={t.seller.searchAria}
+              placeholder={t.seller.searchPlaceholder}
+              value={localQuery}
+              onChange={(e) => setLocalQuery(e.target.value)}
+              className="h-9 w-full rounded-[var(--radius-sm)] border border-border bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary sm:w-56"
+            />
+          </div>
 
-          <button
-            type="button"
-            aria-pressed={inStockOnly}
-            onClick={() => setInStockOnly((prev) => !prev)}
-            className={cn(
-              'h-9 cursor-pointer rounded-full px-3.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-              inStockOnly
-                ? 'bg-verified-soft text-on-verified-soft'
-                : 'border border-border bg-surface-muted text-ink hover:border-primary',
-            )}
-          >
-            {t.seller.inStockOnly}
-          </button>
+          <span className="hidden text-xs text-ink-muted xl:inline">
+            {t.seller.autoCertNote}
+          </span>
 
-          <Button size="sm" onClick={onAddProduct} className="h-9">
+          <Button size="sm" onClick={onAddProduct} className="h-9 lg:hidden">
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>{t.seller.addProductShort}</span>
           </Button>
@@ -121,93 +150,195 @@ export function SellerProductsTab({
           className="border-dashed bg-bg py-8"
         />
       ) : (
-        <div className="flex flex-col divide-y divide-border">
-          {filtered.map((product) => {
-            const title = localizeProduct(product, lang).title;
-            const isSeeded = staticProductIds.has(product.id);
-            return (
-              <div
-                key={product.id}
-                className="flex flex-wrap items-center justify-between gap-4 py-4"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <img
-                    src={product.images[0]}
-                    alt={title}
-                    className="h-14 w-14 shrink-0 rounded-[var(--radius-sm)] border border-border bg-surface-muted object-cover"
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate text-base font-semibold leading-6 text-ink">
-                      {title}
-                    </p>
-                    <p className="truncate font-mono text-xs font-medium text-ink-muted tabular-nums">
-                      {product.id} • {product.certificateId}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                  <span className="font-mono text-sm font-semibold text-ink tabular-nums">
-                    ${product.priceUsd}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => onToggleStock(product.id)}
-                    aria-label={`${t.seller.toggleStockAria} ${title}`}
-                    className={cn(
-                      'inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                      product.inStock
-                        ? 'bg-verified-soft text-on-verified-soft'
-                        : 'bg-surface-muted text-ink-muted',
-                    )}
-                  >
-                    {product.inStock ? (
-                      <ToggleRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <ToggleLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    )}
-                    <span>
-                      {product.inStock ? t.seller.inStock : t.seller.outOfStock}
-                    </span>
-                  </button>
-
-                  <div className="flex items-center gap-1.5">
-                    <Button
-                      variant="icon"
-                      size="iconSm"
-                      onClick={() => onViewQrTag(product)}
-                      aria-label={`${t.seller.viewQrTagAria} ${title}`}
-                      className="bg-surface-muted"
+        <>
+          {/* Desktop full-width data table */}
+          <div className="hidden w-full overflow-x-auto border-t border-border md:block">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-border text-xs font-semibold text-ink-muted">
+                  <th className="py-3 pr-4">{t.seller.colCraftIds}</th>
+                  <th className="px-4 py-3">{t.seller.colCategory}</th>
+                  <th className="px-4 py-3">{t.seller.colOrigin}</th>
+                  <th className="px-4 py-3 text-right">{t.seller.colPrice}</th>
+                  <th className="px-4 py-3">{t.seller.colAvailability}</th>
+                  <th className="py-3 pl-4 text-right">{t.seller.colActions}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border border-b border-border">
+                {filtered.map((product) => {
+                  const copy = localizeProduct(product, lang);
+                  const isSeeded = staticProductIds.has(product.id);
+                  return (
+                    <tr
+                      key={product.id}
+                      className="transition-colors hover:bg-surface/60"
                     >
-                      <QrCode className="h-4 w-4" aria-hidden="true" />
+                      <td className="py-3.5 pr-4">
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={product.images[0]}
+                            alt={copy.title}
+                            className="h-12 w-12 shrink-0 rounded-[var(--radius-sm)] object-cover"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-ink">
+                              {copy.title}
+                            </p>
+                            <p className="truncate font-mono text-xs text-ink-muted tabular-nums">
+                              {product.id} • {product.certificateId}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-semibold text-ink">
+                          {copy.category}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3.5 text-sm text-ink-muted">
+                        {copy.originRegion}
+                      </td>
+                      <td className="px-4 py-3.5 text-right font-mono text-sm font-semibold text-ink tabular-nums">
+                        ${product.priceUsd}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <button
+                          type="button"
+                          onClick={() => onToggleStock(product.id)}
+                          aria-label={`${t.seller.toggleStockAria} ${copy.title}`}
+                          className={cn(
+                            'inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                            product.inStock
+                              ? 'bg-verified-soft text-on-verified-soft'
+                              : 'bg-surface-muted text-ink-muted',
+                          )}
+                        >
+                          {product.inStock ? (
+                            <CheckCircle2
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <PauseCircle
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>
+                            {product.inStock
+                              ? t.seller.inStock
+                              : t.seller.outOfStock}
+                          </span>
+                        </button>
+                      </td>
+                      <td className="py-3.5 pl-4 text-right">
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => onViewQrTag(product)}
+                            aria-label={`${t.seller.viewQrTagAria} ${copy.title}`}
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          >
+                            <QrCode className="h-[18px] w-[18px]" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onEditProduct(product)}
+                            aria-label={`${t.seller.editProductAria} ${copy.title}`}
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          >
+                            <Pencil className="h-[18px] w-[18px]" aria-hidden="true" />
+                          </button>
+                          {!isSeeded && (
+                            <button
+                              type="button"
+                              onClick={() => onDeleteProduct(product)}
+                              aria-label={`${t.seller.deleteProductAria} ${copy.title}`}
+                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            >
+                              <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile hairline rows */}
+          <div className="divide-y divide-border border-t border-b border-border md:hidden">
+            {filtered.map((product) => {
+              const copy = localizeProduct(product, lang);
+              const isSeeded = staticProductIds.has(product.id);
+              return (
+                <div
+                  key={product.id}
+                  className="flex flex-col gap-3 py-3.5"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <img
+                        src={product.images[0]}
+                        alt={copy.title}
+                        className="h-11 w-11 shrink-0 rounded-[var(--radius-sm)] object-cover"
+                      />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-ink">
+                          {copy.title}
+                        </p>
+                        <p className="truncate font-mono text-xs text-ink-muted tabular-nums">
+                          {product.certificateId} • ${product.priceUsd}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onToggleStock(product.id)}
+                      className={cn(
+                        'shrink-0 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold',
+                        product.inStock
+                          ? 'bg-verified-soft text-on-verified-soft'
+                          : 'bg-surface-muted text-ink-muted',
+                      )}
+                    >
+                      {product.inStock ? t.seller.inStock : t.seller.outOfStock}
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-end gap-1.5">
+                    <Button
+                      variant="outline"
+                      size="compact"
+                      onClick={() => onViewQrTag(product)}
+                    >
+                      <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>QR</span>
                     </Button>
                     <Button
-                      variant="icon"
-                      size="iconSm"
+                      variant="outline"
+                      size="compact"
                       onClick={() => onEditProduct(product)}
-                      aria-label={`${t.seller.editProductAria} ${title}`}
-                      className="bg-surface-muted"
                     >
-                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                     </Button>
                     {!isSeeded && (
                       <Button
-                        variant="icon"
-                        size="iconSm"
+                        variant="outline"
+                        size="compact"
                         onClick={() => onDeleteProduct(product)}
-                        aria-label={`${t.seller.deleteProductAria} ${title}`}
-                        className="bg-surface-muted text-ink-muted hover:text-danger"
+                        className="text-danger hover:bg-danger-soft"
                       >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
                     )}
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </>
       )}
     </section>
   );

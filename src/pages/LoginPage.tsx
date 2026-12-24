@@ -121,7 +121,7 @@ export function LoginPage({ className }: LoginPageProps) {
             if (authError) setAuthError(null);
           }}
           error={fieldErrors.email}
-          className="bg-bg"
+          className="h-11 bg-surface"
         />
 
         <Input
@@ -139,7 +139,7 @@ export function LoginPage({ className }: LoginPageProps) {
             if (authError) setAuthError(null);
           }}
           error={fieldErrors.password}
-          className="bg-bg"
+          className="h-11 bg-surface"
           trailingSlot={
             <button
               type="button"
@@ -158,7 +158,7 @@ export function LoginPage({ className }: LoginPageProps) {
           }
         />
 
-        <Button type="submit" size="full" className="py-3">
+        <Button type="submit" size="full" className="mt-1 h-11 rounded-[var(--radius-sm)]">
           <span>{t.auth.signInButton}</span>
           <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
         </Button>

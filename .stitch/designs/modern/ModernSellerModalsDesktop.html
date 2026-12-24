@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Slide-Over Drawer &amp; QR Tag Modal — EthioCraft Verify &amp; Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a2625ed413f338f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-bg': '#FAF7F2',
+        'light-surface': '#FFFFFF',
+        'light-surface-muted': '#F2ECE1',
+        'light-border': '#E5DCD0',
+        'light-ink': '#1F1B18',
+        'light-ink-muted': '#665D54',
+        'light-on-surface': '#1F1B18',
+        'light-on-surface-muted': '#1F1B18',
+        'light-primary': '#B4532A',
+        'light-primary-hover': '#9C441F',
+        'light-on-primary': '#FFFFFF',
+        'light-verified': '#1F5E3B',
+        'light-verified-soft': '#E6F2EB',
+        'light-on-verified': '#FFFFFF',
+        'light-on-verified-soft': '#1F5E3B',
+        'light-accent': '#C8922A',
+        'light-accent-soft': '#F9F0DC',
+        'light-on-accent': '#1F1B18',
+        'light-on-accent-soft': '#664810',
+        'light-danger': '#A62B2B',
+        'light-danger-soft': '#F9E8E8',
+        'light-on-danger': '#FFFFFF',
+        'light-on-danger-soft': '#A62B2B',
+        'dark-bg': '#141210',
+        'dark-surface': '#1E1A17',
+        'dark-surface-muted': '#28231E',
+        'dark-border': '#362F28',
+        'dark-ink': '#F5EFE6',
+        'dark-ink-muted': '#B6ABA0',
+        'dark-on-surface': '#F5EFE6',
+        'dark-on-surface-muted': '#F5EFE6',
+        'dark-primary': '#DF7648',
+        'dark-primary-hover': '#E8895E',
+        'dark-on-primary': '#141210',
+        'dark-verified': '#46A873',
+        'dark-verified-soft': '#162E22',
+        'dark-on-verified': '#141210',
+        'dark-on-verified-soft': '#46A873',
+        'dark-accent': '#E2AE4B',
+        'dark-accent-soft': '#302614',
+        'dark-on-accent': '#141210',
+        'dark-on-accent-soft': '#E2AE4B',
+        'dark-danger': '#E05C5C',
+        'dark-danger-soft': '#331A1A',
+        'dark-on-danger': '#141210',
+        'dark-on-danger-soft': '#E05D5D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col relative">
+    <!-- Top Demo Strip -->
+    <div role="region" aria-label="Demo registry notice" class="w-full px-lg py-xs bg-light-accent-soft text-light-on-accent-soft dark:bg-dark-accent-soft dark:text-dark-on-accent-soft border-b border-light-border dark:border-dark-border flex items-center justify-center gap-sm text-center">
+      <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">science</span>
+      <p class="font-label text-label-sm" data-design-text-token="label-sm">
+        Demo / Prototype Registry — Overlay States Showcase (QR Shipping Tag Modal + Add/Edit Product Slide-Over Drawer)
+      </p>
+    </div>
+
+    <!-- Scrimmed Workspace Canvas -->
+    <div class="flex-1 flex relative bg-light-surface-muted/60 dark:bg-dark-surface-muted/40">
+      <!-- Left/Center Elevated Printable QR Shipping Tag Modal -->
+      <div class="flex-1 flex items-center justify-center p-2xl">
+        <section aria-label="Order QR Shipping Tag Modal" class="w-[420px] bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl shadow-2xl flex flex-col gap-lg">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-md">
+            <div>
+              <h2 class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">QR Shipping Tag</h2>
+              <p class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Cut-ready parcel verification label</p>
+            </div>
+            <button type="button" aria-label="Close modal" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Cut-Ready Dashed Tag -->
+          <div class="p-lg rounded-md border-2 border-dashed border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg flex flex-col items-center gap-md">
+            <div class="w-full flex items-center justify-between">
+              <span class="font-display text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">EthioCraft</span>
+              <span class="px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm" data-design-text-token="label-sm">Shipping Tag</span>
+            </div>
+
+            <div class="w-full flex items-center gap-sm">
+              <img src="[BASE64_IMG]" alt="Handwoven Shemma Shawl" class="w-10 h-10 rounded-sm object-cover shrink-0" data-stitch-original-src="c8d4eee9dc5b37b2===../../images/craft_shemma_shawl.jpg">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Lake Tana Weavers</span>
+                <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">DEMO-ORD-2026-0412</span>
+              </div>
+            </div>
+
+            <div class="p-md bg-light-surface rounded-md border border-light-border">
+              <svg width="144" height="144" viewBox="0 0 24 24" aria-label="QR Tag for CERT-ETTE-0001" class="text-light-ink">
+                <rect width="24" height="24" fill="#FFFFFF"></rect>
+                <rect x="2" y="2" width="6" height="6" fill="currentColor"></rect><rect x="3" y="3" width="4" height="4" fill="#FFFFFF"></rect><rect x="4" y="4" width="2" height="2" fill="currentColor"></rect>
+                <rect x="16" y="2" width="6" height="6" fill="currentColor"></rect><rect x="17" y="3" width="4" height="4" fill="#FFFFFF"></rect><rect x="18" y="4" width="2" height="2" fill="currentColor"></rect>
+                <rect x="2" y="16" width="6" height="6" fill="currentColor"></rect><rect x="3" y="17" width="4" height="4" fill="#FFFFFF"></rect><rect x="4" y="18" width="2" height="2" fill="currentColor"></rect>
+                <rect x="10" y="3" width="2" height="2" fill="currentColor"></rect><rect x="13" y="5" width="2" height="3" fill="currentColor"></rect>
+                <rect x="10" y="10" width="4" height="4" fill="currentColor"></rect><rect x="3" y="11" width="3" height="2" fill="currentColor"></rect>
+                <rect x="16" y="11" width="3" height="2" fill="currentColor"></rect><rect x="11" y="17" width="3" height="4" fill="currentColor"></rect>
+                <rect x="16" y="16" width="5" height="2" fill="currentColor"></rect><rect x="18" y="19" width="3" height="3" fill="currentColor"></rect>
+              </svg>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-sm pt-sm border-t border-light-border dark:border-dark-border text-left">
+              <div>
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted block" data-design-text-token="label-sm">Certificate ID</span>
+                <span class="font-mono text-mono-sm text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="mono-sm">CERT-ETTE-0001</span>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted block" data-design-text-token="label-sm">SKU</span>
+                <span class="font-mono text-mono-sm text-light-ink dark:text-dark-ink tabular-nums" data-design-text-token="mono-sm">ETTE-2026-0001</span>
+              </div>
+            </div>
+            <p class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted text-center" data-design-text-token="label-sm">
+              Zero PII stored • Static SHA-256 verification URL
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" class="inline-flex items-center justify-center gap-xs h-10 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">print</span>
+              <span data-design-text-token="label-sm">Print Tag</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-xs h-10 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border font-label text-label-sm">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-sm">Download PNG</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right-Side Slide-Over Drawer for Add / Edit Product -->
+      <aside aria-label="Add or Edit Product Slide-Over Drawer" class="w-[520px] shrink-0 bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border shadow-2xl flex flex-col justify-between">
+        <div class="flex flex-col">
+          <!-- Drawer Header -->
+          <div class="px-xl py-lg border-b border-light-border dark:border-dark-border flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Add / Edit Product</h2>
+              <p class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Publish to your cooperative storefront</p>
+            </div>
+            <button type="button" aria-label="Close drawer" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Drawer Form Body with Horizontal Section Dividers -->
+          <form class="px-xl py-lg flex flex-col gap-lg">
+            <div class="flex flex-col gap-md pb-lg border-b border-light-border dark:border-dark-border">
+              <div class="grid grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Title (EN) *</label>
+                  <input type="text" value="Handwoven Shemma Shawl" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Title (አማ Optional)</label>
+                  <input type="text" lang="am" value="በእጅ የተሸመነ ሸማ" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Category</label>
+                  <select class="h-10 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                    <option selected>Textiles</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Origin Region</label>
+                  <select class="h-10 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                    <option selected>Amhara (Gondar)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Price (USD)</label>
+                  <input type="text" value="85" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-md tabular-nums">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-md pb-lg border-b border-light-border dark:border-dark-border">
+              <div class="flex flex-col gap-xs">
+                <label class="font-label text-label-sm" data-design-text-token="label-sm">Artisan Story &amp; Materials</label>
+                <textarea rows="2" class="p-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">Loomed on traditional wooden pit looms in Gondar with fermented local indigo tibeb trim.</textarea>
+              </div>
+              <div class="grid grid-cols-3 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Dimensions</label>
+                  <input type="text" value="210 × 95 cm" class="h-9 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Weight</label>
+                  <input type="text" value="420 g" class="h-9 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Technique</label>
+                  <input type="text" value="Pit-loom" class="h-9 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                </div>
+              </div>
+            </div>
+
+            <!-- Drag-and-Drop Photo Zone + Preset Strip -->
+            <div class="flex flex-col gap-sm">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Registered Product Photo</span>
+              <div class="p-md rounded-md border border-dashed border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg flex items-center justify-center gap-sm text-light-ink-muted">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">Drop craft photo or pick a studio preset</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <img src="[BASE64_IMG]" alt="Shemma preset" class="w-12 h-12 rounded-sm object-cover ring-2 ring-light-primary dark:ring-dark-primary" data-stitch-original-src="c8d4eee9dc5b37b2===../../images/craft_shemma_shawl.jpg">
+                <img src="[BASE64_IMG]" alt="Jebena preset" class="w-12 h-12 rounded-sm object-cover border border-light-border opacity-75" data-stitch-original-src="b7e5f3f9a9cf5d17===../../images/craft_jebena_pottery.jpg">
+                <img src="[BASE64_IMG]" alt="Cross preset" class="w-12 h-12 rounded-sm object-cover border border-light-border opacity-75" data-stitch-original-src="209b5a8352376312===../../images/craft_lalibela_cross.jpg">
+                <img src="[BASE64_IMG]" alt="Mesob preset" class="w-12 h-12 rounded-sm object-cover border border-light-border opacity-75" data-stitch-original-src="8688c9f5db5732f9===../../images/craft_harar_basket.jpg">
+              </div>
+            </div>
+
+            <div class="px-md py-sm rounded-sm bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Mock ETTE Verified certificate &amp; signed QR tag auto-issue on save</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Drawer Footer Actions -->
+        <div class="px-xl py-md border-t border-light-border dark:border-dark-border flex items-center justify-end gap-sm bg-light-bg dark:bg-dark-bg">
+          <button type="button" class="px-md h-10 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Cancel</button>
+          <button type="button" class="px-lg h-10 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Save Product &amp; Issue Tag</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

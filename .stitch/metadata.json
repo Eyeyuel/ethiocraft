@@ -5,7 +5,7 @@
     "name": "assets/canvas_node_node_12462082400627507688",
     "displayName": "EthioCraft Verify & Market - Design System"
   },
-  "lastSyncTime": "2026-12-22T12:33:29.869Z",
+  "lastSyncTime": "2026-12-24T18:25:00.000Z",
   "screens": {
     "landingDesktop": {
       "id": "node_14160582478247061556",
@@ -81,5 +81,20 @@
       "localHtml": ".stitch/designs/SellerStorefrontMobile.html",
       "bytes": 10867
     }
+  ],
+  "modernRedesignScreens": [
+    { "id": "node_17437559265251615207", "localHtml": ".stitch/designs/modern/ModernSellerDashboardDesktop.html", "size": "1440x1024" },
+    { "id": "node_1019091201442661679", "localHtml": ".stitch/designs/modern/ModernSellerOrdersProfileDesktop.html", "size": "1440x1024" },
+    { "id": "node_10590340510637925885", "localHtml": ".stitch/designs/modern/ModernSellerModalsDesktop.html", "size": "1440x1024" },
+    { "id": "node_1104179234554296440", "localHtml": ".stitch/designs/modern/ModernLoginDesktop.html", "size": "1440x1024" },
+    { "id": "node_8169670743921916972", "localHtml": ".stitch/designs/modern/ModernSignupDesktop.html", "size": "1440x1024" },
+    { "id": "node_725100129452989634", "localHtml": ".stitch/designs/modern/ModernSellerDashboardMobile.html", "size": "390x884" },
+    { "id": "node_10153821422936879616", "localHtml": ".stitch/designs/modern/ModernLandingDesktop.html", "size": "1440x1389" },
+    { "id": "node_2727336691838413186", "localHtml": ".stitch/designs/modern/ModernCatalogDesktop.html", "size": "1440x1115" },
+    { "id": "node_15395247824452237484", "localHtml": ".stitch/designs/modern/ModernProductDetailDesktop.html", "size": "1440x1195" },
+    { "id": "node_4120381205260649971", "localHtml": ".stitch/designs/modern/ModernSellerStorefrontDesktop.html", "size": "1440x1024" },
+    { "id": "node_12666591202604520498", "localHtml": ".stitch/designs/modern/ModernCartDesktop.html", "size": "1440x1024" },
+    { "id": "node_40060695974724389", "localHtml": ".stitch/designs/modern/ModernVerifyDesktop.html", "size": "1440x1024" },
+    { "id": "node_11741038093305868653", "localHtml": ".stitch/designs/modern/ModernPassportDesktop.html", "size": "1440x1024" }
   ]
 }

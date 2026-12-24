@@ -163,300 +163,284 @@ function ProductFormBody({
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 p-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input
-          id="product-title-en"
-          label={`${t.seller.titleEnLabel} *`}
-          placeholder={t.seller.titleEnPlaceholder}
-          value={title}
-          onChange={(e) => {
-            setTitle(e.target.value);
-            if (errors.title) setErrors((prev) => ({ ...prev, title: undefined }));
-          }}
-          error={errors.title}
-          className="bg-bg"
-        />
-        <Input
-          id="product-title-am"
-          label={t.seller.titleAmLabel}
-          placeholder={t.seller.titleAmPlaceholder}
-          value={titleAm}
-          onChange={(e) => setTitleAm(e.target.value)}
-          className="bg-bg"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor="product-category"
-            className="text-sm font-semibold leading-5 text-ink"
-          >
-            {t.seller.categoryLabel}
-          </label>
-          <select
-            id="product-category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-[var(--radius-sm)] border border-border bg-bg px-3 py-2 text-sm leading-[22px] text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            {CRAFT_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor="product-region"
-            className="text-sm font-semibold leading-5 text-ink"
-          >
-            {t.seller.originRegionLabel}
-          </label>
-          <select
-            id="product-region"
-            value={originRegion}
-            onChange={(e) => setOriginRegion(e.target.value)}
-            className="w-full rounded-[var(--radius-sm)] border border-border bg-bg px-3 py-2 text-sm leading-[22px] text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            {!ETHIOPIAN_REGIONS.includes(originRegion) && (
-              <option value={originRegion}>{originRegion}</option>
-            )}
-            {ETHIOPIAN_REGIONS.map((reg) => (
-              <option key={reg} value={reg}>
-                {reg}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <Input
-          id="product-price"
-          type="number"
-          min={1}
-          step="1"
-          mono
-          label={`${t.seller.priceLabel} *`}
-          value={priceUsd}
-          onChange={(e) => {
-            setPriceUsd(e.target.value);
-            if (errors.priceUsd) {
-              setErrors((prev) => ({ ...prev, priceUsd: undefined }));
-            }
-          }}
-          error={errors.priceUsd}
-          className="bg-bg tabular-nums"
-        />
-      </div>
-
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <Input
-          id="product-materials"
-          label={t.seller.materialsLabel}
-          placeholder={t.seller.materialsPlaceholder}
-          value={materialsRaw}
-          onChange={(e) => setMaterialsRaw(e.target.value)}
-          className="bg-bg"
-          containerClassName="flex-1"
-        />
-
-        <button
-          type="button"
-          aria-pressed={inStock}
-          onClick={() => setInStock((prev) => !prev)}
-          className={cn(
-            'inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-            inStock
-              ? 'bg-verified-soft text-on-verified-soft'
-              : 'bg-surface-muted text-ink-muted',
-          )}
-        >
-          {inStock ? (
-            <ToggleRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          ) : (
-            <ToggleLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-          )}
-          <span>{inStock ? t.seller.inStock : t.seller.outOfStock}</span>
-        </button>
-      </div>
-
-      {materialChips.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {materialChips.map((chip) => (
-            <span
-              key={chip}
-              className="rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-ink"
-            >
-              {chip}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor="product-description"
-            className="text-sm font-semibold leading-5 text-ink"
-          >
-            {t.seller.descriptionLabel}
-          </label>
-          <textarea
-            id="product-description"
-            rows={2}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder={t.seller.descriptionPlaceholder}
-            className="w-full resize-y rounded-[var(--radius-sm)] border border-border bg-bg px-3 py-2 text-sm leading-[22px] text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
-          />
-        </div>
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor="product-story"
-            className="text-sm font-semibold leading-5 text-ink"
-          >
-            {t.seller.storyLabel}
-          </label>
-          <textarea
-            id="product-story"
-            rows={2}
-            value={artisanStory}
-            onChange={(e) => setArtisanStory(e.target.value)}
-            placeholder={t.seller.storyPlaceholder}
-            className="w-full resize-y rounded-[var(--radius-sm)] border border-border bg-bg px-3 py-2 text-sm leading-[22px] text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
-          />
-        </div>
-      </div>
-
-      {/* Specs */}
-      <div className="flex flex-col gap-2">
-        <span className="text-xs font-semibold text-ink-muted">
-          {t.seller.specsHeading}
-        </span>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Input
-            id="spec-dimensions"
-            label={t.seller.specDimensions}
-            placeholder="210 × 95 cm"
-            mono
-            value={dimensions}
-            onChange={(e) => setDimensions(e.target.value)}
-            className="bg-bg px-3 py-1.5 text-xs"
-          />
-          <Input
-            id="spec-weight"
-            label={t.seller.specWeight}
-            placeholder="420 g"
-            mono
-            value={weight}
-            onChange={(e) => setWeight(e.target.value)}
-            className="bg-bg px-3 py-1.5 text-xs"
-          />
-          <Input
-            id="spec-technique"
-            label={t.seller.specTechnique}
-            placeholder="Pit-loom"
-            value={technique}
-            onChange={(e) => setTechnique(e.target.value)}
-            className="bg-bg px-3 py-1.5 text-xs"
-          />
-          <Input
-            id="spec-care"
-            label={t.seller.specCare}
-            placeholder="Hand wash"
-            value={care}
-            onChange={(e) => setCare(e.target.value)}
-            className="bg-bg px-3 py-1.5 text-xs"
-          />
-        </div>
-      </div>
-
-      {/* Image Picker */}
-      <div className="flex flex-col gap-2.5">
-        <span className="text-sm font-semibold leading-5 text-ink">
-          {t.seller.photoLabel}
-        </span>
-        <div className="flex flex-col items-start gap-3 rounded-[var(--radius-md)] border-2 border-dashed border-border bg-bg p-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <img
-              src={image}
-              alt={title || t.seller.photoLabel}
-              className="h-14 w-14 shrink-0 rounded-[var(--radius-sm)] border border-border bg-surface-muted object-cover"
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex min-h-0 flex-1 flex-col"
+    >
+      <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-6 py-5">
+        {/* Section 1: Identity & Pricing */}
+        <div className="flex flex-col gap-4 border-b border-border pb-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Input
+              id="product-title-en"
+              label={`${t.seller.titleEnLabel} *`}
+              placeholder={t.seller.titleEnPlaceholder}
+              value={title}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                if (errors.title) setErrors((prev) => ({ ...prev, title: undefined }));
+              }}
+              error={errors.title}
+              className="h-10 bg-bg"
             />
-            <span className="text-xs leading-[18px] text-ink-muted">
-              {t.seller.uploadPhotoPrompt}
-            </span>
+            <Input
+              id="product-title-am"
+              label={t.seller.titleAmLabel}
+              placeholder={t.seller.titleAmPlaceholder}
+              value={titleAm}
+              onChange={(e) => setTitleAm(e.target.value)}
+              className="h-10 bg-bg"
+            />
           </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={handleFileChange}
-            className="sr-only"
-          />
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => fileInputRef.current?.click()}
-            className="shrink-0"
-          >
-            <Upload className="h-4 w-4" aria-hidden="true" />
-            <span>{t.seller.uploadPhotoButton}</span>
-          </Button>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="product-category"
+                className="text-sm font-semibold leading-5 text-ink"
+              >
+                {t.seller.categoryLabel}
+              </label>
+              <select
+                id="product-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="h-10 w-full rounded-[var(--radius-sm)] border border-border bg-bg px-3 text-sm text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                {CRAFT_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="product-region"
+                className="text-sm font-semibold leading-5 text-ink"
+              >
+                {t.seller.originRegionLabel}
+              </label>
+              <select
+                id="product-region"
+                value={originRegion}
+                onChange={(e) => setOriginRegion(e.target.value)}
+                className="h-10 w-full rounded-[var(--radius-sm)] border border-border bg-bg px-3 text-sm text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                {!ETHIOPIAN_REGIONS.includes(originRegion) && (
+                  <option value={originRegion}>{originRegion}</option>
+                )}
+                {ETHIOPIAN_REGIONS.map((reg) => (
+                  <option key={reg} value={reg}>
+                    {reg}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <Input
+              id="product-price"
+              type="number"
+              min={1}
+              step="1"
+              mono
+              label={`${t.seller.priceLabel} *`}
+              value={priceUsd}
+              onChange={(e) => {
+                setPriceUsd(e.target.value);
+                if (errors.priceUsd) {
+                  setErrors((prev) => ({ ...prev, priceUsd: undefined }));
+                }
+              }}
+              error={errors.priceUsd}
+              className="h-10 bg-bg tabular-nums"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <Input
+              id="product-materials"
+              label={t.seller.materialsLabel}
+              placeholder={t.seller.materialsPlaceholder}
+              value={materialsRaw}
+              onChange={(e) => setMaterialsRaw(e.target.value)}
+              className="h-10 bg-bg"
+              containerClassName="flex-1"
+            />
+            <button
+              type="button"
+              aria-pressed={inStock}
+              onClick={() => setInStock((prev) => !prev)}
+              className={cn(
+                'inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                inStock
+                  ? 'bg-verified-soft text-on-verified-soft'
+                  : 'bg-surface-muted text-ink-muted',
+              )}
+            >
+              {inStock ? (
+                <ToggleRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <ToggleLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>{inStock ? t.seller.inStock : t.seller.outOfStock}</span>
+            </button>
+          </div>
         </div>
 
-        {uploadError && (
-          <p role="alert" className="text-xs font-medium text-danger">
-            {uploadError}
-          </p>
-        )}
+        {/* Section 2: Story & Specs */}
+        <div className="flex flex-col gap-4 border-b border-border pb-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="product-description"
+                className="text-sm font-semibold leading-5 text-ink"
+              >
+                {t.seller.descriptionLabel}
+              </label>
+              <textarea
+                id="product-description"
+                rows={2}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder={t.seller.descriptionPlaceholder}
+                className="w-full resize-y rounded-[var(--radius-sm)] border border-border bg-bg p-3 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="product-story"
+                className="text-sm font-semibold leading-5 text-ink"
+              >
+                {t.seller.storyLabel}
+              </label>
+              <textarea
+                id="product-story"
+                rows={2}
+                value={artisanStory}
+                onChange={(e) => setArtisanStory(e.target.value)}
+                placeholder={t.seller.storyPlaceholder}
+                className="w-full resize-y rounded-[var(--radius-sm)] border border-border bg-bg p-3 text-sm text-ink placeholder:text-ink-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+          </div>
 
-        <div className="flex flex-col gap-1.5">
-          <span className="text-xs text-ink-muted">{t.seller.presetsLabel}</span>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Input
+              id="spec-dimensions"
+              label={t.seller.specDimensions}
+              placeholder="210 × 95 cm"
+              mono
+              value={dimensions}
+              onChange={(e) => setDimensions(e.target.value)}
+              className="h-9 bg-bg px-3 text-xs"
+            />
+            <Input
+              id="spec-weight"
+              label={t.seller.specWeight}
+              placeholder="420 g"
+              mono
+              value={weight}
+              onChange={(e) => setWeight(e.target.value)}
+              className="h-9 bg-bg px-3 text-xs"
+            />
+            <Input
+              id="spec-technique"
+              label={t.seller.specTechnique}
+              placeholder="Pit-loom"
+              value={technique}
+              onChange={(e) => setTechnique(e.target.value)}
+              className="h-9 bg-bg px-3 text-xs"
+            />
+            <Input
+              id="spec-care"
+              label={t.seller.specCare}
+              placeholder="Hand wash"
+              value={care}
+              onChange={(e) => setCare(e.target.value)}
+              className="h-9 bg-bg px-3 text-xs"
+            />
+          </div>
+        </div>
+
+        {/* Section 3: Registered Photo */}
+        <div className="flex flex-col gap-3">
+          <span className="text-sm font-semibold text-ink">
+            {t.seller.photoLabel}
+          </span>
+          <div className="flex flex-col items-start gap-3 rounded-[var(--radius-md)] border border-dashed border-border bg-bg p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <img
+                src={image}
+                alt={title || t.seller.photoLabel}
+                className="h-12 w-12 shrink-0 rounded-[var(--radius-sm)] object-cover"
+              />
+              <span className="text-xs leading-[18px] text-ink-muted">
+                {t.seller.uploadPhotoPrompt}
+              </span>
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={handleFileChange}
+              className="sr-only"
+            />
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => fileInputRef.current?.click()}
+              className="shrink-0"
+            >
+              <Upload className="h-4 w-4" aria-hidden="true" />
+              <span>{t.seller.uploadPhotoButton}</span>
+            </Button>
+          </div>
+          {uploadError && (
+            <p role="alert" className="text-xs font-medium text-danger">
+              {uploadError}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-2">
-            {PRESET_CRAFT_IMAGES.map((preset) => {
-              const selected = image === preset.path;
-              return (
-                <button
-                  key={preset.path}
-                  type="button"
-                  onClick={() => setImage(preset.path)}
-                  aria-label={preset.label}
-                  className={cn(
-                    'h-12 w-12 cursor-pointer overflow-hidden rounded-[var(--radius-sm)] transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                    selected
-                      ? 'border-2 border-primary opacity-100'
-                      : 'border border-border opacity-75 hover:opacity-100',
-                  )}
-                >
-                  <img
-                    src={preset.path}
-                    alt={preset.label}
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              );
-            })}
+            {PRESET_CRAFT_IMAGES.map((preset) => (
+              <button
+                key={preset.path}
+                type="button"
+                onClick={() => setImage(preset.path)}
+                aria-label={preset.label}
+                className={cn(
+                  'h-12 w-12 cursor-pointer overflow-hidden rounded-[var(--radius-sm)] transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  image === preset.path
+                    ? 'opacity-100 ring-2 ring-primary'
+                    : 'border border-border opacity-75 hover:opacity-100',
+                )}
+              >
+                <img
+                  src={preset.path}
+                  alt={preset.label}
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
           </div>
+        </div>
+
+        <div className="flex items-center gap-2 rounded-[var(--radius-sm)] bg-verified-soft px-3.5 py-2.5 text-on-verified-soft">
+          <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <p className="text-xs font-semibold leading-5">
+            {t.seller.autoIssueBanner}
+          </p>
         </div>
       </div>
 
-      {/* Auto-issue banner */}
-      <div className="flex items-center gap-2 rounded-[var(--radius-md)] border border-border bg-verified-soft px-3.5 py-2.5 text-on-verified-soft">
-        <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <p className="text-xs font-semibold leading-5">
-          {t.seller.autoIssueBanner}
-        </p>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-4">
+      {/* Sticky Drawer Footer */}
+      <div className="flex items-center justify-end gap-2 border-t border-border bg-bg px-6 py-4">
         <Button variant="secondary" onClick={onCancel} disabled={saving}>
           {t.seller.cancelButton}
         </Button>
-        <Button type="submit" disabled={saving}>
+        <Button type="submit" disabled={saving} className="rounded-[var(--radius-sm)]">
           {saving ? t.seller.savingButton : t.seller.saveProductButton}
         </Button>
       </div>
@@ -477,10 +461,11 @@ export function ProductFormModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        variant="drawer"
         title={editingProduct ? t.seller.formEditTitle : t.seller.formAddTitle}
         description={t.seller.formDescription}
         closeAriaLabel={t.seller.cancelButton}
-        className="max-w-2xl"
+        className="max-w-[520px]"
       >
         <ProductFormBody
           key={formKey}

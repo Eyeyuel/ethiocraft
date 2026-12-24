@@ -75,12 +75,12 @@ export function QrCardsPage({ className }: QrCardsPageProps) {
 
   return (
     <div className={className}>
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <motion.header
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-          className="no-print mb-8 flex flex-col justify-between gap-4 rounded-[var(--radius-lg)] border border-border bg-surface p-5 sm:flex-row sm:items-end sm:p-6"
+          className="no-print mb-8 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end"
         >
           <div className="max-w-2xl space-y-2">
             <h1 className="font-display text-[28px] font-semibold leading-[34px] tracking-[-0.5px] text-ink sm:text-[36px] sm:leading-[42px]">
@@ -107,7 +107,7 @@ export function QrCardsPage({ className }: QrCardsPageProps) {
           </div>
         </motion.header>
 
-        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-2 print:gap-4">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 print:grid-cols-2 print:gap-4">
           {cards.map((card) => (
             <QrPrintCard
               key={card.key}

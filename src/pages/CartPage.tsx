@@ -43,31 +43,29 @@ export function CartPage({ className }: CartPageProps) {
 
   return (
     <div className={className}>
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <motion.header
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-          className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+          className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 sm:mb-8"
         >
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-display text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-ink sm:text-[36px] sm:leading-[42px]">
-                {t.cart.title}
-              </h1>
-              <Badge variant="demo">
-                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t.cart.demoPill}</span>
-              </Badge>
-            </div>
-            <Link
-              to="/catalog"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-primary"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>{t.cart.continueBrowsing}</span>
-            </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-ink sm:text-[36px] sm:leading-[42px]">
+              {t.cart.title}
+            </h1>
+            <Badge variant="demo">
+              <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.cart.demoPill}</span>
+            </Badge>
           </div>
+          <Link
+            to="/catalog"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-primary"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{t.cart.continueBrowsing}</span>
+          </Link>
         </motion.header>
 
         {items.length === 0 && lastOrder ? (
@@ -118,23 +116,25 @@ export function CartPage({ className }: CartPageProps) {
             }
           />
         ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-            <div className="space-y-4 lg:col-span-8">
-              {items.map((entry) => {
-                const product = getProductById(entry.productId);
-                if (!product) return null;
-                return (
-                  <CartLineItem
-                    key={entry.productId}
-                    product={product}
-                    quantity={entry.quantity}
-                    onQuantityChange={(qty) => updateQuantity(entry.productId, qty)}
-                    onRemove={() => removeItem(entry.productId)}
-                  />
-                );
-              })}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className="lg:col-span-7">
+              <div className="divide-y divide-border border-b border-border">
+                {items.map((entry) => {
+                  const product = getProductById(entry.productId);
+                  if (!product) return null;
+                  return (
+                    <CartLineItem
+                      key={entry.productId}
+                      product={product}
+                      quantity={entry.quantity}
+                      onQuantityChange={(qty) => updateQuantity(entry.productId, qty)}
+                      onRemove={() => removeItem(entry.productId)}
+                    />
+                  );
+                })}
+              </div>
 
-              <div className="pt-1">
+              <div className="pt-4">
                 <button
                   type="button"
                   onClick={handleClearBag}
@@ -146,7 +146,7 @@ export function CartPage({ className }: CartPageProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-5">
               <CartSummaryPanel
                 subtotalUsd={subtotalUsd}
                 totalCount={totalCount}

@@ -71,7 +71,7 @@ export function CatalogPage({ className }: CatalogPageProps) {
 
   return (
     <div className={className}>
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <motion.header
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -86,7 +86,7 @@ export function CatalogPage({ className }: CatalogPageProps) {
               {t.catalog.subtitle}
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-border bg-surface-muted px-3 py-1 font-mono text-xs font-medium text-ink tabular-nums">
+          <span className="shrink-0 font-mono text-xs font-medium uppercase tracking-wide text-ink-muted tabular-nums">
             {countLabel}
           </span>
         </motion.header>
@@ -118,7 +118,7 @@ export function CatalogPage({ className }: CatalogPageProps) {
             }
           />
         ) : (
-          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
             {filteredProducts.map((product, index) => (
               <motion.div
                 key={product.id}
