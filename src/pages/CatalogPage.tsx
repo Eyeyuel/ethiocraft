@@ -123,11 +123,11 @@ export function CatalogPage({ className }: CatalogPageProps) {
               <motion.div
                 key={product.id}
                 layout
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.24,
-                  delay: Math.min(index * 0.04, 0.2),
+                  duration: 0.36,
+                  delay: Math.min(index * 0.055, 0.28),
                   ease: [0.2, 0, 0, 1],
                 }}
                 className="h-full"

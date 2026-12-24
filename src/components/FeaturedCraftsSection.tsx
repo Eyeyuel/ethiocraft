@@ -43,12 +43,12 @@ export function FeaturedCraftsSection({
         {products.map((product, index) => (
           <motion.div
             key={product.id}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{
-              duration: 0.28,
-              delay: index * 0.05,
+              duration: 0.38,
+              delay: index * 0.06,
               ease: [0.2, 0, 0, 1],
             }}
             className="h-full"

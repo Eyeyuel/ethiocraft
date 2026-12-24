@@ -28,7 +28,7 @@ export function ProductCard({ product, onAddToBag }: ProductCardProps) {
   const sellerSlug = getSellerSlugForProduct(product);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface transition-colors duration-[120ms] ease-out hover:border-primary/40">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface transition-all duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
       <Link
         to={`/products/${product.slug}`}
         className="block aspect-[4/3] overflow-hidden bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -36,7 +36,7 @@ export function ProductCard({ product, onAddToBag }: ProductCardProps) {
         <img
           src={product.images[0]}
           alt={title}
-          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.04]"
           loading="lazy"
         />
       </Link>

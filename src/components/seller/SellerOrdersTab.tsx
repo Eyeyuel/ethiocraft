@@ -7,6 +7,7 @@ import {
   QrCode,
   Truck,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
@@ -89,13 +90,21 @@ export function SellerOrdersTab({
                 aria-selected={active}
                 onClick={() => setFilter(tab.key)}
                 className={cn(
-                  'shrink-0 cursor-pointer whitespace-nowrap border-b-2 pb-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  'relative shrink-0 cursor-pointer whitespace-nowrap pb-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                   active
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-ink-muted hover:text-ink',
+                    ? 'text-primary'
+                    : 'text-ink-muted hover:text-ink',
                 )}
               >
                 {tab.label}
+                {active && (
+                  <motion.span
+                    layoutId="order-filter-underline"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-primary"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}

@@ -1,5 +1,5 @@
 import { Camera, KeyRound, Upload } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { CameraScannerPanel } from '@/components/verify/CameraScannerPanel';
 import { DemoPresetsRow } from '@/components/verify/DemoPresetsRow';
@@ -89,54 +89,64 @@ export function VerifyPage({ className }: VerifyPageProps) {
                   aria-selected={active}
                   onClick={() => handleTabChange(mode.key)}
                   className={cn(
-                    'inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] px-4 py-2 text-sm font-semibold transition-all duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-initial',
-                    active
-                      ? 'bg-surface text-ink shadow-sm'
-                      : 'text-ink-muted hover:text-ink',
+                    'relative inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] px-4 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-initial',
+                    active ? 'text-ink' : 'text-ink-muted hover:text-ink',
                   )}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="verify-mode-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                      className="absolute inset-0 rounded-[var(--radius-sm)] bg-surface shadow-sm"
+                      aria-hidden="true"
+                    />
+                  )}
                   <Icon
-                    className={cn('h-4 w-4 shrink-0', active && 'text-primary')}
+                    className={cn('relative z-10 h-4 w-4 shrink-0', active && 'text-primary')}
                     aria-hidden="true"
                   />
-                  <span>{mode.label}</span>
+                  <span className="relative z-10">{mode.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-            className="w-full max-w-xl"
-          >
-            {activeTab === 'camera' && (
-              <CameraScannerPanel
-                containerId={SCANNER_CONTAINER_ID}
-                status={cameraStatus}
-                onStart={() => void startCamera()}
-                onStop={() => void stopCamera()}
-              />
-            )}
+          <div className="w-full max-w-xl">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
+              >
+                {activeTab === 'camera' && (
+                  <CameraScannerPanel
+                    containerId={SCANNER_CONTAINER_ID}
+                    status={cameraStatus}
+                    onStart={() => void startCamera()}
+                    onStop={() => void stopCamera()}
+                  />
+                )}
 
-            {activeTab === 'upload' && (
-              <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
-                <QrUploadPanel
-                  isDecoding={isDecodingFile}
-                  error={fileError}
-                  onSelectFile={(file) => void decodeFile(file, t.verify.uploadError)}
-                />
-              </div>
-            )}
+                {activeTab === 'upload' && (
+                  <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
+                    <QrUploadPanel
+                      isDecoding={isDecodingFile}
+                      error={fileError}
+                      onSelectFile={(file) => void decodeFile(file, t.verify.uploadError)}
+                    />
+                  </div>
+                )}
 
-            {activeTab === 'manual' && (
-              <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
-                <ManualLookupPanel />
-              </div>
-            )}
-          </motion.div>
+                {activeTab === 'manual' && (
+                  <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
+                    <ManualLookupPanel />
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </motion.div>
       </section>
     </div>

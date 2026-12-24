@@ -11,6 +11,7 @@ import {
   Sun,
   Truck,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { cn } from '@/lib/utils';
@@ -135,13 +136,21 @@ export function SellerSidebar({
                 aria-selected={active}
                 onClick={() => onTabChange(tab.key)}
                 className={cn(
-                  'shrink-0 cursor-pointer whitespace-nowrap border-b-2 py-2.5 text-xs font-semibold transition-colors duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  'relative shrink-0 cursor-pointer whitespace-nowrap py-2.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                   active
-                    ? 'border-primary text-primary'
-                    : 'border-transparent text-ink-muted hover:text-ink',
+                    ? 'text-primary'
+                    : 'text-ink-muted hover:text-ink',
                 )}
               >
                 {tab.mobileLabel}
+                {active && (
+                  <motion.span
+                    layoutId="seller-mobile-underline"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-primary"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
@@ -204,13 +213,21 @@ export function SellerSidebar({
                   aria-current={active ? 'page' : undefined}
                   onClick={() => onTabChange(tab.key)}
                   className={cn(
-                    'flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm font-semibold transition-colors duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                    'relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                     active
-                      ? 'border-l-2 border-primary bg-surface-muted text-ink'
-                      : 'border-l-2 border-transparent text-ink-muted hover:bg-surface-muted/60 hover:text-ink',
+                      ? 'text-ink'
+                      : 'text-ink-muted hover:bg-surface-muted/60 hover:text-ink',
                   )}
                 >
-                  <span className="flex items-center gap-2.5">
+                  {active && (
+                    <motion.span
+                      layoutId="seller-rail-active"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                      className="absolute inset-0 rounded-[var(--radius-sm)] border-l-2 border-primary bg-surface-muted"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2.5">
                     <Icon
                       className={cn(
                         'h-[18px] w-[18px] shrink-0',
@@ -221,7 +238,7 @@ export function SellerSidebar({
                     <span>{tab.label}</span>
                   </span>
                   {tab.badge !== undefined && (
-                    <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-accent-soft px-1.5 py-0.5 font-mono text-[11px] font-semibold text-on-accent-soft tabular-nums">
+                    <span className="relative z-10 inline-flex min-w-5 items-center justify-center rounded-full bg-accent-soft px-1.5 py-0.5 font-mono text-[11px] font-semibold text-on-accent-soft tabular-nums">
                       {tab.badge}
                     </span>
                   )}

@@ -37,6 +37,10 @@ export function CameraScannerPanel({
               <span className="absolute right-0 top-0 h-8 w-8 border-r-2 border-t-2 border-primary" />
               <span className="absolute bottom-0 left-0 h-8 w-8 border-b-2 border-l-2 border-primary" />
               <span className="absolute bottom-0 right-0 h-8 w-8 border-b-2 border-r-2 border-primary" />
+              <span
+                aria-hidden="true"
+                className="animate-scan-sweep absolute left-4 right-4 top-4 h-0.5 rounded-full bg-primary shadow-[0_0_12px_2px_var(--primary)]"
+              />
               <ScanLine className="h-10 w-10 text-ink/90" aria-hidden="true" />
               <p className="mt-3 max-w-[200px] text-center text-xs font-semibold text-ink/90">
                 {t.verify.cameraHint}

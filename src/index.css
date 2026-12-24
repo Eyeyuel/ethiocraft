@@ -142,6 +142,22 @@
   }
 }
 
+@keyframes scan-sweep {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(192px);
+    opacity: 0.95;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

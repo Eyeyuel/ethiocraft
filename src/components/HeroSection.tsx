@@ -37,9 +37,9 @@ export function HeroSection({
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-6 px-4 pb-10 pt-20 sm:px-6 sm:pb-12 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Editorial Hero Headline */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: 0.42, ease: [0.2, 0, 0, 1] }}
           className="flex flex-col gap-4 lg:col-span-7"
         >
           <span className="inline-flex self-start items-center gap-1.5 rounded-full bg-verified-soft/95 px-3 py-1 text-xs font-semibold text-on-verified-soft">
@@ -82,9 +82,9 @@ export function HeroSection({
 
         {/* Right Minimal Instant Passport Lookup Card */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.34, delay: 0.06, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: 0.48, delay: 0.08, ease: [0.2, 0, 0, 1] }}
           className="lg:col-span-5"
         >
           <form

@@ -15,6 +15,7 @@ import {
   Sun,
   UserPlus,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/Badge';
@@ -196,9 +197,17 @@ export function SiteHeader({ className }: SiteHeaderProps) {
           >
             <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />
             <span className="hidden sm:inline">{t.nav.cart}</span>
-            <Badge variant="numeric" ariaHidden>
-              {totalCount}
-            </Badge>
+            <motion.span
+              key={totalCount}
+              initial={{ scale: 0.72 }}
+              animate={{ scale: 1 }}
+              transition={{ type: 'spring', stiffness: 520, damping: 24 }}
+              className="inline-flex"
+            >
+              <Badge variant="numeric" ariaHidden>
+                {totalCount}
+              </Badge>
+            </motion.span>
           </button>
 
           {/* Desktop / Tablet Auth Action or Account Menu */}
@@ -226,7 +235,8 @@ export function SiteHeader({ className }: SiteHeaderProps) {
                 <DropdownMenu.Content
                   align="end"
                   sideOffset={8}
-                  className="z-50 min-w-60 rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+                  data-slot="dropdown-menu-content"
+                  className="z-50 min-w-60 origin-(--radix-dropdown-menu-content-transform-origin) rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:duration-200 data-[state=open]:animation-duration-200 data-[state=closed]:duration-150 data-[state=closed]:animation-duration-150"
                 >
                   <div className="flex flex-col gap-1 px-3 py-2">
                     <span className="truncate text-sm font-semibold text-ink">
@@ -325,7 +335,8 @@ export function SiteHeader({ className }: SiteHeaderProps) {
               <DropdownMenu.Content
                 align="end"
                 sideOffset={8}
-                className="z-50 min-w-56 rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+                data-slot="dropdown-menu-content"
+                className="z-50 min-w-56 origin-(--radix-dropdown-menu-content-transform-origin) rounded-[var(--radius-md)] border border-border bg-surface p-1.5 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:duration-200 data-[state=open]:animation-duration-200 data-[state=closed]:duration-150 data-[state=closed]:animation-duration-150"
               >
                 {mobileNavItems.map((item) => (
                   <DropdownMenu.Item key={item.to} asChild>

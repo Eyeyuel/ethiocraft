@@ -46,12 +46,12 @@ export function HowItWorksSection({ className }: HowItWorksSectionProps) {
         {steps.map((step, index) => (
           <motion.article
             key={step.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{
-              duration: 0.25,
-              delay: index * 0.05,
+              duration: 0.36,
+              delay: index * 0.08,
               ease: [0.2, 0, 0, 1],
             }}
             className={cn(

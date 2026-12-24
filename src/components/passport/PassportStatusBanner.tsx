@@ -82,12 +82,16 @@ export function PassportStatusBanner({
     >
       <div className="flex items-start gap-4">
         <motion.div
-          initial={outcome === 'verified' ? { scale: 0.6, opacity: 0 } : { opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={
+            outcome === 'verified'
+              ? { scale: 0.65, opacity: 0, rotate: -10 }
+              : { scale: 0.85, opacity: 0 }
+          }
+          animate={{ scale: 1, opacity: 1, rotate: 0 }}
           transition={
             outcome === 'verified'
               ? { type: 'spring', stiffness: 360, damping: 20 }
-              : { duration: 0.2 }
+              : { duration: 0.25, ease: [0.2, 0, 0, 1] }
           }
           className={cn(
             'flex h-12 w-12 shrink-0 items-center justify-center rounded-full',

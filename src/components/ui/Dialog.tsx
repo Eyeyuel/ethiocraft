@@ -38,13 +38,17 @@ export function DialogContent({
 }: DialogContentProps) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+      <DialogPrimitive.Overlay
+        data-slot="dialog-overlay"
+        className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=open]:animation-duration-300 data-[state=closed]:duration-200 data-[state=closed]:animation-duration-200"
+      />
       <DialogPrimitive.Content
+        data-slot={variant === 'drawer' ? 'sheet-content' : 'dialog-content'}
         className={cn(
-          'fixed z-50 flex flex-col border border-border bg-surface text-ink shadow-xl focus:outline-none',
+          'fixed z-50 flex flex-col border border-border bg-surface text-ink shadow-xl transition ease-in-out focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out',
           variant === 'drawer'
-            ? 'inset-y-0 right-0 h-dvh w-full max-w-md border-y-0 border-r-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right'
-            : 'left-1/2 top-1/2 max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--radius-lg)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
+            ? 'inset-y-0 right-0 h-dvh w-full max-w-md border-y-0 border-r-0 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right data-[state=open]:duration-500 data-[state=open]:animation-duration-500 data-[state=closed]:duration-300 data-[state=closed]:animation-duration-300'
+            : 'left-1/2 top-1/2 max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--radius-lg)] data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-200 data-[state=open]:animation-duration-200 data-[state=closed]:duration-150 data-[state=closed]:animation-duration-150',
           className,
         )}
       >
