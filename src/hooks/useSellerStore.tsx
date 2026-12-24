@@ -33,6 +33,7 @@ export interface SaveProductInput {
   readonly materials: string[];
   readonly image: string;
   readonly inStock: boolean;
+  readonly stockQuantity?: number;
   readonly description?: string;
   readonly artisanStory?: string;
   readonly specs?: Record<string, string>;
@@ -92,6 +93,13 @@ export function SellerStoreProvider({ children }: SellerStoreProviderProps) {
             all.map((p) => p.slug),
           );
 
+      const resolvedQty = Math.max(
+        0,
+        Math.floor(
+          input.stockQuantity ?? (input.inStock ? (existing?.stockQuantity ?? 1) : 0),
+        ),
+      );
+
       const product: StoredProduct = {
         ...(existing ?? {}),
         id: ids.productId,
@@ -106,7 +114,8 @@ export function SellerStoreProvider({ children }: SellerStoreProviderProps) {
         materials: input.materials.length > 0 ? input.materials : ['Handmade'],
         images: [input.image],
         certificateId: ids.certificateId,
-        inStock: input.inStock,
+        inStock: resolvedQty > 0,
+        stockQuantity: resolvedQty,
         featured: existing?.featured ?? false,
         description: input.description?.trim() || existing?.description,
         artisanStory: input.artisanStory?.trim() || existing?.artisanStory,
@@ -151,7 +160,15 @@ export function SellerStoreProvider({ children }: SellerStoreProviderProps) {
       const target = getAllProducts().find((p) => p.id === productId);
       if (!target) return;
       const customProducts = getCustomProducts();
-      const updated: StoredProduct = { ...target, inStock: !target.inStock };
+      const nextInStock = !target.inStock;
+      const nextQty = nextInStock
+        ? Math.max(1, target.stockQuantity && target.stockQuantity > 0 ? target.stockQuantity : 5)
+        : 0;
+      const updated: StoredProduct = {
+        ...target,
+        inStock: nextInStock,
+        stockQuantity: nextQty,
+      };
       const next = [...customProducts.filter((p) => p.id !== productId), updated];
       writeJson(DEMO_STORAGE_KEYS.customProducts, next);
       bump();

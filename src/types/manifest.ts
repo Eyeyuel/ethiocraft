@@ -18,6 +18,7 @@ export interface Product {
   images: string[];
   certificateId: string;
   inStock: boolean;
+  stockQuantity?: number;
   featured?: boolean;
   description?: string;
   descriptionAm?: string;

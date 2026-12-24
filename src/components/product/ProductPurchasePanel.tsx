@@ -25,6 +25,10 @@ export function ProductPurchasePanel({
   const sellerSlug = getSellerSlugForProduct(product);
   const [quantity, setQuantity] = useState(1);
 
+  const hasStockQty = typeof product.stockQuantity === 'number';
+  const stockQty = product.stockQuantity ?? 0;
+  const isLowStock = product.inStock && hasStockQty && stockQty > 0 && stockQty <= 3;
+
   const verifyPath = certificate
     ? buildVerifyPath(product.certificateId, getShortHash(certificate.payloadSha256))
     : buildVerifyPath(product.certificateId);
@@ -61,18 +65,26 @@ export function ProductPurchasePanel({
           )}
         </p>
 
-        <div className="flex items-baseline gap-3 pt-1">
+        <div className="flex flex-wrap items-baseline gap-3 pt-1">
           <span className="font-mono text-2xl font-semibold text-ink tabular-nums">
             ${product.priceUsd} {product.currency}
           </span>
           <span
             className={
-              product.inStock
-                ? 'text-xs font-semibold text-verified'
-                : 'text-xs font-semibold text-danger'
+              !product.inStock
+                ? 'text-xs font-semibold text-danger'
+                : isLowStock
+                  ? 'rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-on-accent-soft tabular-nums'
+                  : 'text-xs font-semibold text-verified tabular-nums'
             }
           >
-            {product.inStock ? t.product.inStock : t.product.outOfStock}
+            {!product.inStock
+              ? t.product.outOfStock
+              : isLowStock
+                ? `${stockQty} ${t.product.lowStockLeft} • ${t.product.lowStock}`
+                : hasStockQty
+                  ? `${stockQty} ${t.product.inStockCount}`
+                  : t.product.inStock}
           </span>
         </div>
       </div>
@@ -99,6 +111,7 @@ export function ProductPurchasePanel({
           {product.inStock && (
             <QuantityStepper
               value={quantity}
+              max={hasStockQty && stockQty > 0 ? stockQty : 20}
               onChange={setQuantity}
               label={t.product.quantityLabel}
             />

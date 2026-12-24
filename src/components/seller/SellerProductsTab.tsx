@@ -1,4 +1,5 @@
 import {
+  AlertTriangle,
   CheckCircle2,
   Package,
   PauseCircle,
@@ -160,6 +161,7 @@ export function SellerProductsTab({
                   <th className="px-4 py-3">{t.seller.colCategory}</th>
                   <th className="px-4 py-3">{t.seller.colOrigin}</th>
                   <th className="px-4 py-3 text-right">{t.seller.colPrice}</th>
+                  <th className="px-4 py-3 text-right">{t.seller.colQty}</th>
                   <th className="px-4 py-3">{t.seller.colAvailability}</th>
                   <th className="py-3 pl-4 text-right">{t.seller.colActions}</th>
                 </tr>
@@ -168,6 +170,8 @@ export function SellerProductsTab({
                 {filtered.map((product) => {
                   const copy = localizeProduct(product, lang);
                   const isSeeded = staticProductIds.has(product.id);
+                  const qty = product.stockQuantity ?? (product.inStock ? 1 : 0);
+                  const isLow = product.inStock && qty > 0 && qty <= 3;
                   return (
                     <tr
                       key={product.id}
@@ -201,6 +205,21 @@ export function SellerProductsTab({
                       <td className="px-4 py-3.5 text-right font-mono text-sm font-semibold text-ink tabular-nums">
                         ${product.priceUsd}
                       </td>
+                      <td className="px-4 py-3.5 text-right font-mono text-xs font-medium tabular-nums">
+                        <span
+                          className={cn(
+                            !product.inStock || qty === 0
+                              ? 'text-danger'
+                              : isLow
+                                ? 'text-on-accent-soft'
+                                : 'text-ink',
+                          )}
+                        >
+                          {isLow
+                            ? `${qty} ${t.seller.qtyLeft}`
+                            : `${qty} ${t.seller.qtyPcs}`}
+                        </span>
+                      </td>
                       <td className="px-4 py-3.5">
                         <button
                           type="button"
@@ -208,26 +227,35 @@ export function SellerProductsTab({
                           aria-label={`${t.seller.toggleStockAria} ${copy.title}`}
                           className={cn(
                             'inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                            product.inStock
-                              ? 'bg-verified-soft text-on-verified-soft'
-                              : 'bg-surface-muted text-ink-muted',
+                            !product.inStock || qty === 0
+                              ? 'bg-danger-soft text-on-danger-soft'
+                              : isLow
+                                ? 'bg-accent-soft text-on-accent-soft'
+                                : 'bg-verified-soft text-on-verified-soft',
                           )}
                         >
-                          {product.inStock ? (
-                            <CheckCircle2
+                          {!product.inStock || qty === 0 ? (
+                            <PauseCircle
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          ) : isLow ? (
+                            <AlertTriangle
                               className="h-3.5 w-3.5 shrink-0"
                               aria-hidden="true"
                             />
                           ) : (
-                            <PauseCircle
+                            <CheckCircle2
                               className="h-3.5 w-3.5 shrink-0"
                               aria-hidden="true"
                             />
                           )}
                           <span>
-                            {product.inStock
-                              ? t.seller.inStock
-                              : t.seller.outOfStock}
+                            {!product.inStock || qty === 0
+                              ? t.seller.outOfStock
+                              : isLow
+                                ? t.seller.lowStock
+                                : t.seller.inStock}
                           </span>
                         </button>
                       </td>
@@ -273,6 +301,8 @@ export function SellerProductsTab({
             {filtered.map((product) => {
               const copy = localizeProduct(product, lang);
               const isSeeded = staticProductIds.has(product.id);
+              const qty = product.stockQuantity ?? (product.inStock ? 1 : 0);
+              const isLow = product.inStock && qty > 0 && qty <= 3;
               return (
                 <div
                   key={product.id}
@@ -290,7 +320,8 @@ export function SellerProductsTab({
                           {copy.title}
                         </p>
                         <p className="truncate font-mono text-xs text-ink-muted tabular-nums">
-                          {product.certificateId} • ${product.priceUsd}
+                          {product.certificateId} • ${product.priceUsd} • {qty}{' '}
+                          {t.seller.qtyPcs}
                         </p>
                       </div>
                     </div>
@@ -299,12 +330,18 @@ export function SellerProductsTab({
                       onClick={() => onToggleStock(product.id)}
                       className={cn(
                         'shrink-0 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold',
-                        product.inStock
-                          ? 'bg-verified-soft text-on-verified-soft'
-                          : 'bg-surface-muted text-ink-muted',
+                        !product.inStock || qty === 0
+                          ? 'bg-danger-soft text-on-danger-soft'
+                          : isLow
+                            ? 'bg-accent-soft text-on-accent-soft'
+                            : 'bg-verified-soft text-on-verified-soft',
                       )}
                     >
-                      {product.inStock ? t.seller.inStock : t.seller.outOfStock}
+                      {!product.inStock || qty === 0
+                        ? t.seller.outOfStock
+                        : isLow
+                          ? t.seller.lowStock
+                          : t.seller.inStock}
                     </button>
                   </div>
                   <div className="flex items-center justify-end gap-1.5">

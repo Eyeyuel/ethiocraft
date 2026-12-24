@@ -101,103 +101,228 @@
       </div>
 
       <!-- Right-Side Slide-Over Drawer for Add / Edit Product -->
-      <aside aria-label="Add or Edit Product Slide-Over Drawer" class="w-[520px] shrink-0 bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border shadow-2xl flex flex-col justify-between">
+      <aside aria-label="Add or Edit Product Slide-Over Drawer" class="w-[580px] max-w-full shrink-0 bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border shadow-2xl flex flex-col justify-between">
         <div class="flex flex-col">
-          <!-- Drawer Header -->
-          <div class="px-xl py-lg border-b border-light-border dark:border-dark-border flex items-center justify-between">
-            <div>
-              <h2 class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Add / Edit Product</h2>
-              <p class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Publish to your cooperative storefront</p>
+          <!-- Sticky Drawer Header -->
+          <div class="sticky top-0 z-10 px-xl py-lg border-b border-light-border dark:border-dark-border bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Add New Product</h2>
+              <p class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Create a verified listing for your storefront and catalog.</p>
             </div>
-            <button type="button" aria-label="Close drawer" class="w-8 h-8 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted text-light-ink-muted">
+            <button type="button" aria-label="Close drawer" class="w-9 h-9 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted text-light-ink-muted dark:text-dark-ink-muted transition-colors">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
             </button>
           </div>
 
-          <!-- Drawer Form Body with Horizontal Section Dividers -->
-          <form class="px-xl py-lg flex flex-col gap-lg">
-            <div class="flex flex-col gap-md pb-lg border-b border-light-border dark:border-dark-border">
+          <!-- Drawer Form Body: 4 Well-Spaced Titled Sections -->
+          <form class="px-xl py-lg flex flex-col gap-xl">
+            <!-- Section 1: Product Identity -->
+            <section aria-label="Product Identity" class="flex flex-col gap-md pb-xl border-b border-light-border dark:border-dark-border">
+              <h3 class="font-label text-label-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">1. Product Identity</h3>
               <div class="grid grid-cols-2 gap-md">
                 <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Title (EN) *</label>
-                  <input type="text" value="Handwoven Shemma Shawl" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                  <label for="prod-title-en" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Title (English) *</label>
+                  <input id="prod-title-en" type="text" value="Handwoven Shemma Shawl" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">
                 </div>
                 <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Title (አማ Optional)</label>
-                  <input type="text" lang="am" value="በእጅ የተሸመነ ሸማ" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                  <label for="prod-title-am" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Title (Amharic, Optional)</label>
+                  <input id="prod-title-am" type="text" lang="am" value="በእጅ የተሸመነ ሸማ" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">
                 </div>
               </div>
 
-              <div class="grid grid-cols-3 gap-md">
+              <div class="grid grid-cols-2 gap-md">
                 <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Category</label>
-                  <select class="h-10 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
-                    <option selected>Textiles</option>
+                  <label for="prod-category" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Category</label>
+                  <select id="prod-category" class="h-10 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">
+                    <option selected>Textiles &amp; Weaving</option>
+                    <option>Clay &amp; Pottery</option>
+                    <option>Metalwork &amp; Crosses</option>
+                    <option>Basketry</option>
                   </select>
                 </div>
                 <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Origin Region</label>
-                  <select class="h-10 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
+                  <label for="prod-region" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Origin Region</label>
+                  <select id="prod-region" class="h-10 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">
                     <option selected>Amhara (Gondar)</option>
+                    <option>Amhara (Bahir Dar)</option>
+                    <option>Oromia (Harar)</option>
+                    <option>SNNPR (Dorze)</option>
                   </select>
                 </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Price (USD)</label>
-                  <input type="text" value="85" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-md tabular-nums">
-                </div>
               </div>
-            </div>
+            </section>
 
-            <div class="flex flex-col gap-md pb-lg border-b border-light-border dark:border-dark-border">
-              <div class="flex flex-col gap-xs">
-                <label class="font-label text-label-sm" data-design-text-token="label-sm">Artisan Story &amp; Materials</label>
-                <textarea rows="2" class="p-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">Loomed on traditional wooden pit looms in Gondar with fermented local indigo tibeb trim.</textarea>
-              </div>
-              <div class="grid grid-cols-3 gap-md">
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Dimensions</label>
-                  <input type="text" value="210 × 95 cm" class="h-9 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm">
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Weight</label>
-                  <input type="text" value="420 g" class="h-9 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm">
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label text-label-sm" data-design-text-token="label-sm">Technique</label>
-                  <input type="text" value="Pit-loom" class="h-9 px-sm rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md">
-                </div>
-              </div>
-            </div>
+            <!-- Section 2: Pricing & Inventory (Dedicated Highlight Card) -->
+            <section aria-label="Pricing and Inventory" class="flex flex-col gap-md pb-xl border-b border-light-border dark:border-dark-border">
+              <h3 class="font-label text-label-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">2. Pricing &amp; Inventory</h3>
+              <div class="p-lg rounded-md bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border flex flex-col gap-md">
+                <div class="grid grid-cols-12 gap-md items-end">
+                  <div class="col-span-4 flex flex-col gap-xs">
+                    <label for="prod-price" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Price (USD) *</label>
+                    <div class="relative flex items-center">
+                      <span class="absolute left-3 font-mono text-mono-md text-light-ink-muted dark:text-dark-ink-muted pointer-events-none" aria-hidden="true">$</span>
+                      <input id="prod-price" type="number" min="1" value="85" class="w-full h-10 pl-7 pr-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-mono text-mono-md text-light-ink dark:text-dark-ink tabular-nums">
+                    </div>
+                  </div>
 
-            <!-- Drag-and-Drop Photo Zone + Preset Strip -->
-            <div class="flex flex-col gap-sm">
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Registered Product Photo</span>
-              <div class="p-md rounded-md border border-dashed border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg flex items-center justify-center gap-sm text-light-ink-muted">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
-                <span class="font-body text-body-md" data-design-text-token="body-md">Drop craft photo or pick a studio preset</span>
+                  <div class="col-span-8 flex flex-col gap-xs">
+                    <label for="prod-qty" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Stock Quantity *</label>
+                    <div class="flex items-center gap-sm flex-wrap">
+                      <div class="inline-flex items-center h-10 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border overflow-hidden">
+                        <button type="button" id="qty-dec" aria-label="Decrease stock quantity" class="w-9 h-full inline-flex items-center justify-center text-light-ink dark:text-dark-ink hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted border-r border-light-border dark:border-dark-border font-mono text-title-md">−</button>
+                        <input id="prod-qty" type="number" min="0" value="12" class="w-14 h-full text-center border-0 bg-transparent font-mono text-mono-md text-light-ink dark:text-dark-ink tabular-nums focus:ring-0">
+                        <button type="button" id="qty-inc" aria-label="Increase stock quantity" class="w-9 h-full inline-flex items-center justify-center text-light-ink dark:text-dark-ink hover:bg-light-surface-muted dark:hover:bg-dark-surface-muted border-l border-light-border dark:border-dark-border font-mono text-title-md">+</button>
+                      </div>
+                      <span id="stock-status-pill" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm">
+                        <span id="stock-status-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                        <span id="stock-status-text" data-design-text-token="label-sm">In Stock</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <p class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">
+                  Setting quantity to 0 automatically marks this craft Out of Stock in the catalog.
+                </p>
+
+                <div class="flex flex-col gap-xs pt-xs border-t border-light-border dark:border-dark-border">
+                  <label for="prod-materials" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Materials</label>
+                  <input id="prod-materials" type="text" value="Hand-spun cotton, Natural indigo, Fermented tibeb dye" class="h-10 px-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">
+                  <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Comma-separated, e.g. Hand-spun cotton, Natural indigo</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: Craft Photo -->
+            <section aria-label="Craft Photo" class="flex flex-col gap-md pb-xl border-b border-light-border dark:border-dark-border">
+              <h3 class="font-label text-label-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">3. Craft Photo</h3>
+              <div class="p-md rounded-md bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <img id="active-photo-preview" src="../../images/craft_shemma_shawl.jpg" alt="Selected craft photo preview" class="w-20 h-20 rounded-sm object-cover shrink-0 border border-light-border dark:border-dark-border">
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <span class="font-body text-body-md text-light-ink dark:text-dark-ink" data-design-text-token="body-md">Drop a PNG/JPG photo or browse files</span>
+                    <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Recommended 4:3 studio photo, up to 5 MB</span>
+                  </div>
+                </div>
+                <button type="button" class="shrink-0 inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary font-label text-label-sm text-light-ink dark:text-dark-ink transition-colors" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+                  <span>Choose Image</span>
+                </button>
               </div>
               <div class="flex items-center gap-sm">
-                <img src="../../images/craft_shemma_shawl.jpg" alt="Shemma preset" class="w-12 h-12 rounded-sm object-cover ring-2 ring-light-primary dark:ring-dark-primary">
-                <img src="../../images/craft_jebena_pottery.jpg" alt="Jebena preset" class="w-12 h-12 rounded-sm object-cover border border-light-border opacity-75">
-                <img src="../../images/craft_lalibela_cross.jpg" alt="Cross preset" class="w-12 h-12 rounded-sm object-cover border border-light-border opacity-75">
-                <img src="../../images/craft_harar_basket.jpg" alt="Mesob preset" class="w-12 h-12 rounded-sm object-cover border border-light-border opacity-75">
+                <button type="button" aria-label="Select Shemma preset photo" class="rounded-sm ring-2 ring-light-primary dark:ring-dark-primary ring-offset-2 ring-offset-light-surface dark:ring-offset-dark-surface overflow-hidden">
+                  <img src="../../images/craft_shemma_shawl.jpg" alt="Shemma preset" class="w-12 h-12 object-cover">
+                </button>
+                <button type="button" aria-label="Select Jebena preset photo" class="rounded-sm border border-light-border dark:border-dark-border opacity-75 hover:opacity-100 overflow-hidden">
+                  <img src="../../images/craft_jebena_pottery.jpg" alt="Jebena preset" class="w-12 h-12 object-cover">
+                </button>
+                <button type="button" aria-label="Select Cross preset photo" class="rounded-sm border border-light-border dark:border-dark-border opacity-75 hover:opacity-100 overflow-hidden">
+                  <img src="../../images/craft_lalibela_cross.jpg" alt="Cross preset" class="w-12 h-12 object-cover">
+                </button>
+                <button type="button" aria-label="Select Mesob preset photo" class="rounded-sm border border-light-border dark:border-dark-border opacity-75 hover:opacity-100 overflow-hidden">
+                  <img src="../../images/craft_harar_basket.jpg" alt="Mesob preset" class="w-12 h-12 object-cover">
+                </button>
               </div>
-            </div>
+            </section>
 
+            <!-- Section 4: Story & Specifications -->
+            <section aria-label="Story and Specifications" class="flex flex-col gap-md">
+              <h3 class="font-label text-label-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">4. Story &amp; Specifications</h3>
+              <div class="flex flex-col gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="prod-short-desc" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Short Description</label>
+                  <textarea id="prod-short-desc" rows="2" class="p-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">Lightweight hand-spun cotton shawl with traditional Gondar indigo tibeb border.</textarea>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="prod-story" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Artisan Story</label>
+                  <textarea id="prod-story" rows="2" class="p-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">Woven over 6 days on wooden pit looms by master weavers in Lake Tana Weavers Cooperative using naturally fermented local indigo.</textarea>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-md pt-xs">
+                <div class="flex flex-col gap-xs">
+                  <label for="spec-dimensions" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Dimensions</label>
+                  <input id="spec-dimensions" type="text" value="210 × 95 cm" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-ink dark:text-dark-ink">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="spec-weight" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Weight</label>
+                  <input id="spec-weight" type="text" value="420 g" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-ink dark:text-dark-ink">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="spec-technique" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Technique</label>
+                  <input id="spec-technique" type="text" value="Traditional pit-loom weaving" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label for="spec-care" class="font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Care</label>
+                  <input id="spec-care" type="text" value="Cold hand wash, shade dry" class="h-10 px-md rounded-sm bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-body text-body-md text-light-ink dark:text-dark-ink">
+                </div>
+              </div>
+            </section>
+
+            <!-- Subtle Verification Confirmation Strip -->
             <div class="px-md py-sm rounded-sm bg-light-verified-soft text-light-on-verified-soft dark:bg-dark-verified-soft dark:text-dark-on-verified-soft flex items-center gap-sm">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">ETTE Verified certificate &amp; QR tag auto-issue on save</span>
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">A verified certificate &amp; printable QR shipping tag are automatically issued on save.</span>
             </div>
           </form>
         </div>
 
-        <!-- Drawer Footer Actions -->
-        <div class="px-xl py-md border-t border-light-border dark:border-dark-border flex items-center justify-end gap-sm bg-light-bg dark:bg-dark-bg">
-          <button type="button" class="px-md h-10 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Cancel</button>
-          <button type="button" class="px-lg h-10 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Save Product &amp; Issue Tag</button>
+        <!-- Sticky Drawer Footer -->
+        <div class="sticky bottom-0 z-10 px-xl py-md border-t border-light-border dark:border-dark-border flex items-center justify-between gap-md bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm">
+          <span id="drawer-footer-summary" class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted tabular-nums" data-design-text-token="mono-sm">12 units • $85</span>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="px-md h-10 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted font-label text-label-sm text-light-ink dark:text-dark-ink" data-design-text-token="label-sm">Cancel</button>
+            <button type="button" class="px-lg h-10 rounded-sm bg-light-primary hover:bg-light-primary-hover text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm transition-colors" data-design-text-token="label-sm">Save Product &amp; Issue Tag</button>
+          </div>
         </div>
       </aside>
     </div>
   </div>
+  <script>
+    (function () {
+      var qtyInput = document.getElementById('prod-qty');
+      var priceInput = document.getElementById('prod-price');
+      var decBtn = document.getElementById('qty-dec');
+      var incBtn = document.getElementById('qty-inc');
+      var pill = document.getElementById('stock-status-pill');
+      var pillIcon = document.getElementById('stock-status-icon');
+      var pillText = document.getElementById('stock-status-text');
+      var summary = document.getElementById('drawer-footer-summary');
+
+      function syncInventoryUI() {
+        var qty = Math.max(0, parseInt(qtyInput.value || '0', 10));
+        var price = Math.max(0, parseInt(priceInput.value || '0', 10));
+        qtyInput.value = qty;
+        summary.textContent = qty + (qty === 1 ? ' unit' : ' units') + ' • $' + price;
+
+        pill.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm';
+        if (qty === 0) {
+          pill.classList.add('bg-light-danger-soft', 'text-light-on-danger-soft', 'dark:bg-dark-danger-soft', 'dark:text-dark-on-danger-soft');
+          pillIcon.textContent = 'cancel';
+          pillText.textContent = 'Out of Stock';
+        } else if (qty <= 3) {
+          pill.classList.add('bg-light-accent-soft', 'text-light-on-accent-soft', 'dark:bg-dark-accent-soft', 'dark:text-dark-on-accent-soft');
+          pillIcon.textContent = 'warning';
+          pillText.textContent = 'Low Stock';
+        } else {
+          pill.classList.add('bg-light-verified-soft', 'text-light-on-verified-soft', 'dark:bg-dark-verified-soft', 'dark:text-dark-on-verified-soft');
+          pillIcon.textContent = 'check_circle';
+          pillText.textContent = 'In Stock';
+        }
+      }
+
+      if (decBtn && incBtn && qtyInput && priceInput) {
+        decBtn.addEventListener('click', function () {
+          qtyInput.value = Math.max(0, parseInt(qtyInput.value || '0', 10) - 1);
+          syncInventoryUI();
+        });
+        incBtn.addEventListener('click', function () {
+          qtyInput.value = Math.max(0, parseInt(qtyInput.value || '0', 10) + 1);
+          syncInventoryUI();
+        });
+        qtyInput.addEventListener('input', syncInventoryUI);
+        priceInput.addEventListener('input', syncInventoryUI);
+      }
+    })();
+  </script>
 </body>
 </html>
