@@ -40,7 +40,7 @@ export function DialogContent({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay
         data-slot="dialog-overlay"
-        className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=open]:animation-duration-300 data-[state=closed]:duration-200 data-[state=closed]:animation-duration-200"
+        className="fixed inset-0 z-50 bg-scrim backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=open]:animation-duration-300 data-[state=closed]:duration-200 data-[state=closed]:animation-duration-200"
       />
       <DialogPrimitive.Content
         data-slot={variant === 'drawer' ? 'sheet-content' : 'dialog-content'}

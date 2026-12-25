@@ -6,6 +6,8 @@ import {
   LayoutDashboard,
   LogIn,
   LogOut,
+  Mail,
+  MapPin,
   Menu,
   Moon,
   QrCode,
@@ -448,31 +450,268 @@ export interface SiteFooterProps {
   readonly className?: string;
 }
 
+const FOOTER_SOCIALS = [
+  {
+    name: 'Instagram',
+    href: '#instagram',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Facebook',
+    href: '#facebook',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      </svg>
+    ),
+  },
+  {
+    name: 'X',
+    href: '#x',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+        <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+      </svg>
+    ),
+  },
+  {
+    name: 'LinkedIn',
+    href: '#linkedin',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect width="4" height="12" x="2" y="9" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    ),
+  },
+] as const;
+
 export function SiteFooter({ className }: SiteFooterProps) {
   const { t } = useLanguage();
   const handleResetDemo = useResetDemoAction();
 
+  const linkClass =
+    'text-sm text-ink-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs';
+
   return (
     <footer
       className={cn(
-        'no-print border-t border-border bg-surface py-5',
+        'no-print border-t border-border bg-surface',
         className,
       )}
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-        <span className="font-display text-base font-semibold text-ink">
-          {t.brand.name} {t.brand.subtitle}
-        </span>
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-16">
+        {/* Col 1 (4 cols): Brand, Mission & Socials */}
+        <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-4">
+          <Link to="/" className="inline-flex self-start items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink">
+              <QrCode className="h-[18px] w-[18px]" aria-hidden="true" />
+            </span>
+            <span className="font-display text-lg font-semibold text-ink">
+              {t.brand.name} {t.brand.subtitle}
+            </span>
+          </Link>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-          <span className="font-semibold text-ink-muted">{t.brand.partner}</span>
-          <button
-            type="button"
-            onClick={handleResetDemo}
-            className="cursor-pointer font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            {t.nav.resetDemoData}
-          </button>
+          <p className="max-w-sm text-sm leading-[22px] text-ink-muted">
+            {t.footer.tagline}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {FOOTER_SOCIALS.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                aria-label={`${t.footer.socialAriaPrefix} ${social.name}`}
+                onClick={(e) => e.preventDefault()}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg text-ink-muted transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                {social.icon}
+              </a>
+            ))}
+            <a
+              href={`mailto:${t.footer.contactEmail}`}
+              aria-label={`${t.footer.socialAriaPrefix} Email`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg text-ink-muted transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {/* Col 2 (2 cols): Marketplace */}
+        <nav
+          aria-label={t.footer.colMarketplace}
+          className="flex flex-col gap-3 lg:col-span-2"
+        >
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
+            {t.footer.colMarketplace}
+          </h3>
+          <ul className="flex flex-col gap-2">
+            <li>
+              <Link to="/catalog" className={linkClass}>
+                {t.footer.allCrafts}
+              </Link>
+            </li>
+            <li>
+              <Link to="/catalog?category=Textiles" className={linkClass}>
+                {t.disciplines.names.textiles}
+              </Link>
+            </li>
+            <li>
+              <Link to="/catalog?category=Pottery" className={linkClass}>
+                {t.disciplines.names.pottery}
+              </Link>
+            </li>
+            <li>
+              <Link to="/catalog?category=Metalwork" className={linkClass}>
+                {t.disciplines.names.metalwork}
+              </Link>
+            </li>
+            <li>
+              <Link to="/catalog?category=Basketry" className={linkClass}>
+                {t.disciplines.names.basketry}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Col 3 (3 cols): Authenticity & Sellers */}
+        <nav
+          aria-label={t.footer.colAuthenticity}
+          className="flex flex-col gap-3 lg:col-span-3"
+        >
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
+            {t.footer.colAuthenticity}
+          </h3>
+          <ul className="flex flex-col gap-2">
+            <li>
+              <Link to="/verify" className={linkClass}>
+                {t.footer.verifyCraft}
+              </Link>
+            </li>
+            <li>
+              <Link to="/qr-cards" className={linkClass}>
+                {t.footer.qrCards}
+              </Link>
+            </li>
+            <li>
+              <Link to="/seller" className={linkClass}>
+                {t.footer.sellerDashboard}
+              </Link>
+            </li>
+            <li>
+              <Link to="/signup" className={linkClass}>
+                {t.footer.becomeSeller}
+              </Link>
+            </li>
+            <li>
+              <Link to="/login" className={linkClass}>
+                {t.footer.signIn}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Col 4 (3 cols): Partner & Contact */}
+        <div className="flex flex-col gap-3 lg:col-span-3">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
+            {t.footer.colPartner}
+          </h3>
+          <div className="flex flex-col gap-2 text-sm text-ink-muted">
+            <span className="font-semibold text-ink">{t.brand.partner}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+              <span>{t.footer.location}</span>
+            </span>
+            <a
+              href={`mailto:${t.footer.contactEmail}`}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+              <span>{t.footer.contactEmail}</span>
+            </a>
+            <Link
+              to="/verify"
+              className="mt-1 inline-flex self-start items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <span>{t.footer.verifyLink} →</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-4 py-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <span>{t.footer.copyright}</span>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a
+              href="#privacy"
+              onClick={(e) => e.preventDefault()}
+              className="transition-colors hover:text-ink"
+            >
+              {t.footer.privacy}
+            </a>
+            <a
+              href="#terms"
+              onClick={(e) => e.preventDefault()}
+              className="transition-colors hover:text-ink"
+            >
+              {t.footer.terms}
+            </a>
+            <button
+              type="button"
+              onClick={handleResetDemo}
+              className="cursor-pointer font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {t.nav.resetDemoData}
+            </button>
+          </div>
         </div>
       </div>
     </footer>

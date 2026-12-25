@@ -1,9 +1,14 @@
 import { useCallback, useMemo } from 'react';
 import { toast } from 'sonner';
+import { CooperativesSpotlightSection } from '@/components/CooperativesSpotlightSection';
+import { CraftCategoriesSection } from '@/components/CraftCategoriesSection';
+import { FaqSection } from '@/components/FaqSection';
 import { FeaturedCraftsSection } from '@/components/FeaturedCraftsSection';
 import { HeroSection } from '@/components/HeroSection';
 import { HowItWorksSection } from '@/components/HowItWorksSection';
-import { HERO_MEDIA } from '@/data/landing';
+import { SellerCtaSection } from '@/components/SellerCtaSection';
+import { TrustMetricsStrip } from '@/components/TrustMetricsStrip';
+import { CRAFT_DISCIPLINES, HERO_MEDIA } from '@/data/landing';
 import { useCart } from '@/hooks/useCart';
 import { useSellerStore } from '@/hooks/useSellerStore';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -16,7 +21,7 @@ export interface LandingPageProps {
 
 export function LandingPage({ className }: LandingPageProps) {
   const { addItem } = useCart();
-  const { version } = useSellerStore();
+  const { sellers, version } = useSellerStore();
   const { lang, t } = useLanguage();
 
   const allProducts = useMemo(() => {
@@ -41,6 +46,13 @@ export function LandingPage({ className }: LandingPageProps) {
     [allProducts, heroCertificate],
   );
 
+  const uniqueRegionsCount = useMemo(() => {
+    const regions = new Set(
+      sellers.map((s) => s.region.split('(')[0].trim()),
+    );
+    return regions.size;
+  }, [sellers]);
+
   const handleAddToBag = useCallback(
     (product: Product) => {
       addItem(product.id);
@@ -61,11 +73,20 @@ export function LandingPage({ className }: LandingPageProps) {
           featuredCertificate={heroCertificate}
         />
       )}
+      <TrustMetricsStrip
+        cooperativesCount={sellers.length}
+        regionsCount={uniqueRegionsCount}
+        disciplinesCount={CRAFT_DISCIPLINES.length}
+      />
       <HowItWorksSection />
       <FeaturedCraftsSection
         products={featuredProducts}
         onAddToBag={handleAddToBag}
       />
+      <CraftCategoriesSection />
+      <CooperativesSpotlightSection sellers={sellers} />
+      <SellerCtaSection />
+      <FaqSection />
     </div>
   );
 }

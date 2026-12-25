@@ -37,6 +37,8 @@
   --on-danger: #ffffff;
   --on-danger-soft: #a62b2b;
 
+  --scrim: rgb(31 27 24 / 0.45);
+
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
@@ -73,6 +75,8 @@
   --danger-soft: #331a1a;
   --on-danger: #141210;
   --on-danger-soft: #e05d5d;
+
+  --scrim: rgb(20 18 16 / 0.72);
 }
 
 @theme inline {
@@ -104,6 +108,8 @@
   --color-danger-soft: var(--danger-soft);
   --color-on-danger: var(--on-danger);
   --color-on-danger-soft: var(--on-danger-soft);
+
+  --color-scrim: var(--scrim);
 
   --font-display: "Fraunces Variable", "Fraunces", "Noto Sans Ethiopic", Georgia, serif;
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
@@ -139,6 +145,53 @@
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
+  }
+
+  /* Modern text wrapping for balanced headings and clean paragraph rags */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Native <details> FAQ progressive-enhancement disclosure animation */
+details.faq-item summary {
+  list-style: none;
+}
+
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item .faq-chevron {
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+details.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+details.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.faq-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    transition-behavior: allow-discrete;
   }
 }
 

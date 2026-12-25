@@ -52,6 +52,7 @@ Core rules:
 | `danger-soft` | `#F9E8E8` | `#331A1A` | Soft background for error/tampered pills & banners |
 | `on-danger` | `#FFFFFF` | `#141210` | Text/icons on solid `danger` |
 | `on-danger-soft` | `#A62B2B` | `#E05D5D` | Text/icons on `danger-soft` |
+| `scrim` | `rgb(31 27 24 / 0.45)` | `rgb(20 18 16 / 0.72)` | Modal & drawer backdrop overlay (Warm Charcoal / Warm Obsidian — never `#000000`) |
 
 > **Source note:** Semantic status colors (`verified`, `accent`, `danger`) must always be paired with their `-soft` tint container and `on-` text role, accompanied by an icon and explicit text label.
 
@@ -81,6 +82,7 @@ colors:
     danger-soft: "#F9E8E8"
     on-danger: "#FFFFFF"
     on-danger-soft: "#A62B2B"
+    scrim: "rgb(31 27 24 / 0.45)"
   dark:
     bg: "#141210"
     surface: "#1E1A17"
@@ -105,6 +107,7 @@ colors:
     danger-soft: "#331A1A"
     on-danger: "#141210"
     on-danger-soft: "#E05D5D"
+    scrim: "rgb(20 18 16 / 0.72)"
 ```
 
 ---
