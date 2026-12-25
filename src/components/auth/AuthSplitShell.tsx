@@ -1,9 +1,10 @@
-import { ArrowLeft, Globe, Moon, Package, QrCode, ShieldCheck, Sun } from 'lucide-react';
+import { ArrowLeft, Moon, Package, QrCode, ShieldCheck, Sun } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { BrandMark } from '@/components/BrandMark';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { useOrders } from '@/hooks/useOrders';
@@ -24,7 +25,7 @@ export function AuthSplitShell({
   children,
   className,
 }: AuthSplitShellProps) {
-  const { lang, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
   const { resolvedTheme, toggleTheme } = useTheme();
   const { refreshFromStorage: refreshAuth } = useAuth();
   const { refreshFromStorage: refreshSellers } = useSellerStore();
@@ -149,16 +150,7 @@ export function AuthSplitShell({
             >
               {t.nav.catalog}
             </Link>
-            <button
-              type="button"
-              onClick={toggleLang}
-              aria-label={t.lang.label}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-border bg-surface px-2.5 text-xs font-semibold text-ink transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <Globe className="hidden h-4 w-4 sm:block" aria-hidden="true" />
-              <span className="sm:hidden">{lang === 'en' ? 'EN' : 'አማ'}</span>
-              <span className="hidden sm:inline">{t.lang.toggleDesktop}</span>
-            </button>
+            <LanguageSwitcher layoutId="auth-header-lang-pill" className="h-9" />
             <Button
               variant="icon"
               size="icon"

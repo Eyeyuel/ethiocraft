@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EthioCraft Verify &amp; Market — Language Switcher Options</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+    .lang-pill-thumb {
+      transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lang-pill-thumb { transition: none !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Clean Sticky Header -->
+    <header class="sticky top-0 z-40 w-full bg-light-bg/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1440px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm">
+          <svg viewBox="0 0 32 32" fill="none" class="w-9 h-9 shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="7" class="fill-light-primary dark:fill-dark-primary"/>
+            <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" class="stroke-light-on-primary dark:stroke-dark-on-primary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 16.5L15 19.5L23 11.5" class="stroke-light-on-primary dark:stroke-dark-on-primary" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-ink dark:text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Verify &amp; Market</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="#option-a" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Option A</a>
+          <a href="#option-b" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Option B</a>
+          <a href="#option-c" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Option C</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <!-- Live Segmented Pill Preview in Page Header -->
+          <div class="inline-flex items-center h-9 p-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border" role="group" aria-label="Language">
+            <button type="button" class="px-sm h-7 rounded-sm bg-light-surface dark:bg-dark-surface text-light-ink dark:text-dark-ink shadow-sm font-label text-label-sm" data-design-text-token="label-sm">EN</button>
+            <button type="button" lang="am" class="px-sm h-7 rounded-sm text-light-ink-muted dark:text-dark-ink-muted hover:text-light-ink dark:hover:text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">አማ</button>
+          </div>
+          <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" aria-label="Open shopping bag" class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Bag</span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </button>
+          <a href="#recommendation" class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Recommendation</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1440px] w-full mx-auto px-xl py-2xl space-y-2xl">
+
+      <!-- Page Intro -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-lg border-b border-light-border dark:border-dark-border pb-xl">
+        <div class="space-y-sm max-w-3xl">
+          <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">HEADER CONTROL EXPLORATION · EN / አማ</p>
+          <h1 class="font-display text-display-lg text-light-ink dark:text-dark-ink" data-design-text-token="display-lg">Executive Language Switcher Options</h1>
+          <p class="text-body-lg text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-lg">
+            Replacing the flat <span class="font-mono text-mono-sm px-xs py-xs rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border">EN / አማ</span> button with three clear, modern header controls tested across Desktop, Mobile, Light, and Dark themes.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm shrink-0">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">
+            36px Header Height
+          </span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-verified-soft dark:bg-dark-verified-soft text-light-on-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm" data-design-text-token="label-sm">
+            Noto Sans Ethiopic Ready
+          </span>
+        </div>
+      </section>
+
+      <!-- OPTION A: Segmented Sliding Pill -->
+      <section id="option-a" aria-labelledby="opt-a-title" class="space-y-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+          <div class="space-y-xs">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-verified-soft dark:bg-dark-verified-soft text-light-on-verified-soft dark:text-dark-on-verified-soft font-mono text-mono-sm" data-design-text-token="mono-sm">OPTION A · RECOMMENDED</span>
+              <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">1-Tap Instant Switch</span>
+            </div>
+            <h2 id="opt-a-title" class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Segmented Sliding Pill (EN | አማ)</h2>
+            <p class="text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+              A 36px recessed capsule with an elevated active thumb. Zero slash ambiguity, unmistakable active state on both Desktop and Mobile, and instant single-tap switching.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Desktop Headers (8 cols): Light + Dark -->
+          <div class="lg:col-span-8 space-y-md">
+            <!-- Light Desktop Header -->
+            <div class="rounded-lg border border-light-border bg-light-bg text-light-ink overflow-hidden shadow-sm">
+              <div class="px-lg py-xs border-b border-light-border bg-light-surface-muted/60 flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-ink-muted" data-design-text-token="mono-sm">DESKTOP · LIGHT THEME (EN ACTIVE)</span>
+                <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">1440px Shell</span>
+              </div>
+              <div class="px-lg h-16 flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                    <rect width="32" height="32" rx="7" fill="#B4532A"/>
+                    <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16.5L15 19.5L23 11.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="font-display text-title-lg text-light-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+                </div>
+                <div class="flex items-center gap-lg font-label text-label-lg text-light-ink-muted" data-design-text-token="label-lg">
+                  <span class="text-light-ink">Catalog</span>
+                  <span>Verify</span>
+                  <span>QR Cards</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <!-- Option A Control (EN Active) -->
+                  <div class="js-segmented-pill inline-flex items-center h-9 p-1 rounded-sm bg-light-surface-muted border border-light-border" role="group" aria-label="Language toggle Light">
+                    <button type="button" data-lang="en" class="px-sm h-7 rounded-sm bg-light-surface text-light-ink shadow-sm font-label text-label-sm" data-design-text-token="label-sm">EN</button>
+                    <button type="button" data-lang="am" lang="am" class="px-sm h-7 rounded-sm text-light-ink-muted font-label text-label-sm" data-design-text-token="label-sm">አማ</button>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface border border-light-border text-light-ink">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-surface border border-light-border text-light-ink font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                    <span>2</span>
+                  </span>
+                  <span class="inline-flex items-center px-md h-9 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Sign In</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dark Desktop Header -->
+            <div class="rounded-lg border border-dark-border bg-dark-bg text-dark-ink overflow-hidden shadow-sm">
+              <div class="px-lg py-xs border-b border-dark-border bg-dark-surface-muted/60 flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-dark-ink-muted" data-design-text-token="mono-sm">DESKTOP · DARK THEME (አማ ACTIVE)</span>
+                <span class="font-label text-label-sm text-dark-ink-muted" data-design-text-token="label-sm">1440px Shell</span>
+              </div>
+              <div class="px-lg h-16 flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                    <rect width="32" height="32" rx="7" fill="#DF7648"/>
+                    <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#141210" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16.5L15 19.5L23 11.5" stroke="#141210" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="font-display text-title-lg text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+                </div>
+                <div class="flex items-center gap-lg font-label text-label-lg text-dark-ink-muted" data-design-text-token="label-lg">
+                  <span class="text-dark-ink">Catalog</span>
+                  <span>Verify</span>
+                  <span>QR Cards</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <!-- Option A Control (AM Active) -->
+                  <div class="inline-flex items-center h-9 p-1 rounded-sm bg-dark-surface-muted border border-dark-border" role="group" aria-label="Language toggle Dark">
+                    <button type="button" class="px-sm h-7 rounded-sm text-dark-ink-muted font-label text-label-sm" data-design-text-token="label-sm">EN</button>
+                    <button type="button" lang="am" class="px-sm h-7 rounded-sm bg-dark-surface text-dark-ink shadow-sm font-label text-label-sm" data-design-text-token="label-sm">አማ</button>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                    <span>2</span>
+                  </span>
+                  <span class="inline-flex items-center px-md h-9 rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Sign In</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Headers (4 cols): Light + Dark -->
+          <div class="lg:col-span-4 space-y-md">
+            <!-- Mobile Light -->
+            <div class="rounded-lg border border-light-border bg-light-bg text-light-ink overflow-hidden shadow-sm">
+              <div class="px-md py-xs border-b border-light-border bg-light-surface-muted/60 flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-ink-muted" data-design-text-token="mono-sm">MOBILE · LIGHT</span>
+                <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">390px</span>
+              </div>
+              <div class="px-md h-16 flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                    <rect width="32" height="32" rx="7" fill="#B4532A"/>
+                    <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16.5L15 19.5L23 11.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="font-display text-title-md text-light-ink leading-none" data-design-text-token="title-md">EthioCraft</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <div class="inline-flex items-center h-9 p-1 rounded-sm bg-light-surface-muted border border-light-border">
+                    <span class="px-sm h-7 inline-flex items-center rounded-sm bg-light-surface text-light-ink shadow-sm font-label text-label-sm" data-design-text-token="label-sm">EN</span>
+                    <span lang="am" class="px-sm h-7 inline-flex items-center rounded-sm text-light-ink-muted font-label text-label-sm" data-design-text-token="label-sm">አማ</span>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface border border-light-border text-light-ink">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface border border-light-border text-light-ink font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                    <span>2</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Dark -->
+            <div class="rounded-lg border border-dark-border bg-dark-bg text-dark-ink overflow-hidden shadow-sm">
+              <div class="px-md py-xs border-b border-dark-border bg-dark-surface-muted/60 flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-dark-ink-muted" data-design-text-token="mono-sm">MOBILE · DARK</span>
+                <span class="font-label text-label-sm text-dark-ink-muted" data-design-text-token="label-sm">390px</span>
+              </div>
+              <div class="px-md h-16 flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                    <rect width="32" height="32" rx="7" fill="#DF7648"/>
+                    <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#141210" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16.5L15 19.5L23 11.5" stroke="#141210" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="font-display text-title-md text-dark-ink leading-none" data-design-text-token="title-md">EthioCraft</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <div class="inline-flex items-center h-9 p-1 rounded-sm bg-dark-surface-muted border border-dark-border">
+                    <span class="px-sm h-7 inline-flex items-center rounded-sm text-dark-ink-muted font-label text-label-sm" data-design-text-token="label-sm">EN</span>
+                    <span lang="am" class="px-sm h-7 inline-flex items-center rounded-sm bg-dark-surface text-dark-ink shadow-sm font-label text-label-sm" data-design-text-token="label-sm">አማ</span>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                    <span>2</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTION B: Refined Globe Popover Menu (Scalable) -->
+      <section id="option-b" aria-labelledby="opt-b-title" class="space-y-lg">
+        <div class="space-y-xs">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-accent-soft dark:bg-dark-accent-soft text-light-on-accent-soft dark:text-dark-on-accent-soft font-mono text-mono-sm" data-design-text-token="mono-sm">OPTION B · SCALABLE</span>
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Supports Future Regional Languages</span>
+          </div>
+          <h2 id="opt-b-title" class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Refined Globe Popover Menu</h2>
+          <p class="text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+            Minimal 36px trigger showing the active language code alongside a subtle globe and chevron, opening an elevated popover with native script labels. Ready to scale to Afaan Oromoo or Tigrinya.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Light Desktop Header with Open Popover (6 cols) -->
+          <div class="lg:col-span-6 rounded-lg border border-light-border bg-light-bg text-light-ink shadow-sm">
+            <div class="px-lg py-xs border-b border-light-border bg-light-surface-muted/60 flex items-center justify-between rounded-t-lg">
+              <span class="font-mono text-mono-sm text-light-ink-muted" data-design-text-token="mono-sm">DESKTOP · LIGHT POPOVER</span>
+              <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">EN Selected</span>
+            </div>
+            <div class="px-lg h-16 flex items-center justify-between gap-md border-b border-light-border/60">
+              <div class="flex items-center gap-sm">
+                <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                  <rect width="32" height="32" rx="7" fill="#B4532A"/>
+                  <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 16.5L15 19.5L23 11.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display text-title-lg text-light-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface border border-light-border text-light-ink font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px] text-light-ink-muted" aria-hidden="true">language</span>
+                  <span>EN</span>
+                  <span class="material-symbols-outlined text-[16px] text-light-ink-muted" aria-hidden="true">expand_more</span>
+                </button>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface border border-light-border text-light-ink">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+                </span>
+                <span class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface border border-light-border text-light-ink font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                  <span>2</span>
+                </span>
+              </div>
+            </div>
+            <!-- Open Popover Preview Area -->
+            <div class="p-lg bg-light-surface-muted/40 flex justify-end rounded-b-lg">
+              <div class="w-56 rounded-md bg-light-surface border border-light-border shadow-md p-xs space-y-xs">
+                <div class="px-sm py-sm rounded-sm bg-light-surface-muted flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-label text-label-sm text-light-ink" data-design-text-token="label-sm">English</span>
+                    <span class="font-mono text-mono-sm text-light-ink-muted" data-design-text-token="mono-sm">EN</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check</span>
+                </div>
+                <div class="px-sm py-sm rounded-sm hover:bg-light-surface-muted/60 flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <span lang="am" class="font-body text-body-md text-light-ink" data-design-text-token="body-md">አማርኛ</span>
+                    <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">Amharic</span>
+                  </div>
+                </div>
+                <div class="border-t border-light-border pt-xs px-sm py-xs flex items-center justify-between text-light-ink-muted">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Afaan Oromoo</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Desktop Header with Open Popover + Mobile Compact Trigger (6 cols) -->
+          <div class="lg:col-span-6 space-y-md">
+            <div class="rounded-lg border border-dark-border bg-dark-bg text-dark-ink shadow-sm">
+              <div class="px-lg py-xs border-b border-dark-border bg-dark-surface-muted/60 flex items-center justify-between rounded-t-lg">
+                <span class="font-mono text-mono-sm text-dark-ink-muted" data-design-text-token="mono-sm">DESKTOP · DARK POPOVER</span>
+                <span lang="am" class="font-label text-label-sm text-dark-ink-muted" data-design-text-token="label-sm">አማ Selected</span>
+              </div>
+              <div class="px-lg h-16 flex items-center justify-between gap-md border-b border-dark-border/60">
+                <div class="flex items-center gap-sm">
+                  <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                    <rect width="32" height="32" rx="7" fill="#DF7648"/>
+                    <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#141210" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16.5L15 19.5L23 11.5" stroke="#141210" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="font-display text-title-lg text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <button type="button" lang="am" class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[16px] text-dark-ink-muted" aria-hidden="true">language</span>
+                    <span>አማ</span>
+                    <span class="material-symbols-outlined text-[16px] text-dark-ink-muted" aria-hidden="true">expand_more</span>
+                  </button>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                    <span>2</span>
+                  </span>
+                </div>
+              </div>
+              <!-- Open Popover Preview Area -->
+              <div class="p-lg bg-dark-surface-muted/40 flex justify-between items-start gap-md rounded-b-lg">
+                <!-- Mobile Trigger Snippet -->
+                <div class="space-y-xs">
+                  <span class="font-mono text-mono-sm text-dark-ink-muted" data-design-text-token="mono-sm">MOBILE TRIGGER (390px)</span>
+                  <div class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[16px] text-dark-ink-muted" aria-hidden="true">language</span>
+                    <span lang="am">አማ</span>
+                    <span class="material-symbols-outlined text-[16px] text-dark-ink-muted" aria-hidden="true">expand_more</span>
+                  </div>
+                </div>
+                <div class="w-56 rounded-md bg-dark-surface border border-dark-border shadow-md p-xs space-y-xs">
+                  <div class="px-sm py-sm rounded-sm flex items-center justify-between">
+                    <div class="flex items-center gap-sm">
+                      <span class="font-label text-label-sm text-dark-ink" data-design-text-token="label-sm">English</span>
+                      <span class="font-mono text-mono-sm text-dark-ink-muted" data-design-text-token="mono-sm">EN</span>
+                    </div>
+                  </div>
+                  <div class="px-sm py-sm rounded-sm bg-dark-surface-muted flex items-center justify-between">
+                    <div class="flex items-center gap-sm">
+                      <span lang="am" class="font-body text-body-md text-dark-ink" data-design-text-token="body-md">አማርኛ</span>
+                      <span class="font-label text-label-sm text-dark-ink-muted" data-design-text-token="label-sm">Amharic</span>
+                    </div>
+                    <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTION C: Editorial Underline Inline Toggle -->
+      <section id="option-c" aria-labelledby="opt-c-title" class="space-y-lg">
+        <div class="space-y-xs">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border text-light-ink-muted dark:text-dark-ink-muted font-mono text-mono-sm" data-design-text-token="mono-sm">OPTION C · BOUTIQUE MINIMAL</span>
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Borderless Gallery Feel</span>
+          </div>
+          <h2 id="opt-c-title" class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Editorial Underline Inline Toggle (EN · አማ)</h2>
+          <p class="text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+            Whisper-quiet borderless typography with a crisp terracotta underline beneath the active language. Ideal for editorial lookbooks, though less prominent as a button target on mobile.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Light Desktop + Mobile (6 cols) -->
+          <div class="lg:col-span-6 rounded-lg border border-light-border bg-light-bg text-light-ink overflow-hidden shadow-sm">
+            <div class="px-lg py-xs border-b border-light-border bg-light-surface-muted/60 flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-ink-muted" data-design-text-token="mono-sm">LIGHT THEME · DESKTOP &amp; MOBILE</span>
+              <span class="font-label text-label-sm text-light-ink-muted" data-design-text-token="label-sm">EN Active</span>
+            </div>
+            <div class="px-lg h-16 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                  <rect width="32" height="32" rx="7" fill="#B4532A"/>
+                  <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 16.5L15 19.5L23 11.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display text-title-lg text-light-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <!-- Option C Control -->
+                <div class="inline-flex items-center gap-sm h-9 px-xs" role="group" aria-label="Editorial language toggle Light">
+                  <button type="button" class="pb-xs border-b-2 border-light-primary text-light-ink font-label text-label-sm" data-design-text-token="label-sm">EN</button>
+                  <span class="text-light-border font-label text-label-sm" aria-hidden="true">·</span>
+                  <button type="button" lang="am" class="pb-xs border-b-2 border-transparent text-light-ink-muted font-label text-label-sm" data-design-text-token="label-sm">አማ</button>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface border border-light-border text-light-ink">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+                </span>
+                <span class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface border border-light-border text-light-ink font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                  <span>2</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Desktop + Mobile (6 cols) -->
+          <div class="lg:col-span-6 rounded-lg border border-dark-border bg-dark-bg text-dark-ink overflow-hidden shadow-sm">
+            <div class="px-lg py-xs border-b border-dark-border bg-dark-surface-muted/60 flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-dark-ink-muted" data-design-text-token="mono-sm">DARK THEME · DESKTOP &amp; MOBILE</span>
+              <span lang="am" class="font-label text-label-sm text-dark-ink-muted" data-design-text-token="label-sm">አማ Active</span>
+            </div>
+            <div class="px-lg h-16 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 shrink-0" aria-hidden="true">
+                  <rect width="32" height="32" rx="7" fill="#DF7648"/>
+                  <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#141210" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 16.5L15 19.5L23 11.5" stroke="#141210" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display text-title-lg text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <!-- Option C Control -->
+                <div class="inline-flex items-center gap-sm h-9 px-xs" role="group" aria-label="Editorial language toggle Dark">
+                  <button type="button" class="pb-xs border-b-2 border-transparent text-dark-ink-muted font-label text-label-sm" data-design-text-token="label-sm">EN</button>
+                  <span class="text-dark-border font-label text-label-sm" aria-hidden="true">·</span>
+                  <button type="button" lang="am" class="pb-xs border-b-2 border-dark-primary text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">አማ</button>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+                </span>
+                <span class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-dark-surface border border-dark-border text-dark-ink font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                  <span>2</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommendation Card -->
+      <section id="recommendation" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-8 space-y-sm">
+            <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">DESIGN RECOMMENDATION</p>
+            <h2 class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Ship Option A (Segmented Pill) Today — Upgrade to Option B When Adding Regional Languages</h2>
+            <p class="text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+              Because EthioCraft Verify &amp; Market is strictly bilingual today (<strong class="text-light-ink dark:text-dark-ink">EN</strong> and <strong lang="am" class="text-light-ink dark:text-dark-ink">አማ</strong>), the <strong class="text-light-ink dark:text-dark-ink">Segmented Sliding Pill</strong> eliminates slash ambiguity, fits both 1440px Desktop and 390px Mobile headers at 36px height, and gives buyers and artisans an immediate 1-tap switch. When <strong class="text-light-ink dark:text-dark-ink">Afaan Oromoo</strong> or <strong lang="am" class="text-light-ink dark:text-dark-ink">ትግርኛ</strong> are introduced later, swap cleanly to <strong class="text-light-ink dark:text-dark-ink">Option B (Globe Popover)</strong>.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-sm lg:items-end">
+            <div class="inline-flex items-center h-9 p-1 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border">
+              <span class="px-md h-7 inline-flex items-center rounded-sm bg-light-surface dark:bg-dark-surface text-light-ink dark:text-dark-ink shadow-sm font-label text-label-sm" data-design-text-token="label-sm">EN</span>
+              <span lang="am" class="px-md h-7 inline-flex items-center rounded-sm text-light-ink-muted dark:text-dark-ink-muted font-label text-label-sm" data-design-text-token="label-sm">አማ</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">36px height · 1-tap active clarity</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('ethiocraft-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+      }
+
+      document.querySelectorAll('.js-segmented-pill').forEach(function (group) {
+        var btns = group.querySelectorAll('button');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.classList.remove('bg-light-surface', 'text-light-ink', 'shadow-sm');
+              b.classList.add('text-light-ink-muted');
+            });
+            btn.classList.add('bg-light-surface', 'text-light-ink', 'shadow-sm');
+            btn.classList.remove('text-light-ink-muted');
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

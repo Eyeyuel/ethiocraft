@@ -2,7 +2,6 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import {
   ChevronDown,
   FlaskConical,
-  Globe,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -20,6 +19,7 @@ import { motion } from 'motion/react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { BrandMark } from '@/components/BrandMark';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
@@ -93,7 +93,7 @@ export interface SiteHeaderProps {
 }
 
 export function SiteHeader({ className }: SiteHeaderProps) {
-  const { lang, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
   const { resolvedTheme, toggleTheme } = useTheme();
   const { totalCount, openDrawer } = useCart();
   const { currentUser, isSeller, logout } = useAuth();
@@ -164,16 +164,7 @@ export function SiteHeader({ className }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label={t.lang.label}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-border bg-surface-muted px-2.5 text-xs font-semibold text-ink transition-colors duration-[120ms] ease-out hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-9"
-          >
-            <Globe className="hidden h-4 w-4 sm:block" aria-hidden="true" />
-            <span className="sm:hidden">{lang === 'en' ? 'EN' : 'አማ'}</span>
-            <span className="hidden sm:inline">{t.lang.toggleDesktop}</span>
-          </button>
+          <LanguageSwitcher layoutId="site-header-lang-pill" />
 
           <Button
             variant="icon"
