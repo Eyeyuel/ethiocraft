@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EthioCraft Verify &amp; Market — Traditional Ethiopian Loading System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    :lang(am) { line-height: 1.65; }
+
+    /* 1. Concentric Tibeb Diamond Pulse (Splash) */
+    @keyframes tibebOuterPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.35; }
+      50% { transform: scale(1.04); opacity: 0.85; }
+    }
+    .anim-tibeb-halo {
+      transform-origin: center;
+      animation: tibebOuterPulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* 2. Woven Loom Thread Progress Ribbon */
+    @keyframes loomThreadGlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .anim-loom-glide {
+      animation: loomThreadGlide 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* 3. Loom Diamond 3-Beat Wave */
+    @keyframes loomDiamondWave {
+      0%, 100% { transform: scale(0.82); opacity: 0.35; }
+      45% { transform: scale(1.08); opacity: 1; }
+    }
+    .anim-diamond-1 { transform-origin: center; animation: loomDiamondWave 1.65s ease-in-out infinite 0s; }
+    .anim-diamond-2 { transform-origin: center; animation: loomDiamondWave 1.65s ease-in-out infinite 0.24s; }
+    .anim-diamond-3 { transform-origin: center; animation: loomDiamondWave 1.65s ease-in-out infinite 0.48s; }
+
+    /* 4. Drawing Tibeb Seal Mark */
+    @keyframes sealDiamondDraw {
+      0% { stroke-dashoffset: 84; opacity: 0.35; }
+      45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 84; opacity: 0.35; }
+    }
+    @keyframes sealCheckDraw {
+      0%, 28% { stroke-dashoffset: 24; opacity: 0; }
+      55%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 24; opacity: 0; }
+    }
+    .anim-seal-diamond {
+      stroke-dasharray: 84;
+      stroke-dashoffset: 0;
+      animation: sealDiamondDraw 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .anim-seal-check {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 0;
+      animation: sealCheckDraw 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* 5. Warm Linen Skeleton Shimmer */
+    @keyframes linenShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .linen-shimmer {
+      background: linear-gradient(90deg, #F2ECE1 0%, #FAF7F2 50%, #F2ECE1 100%);
+      background-size: 200% 100%;
+      animation: linenShimmer 2.4s ease-in-out infinite;
+    }
+    .dark .linen-shimmer {
+      background: linear-gradient(90deg, #28231E 0%, #362F28 50%, #28231E 100%);
+      background-size: 200% 100%;
+      animation: linenShimmer 2.4s ease-in-out infinite;
+    }
+
+    /* Graceful Reduced Motion Degradation */
+    @media (prefers-reduced-motion: reduce) {
+      .anim-tibeb-halo,
+      .anim-loom-glide,
+      .anim-diamond-1,
+      .anim-diamond-2,
+      .anim-diamond-3,
+      .anim-seal-diamond,
+      .anim-seal-check,
+      .linen-shimmer {
+        animation: none !important;
+      }
+      .anim-tibeb-halo { opacity: 0.6; transform: none; }
+      .anim-diamond-1, .anim-diamond-2, .anim-diamond-3 { opacity: 0.9; transform: none; }
+      .anim-seal-diamond, .anim-seal-check { stroke-dashoffset: 0; opacity: 1; }
+      .anim-loom-glide { transform: translateX(0); width: 48%; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ethiocraft-theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg text-light-ink dark:text-dark-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Clean Sticky Header with New Tibeb Seal Brand Mark -->
+    <header class="sticky top-0 z-40 w-full bg-light-bg/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1440px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm">
+          <svg viewBox="0 0 32 32" fill="none" class="w-9 h-9 shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="7" class="fill-light-primary dark:fill-dark-primary"/>
+            <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" class="stroke-light-on-primary dark:stroke-dark-on-primary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 16.5L15 19.5L23 11.5" class="stroke-light-on-primary dark:stroke-dark-on-primary" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-ink dark:text-dark-ink leading-none" data-design-text-token="title-lg">EthioCraft</span>
+            <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Verify &amp; Market</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="#catalog" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Catalog</a>
+          <a href="#verify" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">Verify</a>
+          <a href="#qr-cards" class="font-label text-label-lg text-light-ink-muted dark:text-dark-ink-muted hover:text-light-primary" data-design-text-token="label-lg">QR Cards</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" class="inline-flex items-center gap-xs px-sm h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm">
+            <span data-design-text-token="label-sm">EN / አማ</span>
+          </button>
+          <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" aria-label="Open shopping bag" class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Bag</span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </button>
+          <a href="#login" class="inline-flex items-center gap-xs px-md h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1440px] w-full mx-auto px-xl py-2xl space-y-2xl">
+
+      <!-- Page Intro -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-lg border-b border-light-border dark:border-dark-border pb-xl">
+        <div class="space-y-sm max-w-3xl">
+          <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">ETTE BRAND MOTION &amp; LOADING SYSTEM</p>
+          <h1 class="font-display text-display-lg text-light-ink dark:text-dark-ink" data-design-text-token="display-lg">Traditional Ethiopian Loading System</h1>
+          <p class="text-body-lg text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-lg">
+            Calm, architectural loading states anchored by the Tibeb Seal and Ethiopian handwoven border geometry—crafted in terracotta clay, ochre gold, and forest green.
+          </p>
+        </div>
+        <div class="flex items-center gap-sm shrink-0">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-verified-soft dark:bg-dark-verified-soft text-light-on-verified-soft dark:text-dark-on-verified-soft font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">accessibility_new</span>
+            Reduced-Motion Safe
+          </span>
+        </div>
+      </section>
+
+      <!-- PANEL 1: Full-Screen Initial Refresh / Splash Loader (Light & Dark Side-by-Side) -->
+      <section aria-labelledby="panel-1-title" class="space-y-md">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm">
+          <div>
+            <p class="font-mono text-mono-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">01 / INITIAL APP SPLASH</p>
+            <h2 id="panel-1-title" class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Full-Screen Refresh &amp; Registry Splash — Light &amp; Dark Themes</h2>
+          </div>
+          <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Tibeb border frame · 64×64 seal · Bilingual status</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <!-- Light Warm Linen Splash Preview -->
+          <div class="rounded-lg border border-light-border overflow-hidden bg-light-bg text-light-ink shadow-sm flex flex-col justify-between min-h-[420px]">
+            <!-- Top Tibeb Geometric Thread Border -->
+            <div class="w-full h-3 overflow-hidden border-b border-light-border" aria-hidden="true">
+              <svg class="w-full h-full" preserveAspectRatio="none">
+                <defs>
+                  <pattern id="tibeb-light-top" width="24" height="12" patternUnits="userSpaceOnUse">
+                    <path d="M6 1L11 6L6 11L1 6Z" fill="none" stroke="#B4532A" stroke-width="1.2"/>
+                    <path d="M18 1L23 6L18 11L13 6Z" fill="none" stroke="#C8922A" stroke-width="1.2"/>
+                    <path d="M12 4L14 6L12 8L10 6Z" fill="#1F5E3B"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="12" fill="url(#tibeb-light-top)"/>
+              </svg>
+            </div>
+
+            <!-- Centered Splash Content -->
+            <div class="flex-1 flex flex-col items-center justify-center px-xl py-2xl text-center">
+              <div class="relative w-24 h-24 flex items-center justify-center mb-lg">
+                <!-- Concentric Woven Diamond Halo -->
+                <svg viewBox="0 0 96 96" fill="none" class="absolute inset-0 w-24 h-24 anim-tibeb-halo" aria-hidden="true">
+                  <path d="M48 4L92 48L48 92L4 48Z" stroke="#C8922A" stroke-width="1.25" stroke-dasharray="4 3"/>
+                  <path d="M48 11L85 48L48 85L11 48Z" stroke="#B4532A" stroke-width="1" stroke-opacity="0.45"/>
+                </svg>
+                <!-- 64x64 Tibeb Seal -->
+                <svg viewBox="0 0 32 32" fill="none" class="relative w-16 h-16" aria-hidden="true">
+                  <rect width="32" height="32" rx="7" fill="#B4532A"/>
+                  <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 16.5L15 19.5L23 11.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <div class="space-y-xs mb-lg">
+                <div class="font-display text-headline-md text-light-ink leading-tight" data-design-text-token="headline-md">EthioCraft</div>
+                <div class="font-label text-label-sm uppercase tracking-widest text-light-ink-muted" data-design-text-token="label-sm">Verify &amp; Market</div>
+              </div>
+
+              <!-- Ultra-Slim Woven Loom Thread Progress Bar -->
+              <div class="w-56 h-1 rounded-full bg-light-border overflow-hidden mb-md">
+                <div class="h-full w-24 rounded-full anim-loom-glide" style="background: linear-gradient(90deg, #B4532A 0%, #C8922A 65%, #1F5E3B 100%);"></div>
+              </div>
+
+              <div class="space-y-xs">
+                <p class="font-body text-body-md text-light-ink-muted" data-design-text-token="body-md">Preparing the craft registry...</p>
+                <p lang="am" class="font-body text-body-md text-light-ink-muted" data-design-text-token="body-md">እባክዎ ይጠብቁ...</p>
+              </div>
+            </div>
+
+            <!-- Bottom Tibeb Geometric Thread Border -->
+            <div class="w-full h-3 overflow-hidden border-t border-light-border" aria-hidden="true">
+              <svg class="w-full h-full" preserveAspectRatio="none">
+                <rect width="100%" height="12" fill="url(#tibeb-light-top)"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Dark Warm Obsidian Splash Preview -->
+          <div class="rounded-lg border border-dark-border overflow-hidden bg-dark-bg text-dark-ink shadow-sm flex flex-col justify-between min-h-[420px]">
+            <!-- Top Tibeb Geometric Thread Border -->
+            <div class="w-full h-3 overflow-hidden border-b border-dark-border" aria-hidden="true">
+              <svg class="w-full h-full" preserveAspectRatio="none">
+                <defs>
+                  <pattern id="tibeb-dark-top" width="24" height="12" patternUnits="userSpaceOnUse">
+                    <path d="M6 1L11 6L6 11L1 6Z" fill="none" stroke="#DF7648" stroke-width="1.2"/>
+                    <path d="M18 1L23 6L18 11L13 6Z" fill="none" stroke="#E2AE4B" stroke-width="1.2"/>
+                    <path d="M12 4L14 6L12 8L10 6Z" fill="#46A873"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="12" fill="url(#tibeb-dark-top)"/>
+              </svg>
+            </div>
+
+            <!-- Centered Splash Content -->
+            <div class="flex-1 flex flex-col items-center justify-center px-xl py-2xl text-center">
+              <div class="relative w-24 h-24 flex items-center justify-center mb-lg">
+                <!-- Concentric Woven Diamond Halo -->
+                <svg viewBox="0 0 96 96" fill="none" class="absolute inset-0 w-24 h-24 anim-tibeb-halo" aria-hidden="true">
+                  <path d="M48 4L92 48L48 92L4 48Z" stroke="#E2AE4B" stroke-width="1.25" stroke-dasharray="4 3"/>
+                  <path d="M48 11L85 48L48 85L11 48Z" stroke="#DF7648" stroke-width="1" stroke-opacity="0.5"/>
+                </svg>
+                <!-- 64x64 Tibeb Seal -->
+                <svg viewBox="0 0 32 32" fill="none" class="relative w-16 h-16" aria-hidden="true">
+                  <rect width="32" height="32" rx="7" fill="#DF7648"/>
+                  <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" stroke="#141210" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 16.5L15 19.5L23 11.5" stroke="#141210" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <div class="space-y-xs mb-lg">
+                <div class="font-display text-headline-md text-dark-ink leading-tight" data-design-text-token="headline-md">EthioCraft</div>
+                <div class="font-label text-label-sm uppercase tracking-widest text-dark-ink-muted" data-design-text-token="label-sm">Verify &amp; Market</div>
+              </div>
+
+              <!-- Ultra-Slim Woven Loom Thread Progress Bar -->
+              <div class="w-56 h-1 rounded-full bg-dark-border overflow-hidden mb-md">
+                <div class="h-full w-24 rounded-full anim-loom-glide" style="background: linear-gradient(90deg, #DF7648 0%, #E2AE4B 65%, #46A873 100%);"></div>
+              </div>
+
+              <div class="space-y-xs">
+                <p class="font-body text-body-md text-dark-ink-muted" data-design-text-token="body-md">Preparing the craft registry...</p>
+                <p lang="am" class="font-body text-body-md text-dark-ink-muted" data-design-text-token="body-md">እባክዎ ይጠብቁ...</p>
+              </div>
+            </div>
+
+            <!-- Bottom Tibeb Geometric Thread Border -->
+            <div class="w-full h-3 overflow-hidden border-t border-dark-border" aria-hidden="true">
+              <svg class="w-full h-full" preserveAspectRatio="none">
+                <rect width="100%" height="12" fill="url(#tibeb-dark-top)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Animated Ethiopian Loading Symbols (3 Reusable Marks) -->
+      <section aria-labelledby="panel-2-title" class="space-y-md">
+        <div>
+          <p class="font-mono text-mono-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">02 / REUSABLE MOTION MARKS</p>
+          <h2 id="panel-2-title" class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Animated Ethiopian Loading Symbols</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <!-- Symbol A: Loom Diamond Pulse -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+            <div class="h-28 rounded-md bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border border-light-border/60 dark:border-dark-border/60 flex items-center justify-center">
+              <svg viewBox="0 0 88 32" fill="none" class="w-24 h-9" aria-label="Loom diamond pulse">
+                <path d="M18 6L28 16L18 26L8 16Z" class="fill-light-primary dark:fill-dark-primary anim-diamond-1"/>
+                <path d="M44 6L54 16L44 26L34 16Z" class="fill-light-accent dark:fill-dark-accent anim-diamond-2"/>
+                <path d="M70 6L80 16L70 26L60 16Z" class="fill-light-verified dark:fill-dark-verified anim-diamond-3"/>
+              </svg>
+            </div>
+            <div class="space-y-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Loom Diamond Pulse</h3>
+                <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">1.65s</span>
+              </div>
+              <p class="text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+                Three interlocking <em>tibeb</em> diamonds in terracotta, ochre gold, and forest green pulsing in a calm pit-loom warp rhythm.
+              </p>
+            </div>
+          </article>
+
+          <!-- Symbol B: Drawing Tibeb Seal Mark -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+            <div class="h-28 rounded-md bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border border-light-border/60 dark:border-dark-border/60 flex items-center justify-center">
+              <svg viewBox="0 0 32 32" fill="none" class="w-12 h-12" aria-label="Drawing Tibeb Seal mark">
+                <rect width="32" height="32" rx="7" class="fill-light-primary dark:fill-dark-primary"/>
+                <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" class="stroke-light-on-primary dark:stroke-dark-on-primary anim-seal-diamond" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 16.5L15 19.5L23 11.5" class="stroke-light-on-primary dark:stroke-dark-on-primary anim-seal-check" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="space-y-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Drawing Tibeb Seal</h3>
+                <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">3.2s</span>
+              </div>
+              <p class="text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+                The diamond lozenge strokes smoothly into place before the inner verification seal locks—built for QR scans and product certification.
+              </p>
+            </div>
+          </article>
+
+          <!-- Symbol C: Woven Thread Shimmer Bar -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+            <div class="h-28 rounded-md bg-light-surface-muted/60 dark:bg-dark-surface-muted/60 border border-light-border/60 dark:border-dark-border/60 flex items-center justify-center px-xl">
+              <div class="w-full h-1 rounded-full bg-light-border dark:bg-dark-border overflow-hidden">
+                <div class="h-full w-28 rounded-full anim-loom-glide" style="background: linear-gradient(90deg, #B4532A 0%, #C8922A 65%, #1F5E3B 100%);"></div>
+              </div>
+            </div>
+            <div class="space-y-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <h3 class="font-title text-title-md text-light-ink dark:text-dark-ink" data-design-text-token="title-md">Woven Thread Shimmer</h3>
+                <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">4px</span>
+              </div>
+              <p class="text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">
+                Ultra-slim top-edge progress ribbon carrying a soft terracotta-to-gold glide during lazy route transitions.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 3: Route Transition & Passport Verification Loader Preview -->
+      <section aria-labelledby="panel-3-title" class="space-y-md">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm">
+          <div>
+            <p class="font-mono text-mono-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">03 / ROUTE &amp; PASSPORT TRANSITION</p>
+            <h2 id="panel-3-title" class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">Lazy Route Navigation &amp; Passport Verification Loader</h2>
+          </div>
+          <span class="font-label text-label-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="label-sm">Top woven ribbon · Warm linen skeletons</span>
+        </div>
+
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg overflow-hidden shadow-sm">
+          <!-- Top Edge Woven Thread Progress Bar -->
+          <div class="w-full h-1 bg-light-border dark:bg-dark-border overflow-hidden">
+            <div class="h-full w-64 rounded-full anim-loom-glide" style="background: linear-gradient(90deg, #B4532A 0%, #C8922A 65%, #1F5E3B 100%);"></div>
+          </div>
+
+          <!-- Editorial Status Header Inside Preview -->
+          <div class="px-xl py-md border-b border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-md bg-light-bg/60 dark:bg-dark-bg/60">
+            <div class="flex items-center gap-sm">
+              <svg viewBox="0 0 32 32" fill="none" class="w-7 h-7 shrink-0" aria-hidden="true">
+                <rect width="32" height="32" rx="7" class="fill-light-primary dark:fill-dark-primary"/>
+                <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" class="stroke-light-on-primary dark:stroke-dark-on-primary anim-seal-diamond" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 16.5L15 19.5L23 11.5" class="stroke-light-on-primary dark:stroke-dark-on-primary anim-seal-check" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="flex flex-wrap items-center gap-x-md gap-y-xs">
+                <span class="font-label text-label-lg text-light-ink dark:text-dark-ink" data-design-text-token="label-lg">Verifying certificate seal...</span>
+                <span lang="am" class="font-body text-body-md text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="body-md">የምስክር ወረቀት በማረጋገጥ ላይ...</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">
+              <span class="px-sm py-xs rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border">/catalog</span>
+              <span class="px-sm py-xs rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border">/verify</span>
+              <span class="px-sm py-xs rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border">/seller</span>
+            </div>
+          </div>
+
+          <!-- Warm Muted Skeleton Grid (Catalog Cards + Passport Metadata) -->
+          <div class="p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl">
+            <!-- Left 6 cols: Framed Craft Card Skeletons -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-lg">
+              <div class="rounded-lg border border-light-border dark:border-dark-border overflow-hidden bg-light-bg/40 dark:bg-dark-bg/40">
+                <div class="aspect-[4/3] linen-shimmer border-b border-light-border/60 dark:border-dark-border/60"></div>
+                <div class="p-md space-y-sm">
+                  <div class="flex items-center justify-between">
+                    <div class="h-3 w-24 rounded-sm linen-shimmer"></div>
+                    <div class="h-5 w-16 rounded-full linen-shimmer"></div>
+                  </div>
+                  <div class="h-5 w-4/5 rounded-sm linen-shimmer"></div>
+                  <div class="h-3 w-2/3 rounded-sm linen-shimmer"></div>
+                  <div class="h-9 w-full rounded-sm linen-shimmer mt-sm"></div>
+                </div>
+              </div>
+
+              <div class="rounded-lg border border-light-border dark:border-dark-border overflow-hidden bg-light-bg/40 dark:bg-dark-bg/40">
+                <div class="aspect-[4/3] linen-shimmer border-b border-light-border/60 dark:border-dark-border/60"></div>
+                <div class="p-md space-y-sm">
+                  <div class="flex items-center justify-between">
+                    <div class="h-3 w-24 rounded-sm linen-shimmer"></div>
+                    <div class="h-5 w-16 rounded-full linen-shimmer"></div>
+                  </div>
+                  <div class="h-5 w-3/4 rounded-sm linen-shimmer"></div>
+                  <div class="h-3 w-1/2 rounded-sm linen-shimmer"></div>
+                  <div class="h-9 w-full rounded-sm linen-shimmer mt-sm"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 6 cols: Digital Authenticity Passport Skeleton -->
+            <div class="lg:col-span-6 rounded-lg border border-light-border dark:border-dark-border p-lg bg-light-bg/40 dark:bg-dark-bg/40 flex flex-col justify-between gap-lg">
+              <div class="space-y-md">
+                <div class="flex items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+                  <div class="space-y-xs">
+                    <div class="h-3 w-32 rounded-sm linen-shimmer"></div>
+                    <div class="h-6 w-56 rounded-sm linen-shimmer"></div>
+                  </div>
+                  <div class="h-7 w-24 rounded-full linen-shimmer"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-md">
+                  <div class="p-md rounded-md border border-light-border/70 dark:border-dark-border/70 space-y-xs">
+                    <div class="h-2.5 w-16 rounded-sm linen-shimmer"></div>
+                    <div class="h-4 w-28 rounded-sm linen-shimmer"></div>
+                  </div>
+                  <div class="p-md rounded-md border border-light-border/70 dark:border-dark-border/70 space-y-xs">
+                    <div class="h-2.5 w-20 rounded-sm linen-shimmer"></div>
+                    <div class="h-4 w-32 rounded-sm linen-shimmer"></div>
+                  </div>
+                  <div class="p-md rounded-md border border-light-border/70 dark:border-dark-border/70 space-y-xs">
+                    <div class="h-2.5 w-14 rounded-sm linen-shimmer"></div>
+                    <div class="h-4 w-24 rounded-sm linen-shimmer"></div>
+                  </div>
+                  <div class="p-md rounded-md border border-light-border/70 dark:border-dark-border/70 space-y-xs">
+                    <div class="h-2.5 w-20 rounded-sm linen-shimmer"></div>
+                    <div class="h-4 w-24 rounded-sm linen-shimmer"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-md border-t border-light-border dark:border-dark-border">
+                <div class="h-3 w-40 rounded-sm linen-shimmer"></div>
+                <div class="h-8 w-28 rounded-sm linen-shimmer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: Inline Micro-Loading States (QR Card, Button & Upload) -->
+      <section aria-labelledby="panel-4-title" class="space-y-md">
+        <div>
+          <p class="font-mono text-mono-sm uppercase tracking-wider text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">04 / INLINE MICRO-STATES</p>
+          <h2 id="panel-4-title" class="font-display text-headline-md text-light-ink dark:text-dark-ink" data-design-text-token="headline-md">QR Card, Action Button &amp; Upload Decoding States</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <!-- Micro-State A: QR Code Tile Placeholder -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col items-center justify-center text-center gap-md">
+            <div class="w-28 h-28 rounded-md border border-light-border dark:border-dark-border linen-shimmer flex items-center justify-center relative">
+              <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 opacity-75" aria-hidden="true">
+                <path d="M20.25 10.25L16 6L6 16L16 26L26 16L24.25 14.25" class="stroke-light-primary dark:stroke-dark-primary anim-seal-diamond" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 16.5L15 19.5L23 11.5" class="stroke-light-primary dark:stroke-dark-primary anim-seal-check" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="space-y-xs">
+              <p class="font-label text-label-lg text-light-ink dark:text-dark-ink" data-design-text-token="label-lg">Preparing QR tag...</p>
+              <p class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">CERT-ETTE-0001</p>
+            </div>
+          </article>
+
+          <!-- Micro-State B: Primary Button Loading State -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col items-center justify-center gap-md">
+            <button type="button" disabled class="inline-flex items-center justify-center gap-sm px-lg h-11 rounded-sm bg-light-primary/90 dark:bg-dark-primary/90 text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-wait">
+              <svg viewBox="0 0 44 16" fill="none" class="w-7 h-3 shrink-0" aria-hidden="true">
+                <path d="M8 2L14 8L8 14L2 8Z" fill="currentColor" class="anim-diamond-1"/>
+                <path d="M22 2L28 8L22 14L16 8Z" fill="currentColor" class="anim-diamond-2"/>
+                <path d="M36 2L42 8L36 14L30 8Z" fill="currentColor" class="anim-diamond-3"/>
+              </svg>
+              <span data-design-text-token="label-lg">Issuing certificate...</span>
+            </button>
+            <button type="button" disabled class="inline-flex items-center justify-center gap-sm px-lg h-10 rounded-sm bg-light-surface-muted dark:bg-dark-surface-muted border border-light-border dark:border-dark-border text-light-ink-muted dark:text-dark-ink-muted font-label text-label-sm cursor-wait">
+              <svg viewBox="0 0 44 16" fill="none" class="w-6 h-2.5 shrink-0" aria-hidden="true">
+                <path d="M8 2L14 8L8 14L2 8Z" class="fill-light-primary dark:fill-dark-primary anim-diamond-1"/>
+                <path d="M22 2L28 8L22 14L16 8Z" class="fill-light-accent dark:fill-dark-accent anim-diamond-2"/>
+                <path d="M36 2L42 8L36 14L30 8Z" class="fill-light-verified dark:fill-dark-verified anim-diamond-3"/>
+              </svg>
+              <span data-design-text-token="label-sm">Saving listing...</span>
+            </button>
+          </article>
+
+          <!-- Micro-State C: Drag-and-Drop QR Upload Decoding State -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col justify-center">
+            <div class="rounded-md border border-dashed border-light-primary/60 dark:border-dark-primary/60 bg-light-bg/60 dark:bg-dark-bg/60 p-lg flex flex-col items-center text-center gap-sm">
+              <div class="w-11 h-11 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">qr_code_scanner</span>
+              </div>
+              <p class="font-label text-label-lg text-light-ink dark:text-dark-ink" data-design-text-token="label-lg">Reading QR image...</p>
+              <div class="w-40 h-1 rounded-full bg-light-border dark:bg-dark-border overflow-hidden">
+                <div class="h-full w-20 rounded-full anim-loom-glide" style="background: linear-gradient(90deg, #B4532A 0%, #C8922A 65%, #1F5E3B 100%);"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-ink-muted dark:text-dark-ink-muted" data-design-text-token="mono-sm">shemma-tag-0001.png</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('ethiocraft-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

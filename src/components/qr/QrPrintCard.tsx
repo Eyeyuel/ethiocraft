@@ -3,15 +3,15 @@ import {
   Download,
   ExternalLink,
   HelpCircle,
-  QrCode,
   ShieldAlert,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
+import { BrandMark } from '@/components/BrandMark';
+import { LoomDiamondPulse } from '@/components/TibebLoader';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { generateQrDataUrl } from '@/lib/qr';
 
@@ -68,9 +68,7 @@ export function QrPrintCard({
     <article className="print-card flex h-full flex-col gap-3 rounded-[var(--radius-lg)] border-2 border-dashed border-border bg-surface p-5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink">
-            <QrCode className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <BrandMark className="h-7 w-7" />
           <span className="font-display text-sm font-semibold text-ink">
             {t.brand.name}
           </span>
@@ -104,7 +102,12 @@ export function QrPrintCard({
             className="h-full w-full object-contain"
           />
         ) : (
-          <Skeleton className="h-full w-full" />
+          <div className="linen-shimmer flex h-full w-full flex-col items-center justify-center gap-2 rounded-[var(--radius-sm)]">
+            <LoomDiamondPulse size="sm" />
+            <span className="text-[11px] font-semibold text-ink-muted">
+              {t.loading.preparingQr}
+            </span>
+          </div>
         )}
       </div>
 

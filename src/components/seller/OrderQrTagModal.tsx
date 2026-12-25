@@ -1,10 +1,10 @@
 import { Download, Printer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { LoomDiamondPulse } from '@/components/TibebLoader';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Dialog, DialogContent } from '@/components/ui/Dialog';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { getCertificateById } from '@/lib/catalog';
 import { generateQrDataUrl, getRuntimeBaseUrl } from '@/lib/qr';
@@ -117,7 +117,12 @@ export function OrderQrTagModal({
                     className="h-full w-full object-contain"
                   />
                 ) : (
-                  <Skeleton className="h-full w-full rounded-[var(--radius-sm)]" />
+                  <div className="linen-shimmer flex h-full w-full flex-col items-center justify-center gap-2 rounded-[var(--radius-sm)]">
+                    <LoomDiamondPulse size="sm" />
+                    <span className="text-[11px] font-semibold text-ink-muted">
+                      {t.loading.preparingQr}
+                    </span>
+                  </div>
                 )}
               </div>
 

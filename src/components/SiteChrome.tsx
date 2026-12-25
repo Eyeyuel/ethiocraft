@@ -10,7 +10,6 @@ import {
   MapPin,
   Menu,
   Moon,
-  QrCode,
   RotateCcw,
   ShoppingBag,
   Store,
@@ -20,6 +19,7 @@ import {
 import { motion } from 'motion/react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { BrandMark } from '@/components/BrandMark';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
@@ -135,9 +135,7 @@ export function SiteHeader({ className }: SiteHeaderProps) {
           to="/"
           className="flex items-center gap-2 rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-2.5"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink sm:h-9 sm:w-9">
-            <QrCode className="h-[18px] w-[18px] sm:h-5 sm:w-5" aria-hidden="true" />
-          </span>
+          <BrandMark className="h-8 w-8 sm:h-9 sm:w-9" />
           <span className="flex flex-col leading-none">
             <span className="font-display text-lg font-semibold text-ink sm:text-xl">
               {t.brand.name}
@@ -548,9 +546,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
         {/* Col 1 (4 cols): Brand, Mission & Socials */}
         <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-4">
           <Link to="/" className="inline-flex self-start items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink">
-              <QrCode className="h-[18px] w-[18px]" aria-hidden="true" />
-            </span>
+            <BrandMark className="h-8 w-8" />
             <span className="font-display text-lg font-semibold text-ink">
               {t.brand.name} {t.brand.subtitle}
             </span>

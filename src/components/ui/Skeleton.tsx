@@ -8,7 +8,7 @@ export function Skeleton({ className }: SkeletonProps) {
   return (
     <div
       aria-hidden="true"
-      className={cn('animate-pulse rounded-[var(--radius-sm)] bg-surface-muted', className)}
+      className={cn('linen-shimmer rounded-[var(--radius-sm)]', className)}
     />
   );
 }

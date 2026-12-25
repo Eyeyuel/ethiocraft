@@ -646,6 +646,12 @@ export const en = {
       a4: 'Each passport displays the verified status, cooperative name, origin region, craft materials, dimensions, artisan story, and the registered studio photo for side-by-side inspection.',
     },
   },
+  loading: {
+    preparingRegistry: 'Preparing the craft registry...',
+    loadingPage: 'Loading crafts...',
+    verifyingSeal: 'Verifying certificate seal...',
+    preparingQr: 'Preparing QR tag...',
+  },
   footer: {
     tagline:
       'Connecting Ethiopian artisan cooperatives with buyers through verified origin records and printable QR passports.',

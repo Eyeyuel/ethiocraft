@@ -211,6 +211,126 @@ details.faq-item:not([open])::details-content {
   animation: scan-sweep 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
+/* Ethiopian Tibeb Loading System (synced from Stitch node_6298226274853108609) */
+@keyframes tibebOuterPulse {
+  0%,
+  100% {
+    transform: rotate(45deg) scale(0.9);
+    opacity: 0.35;
+  }
+  50% {
+    transform: rotate(45deg) scale(1.02);
+    opacity: 0.85;
+  }
+}
+
+@keyframes loomThreadGlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes loomDiamondWave {
+  0%,
+  100% {
+    transform: rotate(45deg) scale(0.78);
+    opacity: 0.35;
+  }
+  45% {
+    transform: rotate(45deg) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes sealDiamondDraw {
+  0% {
+    stroke-dashoffset: 84;
+    opacity: 0.35;
+  }
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 84;
+    opacity: 0.35;
+  }
+}
+
+@keyframes sealCheckDraw {
+  0%,
+  28% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  55%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+}
+
+@keyframes linenShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.anim-tibeb-halo {
+  animation: tibebOuterPulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.anim-loom-glide {
+  animation: loomThreadGlide 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--verified));
+}
+
+.anim-diamond-1 {
+  animation: loomDiamondWave 1.65s ease-in-out infinite 0s;
+}
+
+.anim-diamond-2 {
+  animation: loomDiamondWave 1.65s ease-in-out infinite 0.22s;
+}
+
+.anim-diamond-3 {
+  animation: loomDiamondWave 1.65s ease-in-out infinite 0.44s;
+}
+
+.anim-seal-diamond {
+  stroke-dasharray: 84;
+  stroke-dashoffset: 0;
+  animation: sealDiamondDraw 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.anim-seal-check {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: sealCheckDraw 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.linen-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 0%,
+    var(--bg) 50%,
+    var(--surface-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: linenShimmer 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -3,12 +3,12 @@ import { Suspense, lazy } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
+import { RouteFallback } from '@/components/TibebLoader';
 import { ProtectedSellerRoute } from '@/components/auth/ProtectedSellerRoute';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { DemoInquiryModal } from '@/components/cart/DemoInquiryModal';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { LandingPage } from '@/pages/LandingPage';
 
@@ -46,18 +46,6 @@ const SellerDashboardPage = lazy(() =>
     default: m.SellerDashboardPage,
   })),
 );
-
-function RouteFallback() {
-  return (
-    <div
-      className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-10 sm:px-6 lg:px-8"
-      aria-busy="true"
-    >
-      <Skeleton className="h-10 w-64" />
-      <Skeleton className="h-64 w-full rounded-[var(--radius-lg)]" />
-    </div>
-  );
-}
 
 export default function App() {
   const { t } = useLanguage();

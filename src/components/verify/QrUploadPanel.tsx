@@ -1,5 +1,6 @@
 import { AlertCircle, Upload } from 'lucide-react';
 import { useRef, useState, type DragEvent } from 'react';
+import { WovenThreadBar } from '@/components/TibebLoader';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -52,6 +53,8 @@ export function QrUploadPanel({
           </p>
           <p className="mt-1 text-xs text-ink-muted">{t.verify.uploadHint}</p>
         </div>
+
+        {isDecoding && <WovenThreadBar className="max-w-xs" />}
 
         <input
           ref={inputRef}

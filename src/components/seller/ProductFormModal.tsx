@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { toast } from 'sonner';
+import { LoomDiamondPulse } from '@/components/TibebLoader';
 import { Button } from '@/components/ui/Button';
 import { Dialog, DialogContent } from '@/components/ui/Dialog';
 import { Input } from '@/components/ui/Input';
@@ -588,7 +589,10 @@ function ProductFormBody({
             disabled={saving}
             className="rounded-[var(--radius-sm)]"
           >
-            {saving ? t.seller.savingButton : t.seller.saveProductButton}
+            {saving && <LoomDiamondPulse size="sm" />}
+            <span>
+              {saving ? t.seller.savingButton : t.seller.saveProductButton}
+            </span>
           </Button>
         </div>
       </div>

@@ -5,6 +5,11 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { DemoScanClaimCard } from '@/components/passport/DemoScanClaimCard';
 import { DigestWell } from '@/components/passport/DigestWell';
 import { PassportStatusBanner } from '@/components/passport/PassportStatusBanner';
+import {
+  DrawingTibebSeal,
+  LoomDiamondPulse,
+  WovenThreadBar,
+} from '@/components/TibebLoader';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useScanHistory } from '@/hooks/useScanHistory';
@@ -63,9 +68,35 @@ export function PassportPage({ className }: PassportPageProps) {
         </div>
 
         {!result ? (
-          <div className="space-y-4">
-            <Skeleton className="h-24 w-full rounded-[var(--radius-lg)]" />
-            <Skeleton className="h-80 w-full rounded-[var(--radius-lg)]" />
+          <div
+            role="status"
+            aria-busy="true"
+            className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface"
+          >
+            <WovenThreadBar className="rounded-none" />
+            <div className="flex items-center gap-3 border-b border-border px-6 py-5">
+              <DrawingTibebSeal className="h-10 w-10" />
+              <div className="flex flex-col gap-1">
+                <span className="font-display text-lg font-semibold text-ink">
+                  {t.loading.verifyingSeal}
+                </span>
+                <LoomDiamondPulse size="sm" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12">
+              <Skeleton className="aspect-[4/3] w-full rounded-[var(--radius-md)] lg:col-span-5" />
+              <div className="space-y-4 lg:col-span-7">
+                <Skeleton className="h-4 w-32" />
+                <Skeleton className="h-7 w-2/3" />
+                <Skeleton className="h-4 w-1/2" />
+                <div className="grid grid-cols-2 gap-4 pt-3">
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                </div>
+              </div>
+            </div>
           </div>
         ) : (
           <motion.div

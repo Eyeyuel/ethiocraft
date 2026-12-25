@@ -1,0 +1,3 @@
+# Exclude reference mockups and agent skill docs from GitHub language stats
+.stitch/** linguist-vendored
+.agents/** linguist-vendored

@@ -4,7 +4,6 @@ import {
   LayoutDashboard,
   Moon,
   Package,
-  QrCode,
   RotateCcw,
   Settings2,
   Store,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { BrandMark } from '@/components/BrandMark';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/theme/ThemeContext';
@@ -87,9 +87,7 @@ export function SellerSidebar({
       <div className="flex flex-col lg:hidden">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-border bg-surface/95 px-4 backdrop-blur-md">
           <Link to="/" className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink">
-              <QrCode className="h-[18px] w-[18px]" aria-hidden="true" />
-            </span>
+            <BrandMark className="h-8 w-8" />
             <span className="font-display text-base font-semibold text-ink">
               {t.seller.studioSubtitle}
             </span>
@@ -168,9 +166,7 @@ export function SellerSidebar({
             to="/"
             className="flex h-14 items-center gap-2.5 border-b border-border px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink">
-              <QrCode className="h-[18px] w-[18px]" aria-hidden="true" />
-            </span>
+            <BrandMark className="h-8 w-8" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-base font-semibold text-ink">
                 {t.brand.name}

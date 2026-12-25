@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { BrandMark } from '@/components/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { useOrders } from '@/hooks/useOrders';
@@ -69,9 +70,7 @@ export function AuthSplitShell({
             to="/"
             className="flex items-center gap-2.5 rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink">
-              <QrCode className="h-5 w-5" aria-hidden="true" />
-            </span>
+            <BrandMark className="h-9 w-9" />
             <span className="font-display text-xl font-semibold text-ink">
               {t.brand.name}
             </span>
@@ -136,9 +135,7 @@ export function AuthSplitShell({
               to="/"
               className="flex items-center gap-2 rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-primary-ink">
-                <QrCode className="h-[18px] w-[18px]" aria-hidden="true" />
-              </span>
+              <BrandMark className="h-8 w-8" />
               <span className="font-display text-lg font-semibold text-ink">
                 {t.brand.name}
               </span>
